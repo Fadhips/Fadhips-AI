@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+.fadhips*
+node_modules/
+__pycache__/
+.venv/
+*.resume
+*.pt
+*.tmp
+.DS_Store

@@ -1,0 +1,38 @@
+jelaskan ai|AI adalah kecerdasan buatan.
+apa arti python|Python adalah bahasa pemrograman.
+tolong jelaskan token|Token adalah potongan teks yang diproses model.
+apa yang dimaksud dengan parameter|Parameter adalah nilai yang disesuaikan saat model belajar.
+aku mau tahu tentang cpu|CPU adalah prosesor utama komputer.
+jelaskan ram|RAM menyimpan data sementara saat program berjalan.
+apa arti loss|Loss mengukur kesalahan prediksi model.
+tolong jelaskan dataset|Dataset adalah kumpulan contoh data.
+apa yang dimaksud dengan gpu|GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel.
+aku mau tahu tentang model|Model adalah sistem yang belajar pola dari data.
+jelaskan chatbot|Chatbot adalah program yang menanggapi percakapan.
+apa arti epoch|Satu epoch berarti satu putaran melalui seluruh data latihan.
+tolong jelaskan batch|Batch adalah sekumpulan contoh yang diproses bersama.
+apa yang dimaksud dengan tokenizer|Tokenizer memecah teks menjadi token.
+aku mau tahu tentang overfitting|Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.
+jelaskan gradien|Gradien menunjukkan arah kenaikan tercepat suatu fungsi.
+apa arti transformer|Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention.
+tolong jelaskan attention|Attention membantu model menimbang informasi dari token lain.
+apa yang dimaksud dengan variabel|Variabel di Python adalah nama yang merujuk ke suatu nilai.
+aku mau tahu tentang fungsi|Fungsi adalah blok kode yang bisa dipanggil kembali.
+jelaskan list|List di Python menyimpan urutan elemen yang bisa diubah.
+apa arti string|String adalah tipe data untuk teks.
+tolong jelaskan integer|Integer adalah tipe data untuk bilangan bulat.
+apa yang dimaksud dengan boolean|Boolean memiliki dua nilai yaitu True dan False.
+aku mau tahu tentang loop|Loop menjalankan blok kode berulang kali.
+jelaskan bug|Bug adalah kesalahan dalam program.
+apa arti linux|Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.
+tolong jelaskan terminal|Terminal adalah antarmuka untuk memasukkan perintah teks.
+apa yang dimaksud dengan algoritma|Algoritma adalah urutan langkah untuk menyelesaikan masalah.
+aku mau tahu tentang kode|Kode adalah instruksi yang ditulis dalam bahasa pemrograman.
+jelaskan debugging|Debugging adalah proses menemukan dan memperbaiki kesalahan program.
+apa arti inferensi|Inferensi adalah proses menggunakan model untuk membuat prediksi.
+halo lagi|Halo! Aku Fadhips. Mau belajar apa hari ini?
+kamu ini siapa|Aku Fadhips, chatbot kecil untuk belajar AI.
+makasih ya|Sama-sama!
+bagaimana kabar kamu|Aku siap belajar bersama kamu!
+siapa namamu fadhips|Namaku Fadhips.
+cetak halo di python|Gunakan print("Halo") di Python.

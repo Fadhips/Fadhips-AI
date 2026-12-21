@@ -1,0 +1,142 @@
+[
+ [
+  "boleh terangkan arti cpu secara singkat",
+  "seperti kata dengan deretan angka.",
+  "CPU adalah prosesor utama komputer.",
+  "CPU adalah prosesor utama komputer.",
+  false
+ ],
+ [
+  "apa sih gunanya ram di laptop",
+  "Deep",
+  "RAM menyimpan data sementara saat program berjalan.",
+  "RAM menyimpan data sementara saat program berjalan.",
+  false
+ ],
+ [
+  "aku mau belajar istilah embedding",
+  "Embedding tampil sisa detik web.",
+  "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+  "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+  false
+ ],
+ [
+  "bisa jelasin apa itu bpe dong",
+  "Halo adalah numerik dimendeflasan.",
+  "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+  "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+  false
+ ],
+ [
+  "tolong terangkan soal algoritma",
+  "Sama-sama untuk suatu masukan.",
+  "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+  "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+  false
+ ],
+ [
+  "jelasin overfitting dong",
+  "Sistem operasi mengelola perangkatribut dan perilaku objek.",
+  "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+  "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+  false
+ ],
+ [
+  "aku penasaran dengan arti machine learning",
+  "Mau belajar apa hari ini?",
+  "Machine learning adalah cara membuat komputer belajar pola dari data.",
+  "Machine learning adalah cara membuat komputer belajar pola dari data.",
+  false
+ ],
+ [
+  "apa sih yang disebut jaringan saraf",
+  "Gunakan isi halaman web.",
+  "Jaringan saraf menyusun neuron dalam lapisan untuk mempelajari pola.",
+  "Jaringan saraf menyusun neuron dalam lapisan untuk mempelajari pola.",
+  false
+ ],
+ [
+  "aku ingin belajar tentang html nih",
+  "HTML isi halaman web.",
+  "HTML mengatur struktur isi halaman web.",
+  "HTML mengatur struktur isi halaman web.",
+  false
+ ],
+ [
+  "apa maksudnya dataset ya",
+  "Hasilnya 12.",
+  "Dataset adalah kumpulan contoh data.",
+  "Dataset adalah kumpulan contoh data.",
+  false
+ ],
+ [
+  "kalau di python variabel itu apa sih",
+  "S pustaka dapat menuju lapisan awal.",
+  "Aku belum mengenali pertanyaan itu. Coba istilah di Panduan belajar atau tambahkan jawaban di Catatan pribadi.",
+  "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+  false
+ ],
+ [
+  "kasih tahu aku tentang git dong",
+  "HTendiri pasangan dan nol pasangan latihan diukur permensional.",
+  "Git mencatat perubahan berkas dalam suatu proyek.",
+  "Git mencatat perubahan berkas dalam suatu proyek.",
+  false
+ ],
+ [
+  "apa maksud istilah validasi",
+  "Validasi mengukur hasil pada data terpisah untuk memilih model.",
+  "Validasi mengukur hasil pada data terpisah untuk memilih model.",
+  "Validasi mengukur hasil pada data terpisah untuk memilih model.",
+  false
+ ],
+ [
+  "saya baru belajar apa itu rekursi",
+  "Re gambar menyatakan jumlah piksel pada lebar dan tinggi.",
+  "Rekursi terjadi saat fungsi memanggil dirinya sendiri.",
+  "Rekursi terjadi saat fungsi memanggil dirinya sendiri.",
+  false
+ ],
+ [
+  "halo jelaskan arti learning rate",
+  "Hasi benarga.",
+  "Learning rate mengatur besar langkah pembaruan parameter.",
+  "Learning rate mengatur besar langkah pembaruan parameter.",
+  false
+ ],
+ [
+  "jelasin kepadaku apa itu ssd",
+  "Machine adalah elemennya berkomunikasi.",
+  "SSD adalah penyimpanan yang memakai memori flash.",
+  "SSD adalah penyimpanan yang memakai memori flash.",
+  false
+ ],
+ [
+  "arti kata piksel apa ya",
+  "Piksel adalah satu elemen gambar digital.",
+  "Piksel adalah satu elemen gambar digital.",
+  "Piksel adalah satu elemen gambar digital.",
+  false
+ ],
+ [
+  "tolong terangkan tentang sistem operasi",
+  "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi.",
+  "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi.",
+  "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi.",
+  false
+ ],
+ [
+  "boleh tahu pengertian inferensi",
+  "Inferensi adalah pustaka Python untuk menghitung folder lai dari nol list Python.",
+  "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+  "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+  false
+ ],
+ [
+  "apa yang dimaksud dengan deep learning ya",
+  "Deep memakai jaringan saraf dengan banyak lapisan.",
+  "Deep learning memakai jaringan saraf dengan banyak lapisan.",
+  "Deep learning memakai jaringan saraf dengan banyak lapisan.",
+  false
+ ]
+]
