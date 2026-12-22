@@ -1,5 +1,6 @@
 'use strict'
 const web = require('./web')
+const terminal=require('./terminal')
 const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -78,7 +79,8 @@ async function complete(data,res){
   const raw=model==='fadhips-raw'
   const command=messages.at(-1).content.trim().match(/^\/cari(?:\s+|$)([\s\S]*)/i)
   const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,12)
-  const local=!raw?answer(q,context,'auto'):null
+  let local=!raw?answer(q,context,'auto'):null
+  if(local?.[1]==='Terminal · siap')local=await terminal.execute(local[2])
   const automatic=!raw&&data.web!==false&&!command?web.automatic(messages.at(-1).content,local):null
   if(!raw&&data.web!==false&&(command||automatic)){
     const sources=await lookup(command?command[1]:automatic,res)
@@ -131,11 +133,11 @@ async function handle(req,res){
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'})
     return res.end(page.replace('data-local="no"','data-local="yes"'))
   }
-  const browser=local&&req.url==='/v1/search'&&req.headers.origin==='http://'+address&&req.headers['x-fadhips']==='search'
+  const browser=local&&['/v1/search','/v1/terminal'].includes(req.url)&&req.headers.origin==='http://'+address&&req.headers['x-fadhips']===req.url.slice(4)
   if(!browser&&!auth(req.headers.authorization))return fail(res,401,'API key tidak ada atau tidak valid.')
   if(req.url==='/v1/models' && req.method==='GET')
     return send(res,200,{object:'list',data:[...models,"fadhips-pixel","fadhips-diffusion",...(adultEnabled?["fadhips-editorial"]:[])].map(id=>({id,object:'model',created:0,owned_by:'fadhips'}))})
-  if(req.url!==route&&req.url!==imageRoute&&req.url!=='/v1/search')return fail(res,404,'Endpoint tidak ditemukan.')
+  if(req.url!==route&&req.url!==imageRoute&&req.url!=='/v1/search'&&req.url!=='/v1/terminal')return fail(res,404,'Endpoint tidak ditemukan.')
   if(req.method!=='POST')return fail(res,405,'Gunakan POST.')
   if(req.headers['content-type']?.split(';')[0].trim().toLowerCase()!=='application/json')
     return fail(res,415,'Gunakan Content-Type application/json.')
@@ -148,6 +150,12 @@ async function handle(req,res){
   let data
   try{ data=JSON.parse(Buffer.concat(parts).toString('utf8')) }
   catch{return fail(res,400,'JSON tidak valid.')}
+  if(req.url==='/v1/terminal'){
+    if(typeof data?.query!=='string'||data.query.length>360)return fail(res,400,'Pertanyaan terminal tidak valid.')
+    const plan=answer(clean(data.query),[],'auto')
+    if(plan[1]!=='Terminal · siap')return fail(res,400,'Aksi tidak tersedia.')
+    return send(res,200,await terminal.execute(plan[2]))
+  }
   if(req.url==='/v1/search'){
     const hits=await lookup(data?.query,res)
     if(hits)send(res,200,hits)

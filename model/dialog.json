@@ -222,5 +222,130 @@
         "tebak tebakan ikan"
       ]
     }
-  }
+  },
+  "ultra": {
+    "raft": "Raft membantu beberapa komputer menyepakati urutan perubahan.",
+    "raftsim": "Raftsim adalah program untuk simulasi Raft.",
+    "replikasi log": "Replikasi log menyalin catatan perubahan ke beberapa komputer.",
+    "sort keys": "sort_keys=True mengurutkan kunci JSON saat ditulis.",
+    "limiter": "Limiter membatasi puncak sinyal audio.",
+    "normalisasi audio": "Normalisasi audio mengatur level suara ke nilai target.",
+    "kuantisasi warna": "Kuantisasi warna mengurangi jumlah warna gambar.",
+    "kontras warna": "Kontras warna membantu teks terlihat jelas di latarnya.",
+    "konvolusi gambar": "Konvolusi memakai filter untuk mengolah piksel sekitar.",
+    "midi": "MIDI menyimpan pesan musik seperti nada dan durasi.",
+    "musicxml": "MusicXML adalah format untuk menyimpan notasi musik.",
+    "satb": "SATB berarti sopran, alto, tenor dan bas.",
+    "png": "PNG adalah format gambar dengan kompresi tanpa kehilangan data.",
+    "lossless": "Lossless berarti data asli bisa dipulihkan secara utuh.",
+    "rasterisasi": "Rasterisasi mengubah bentuk menjadi piksel.",
+    "anti aliasing": "Anti aliasing menghaluskan tepi gambar yang bergerigi.",
+    "sprite sheet": "Sprite sheet menyatukan beberapa gambar dalam satu berkas.",
+    "svg": "SVG adalah format gambar vektor berbasis XML.",
+    "diagram batang": "Diagram batang membandingkan nilai lewat panjang batang.",
+    "path svg": "Path SVG berisi perintah untuk menggambar garis dan kurva.",
+    "bounding box": "Bounding box adalah kotak pembatas suatu objek.",
+    "pitch": "Pitch adalah tinggi rendahnya nada.",
+    "akor": "Akor adalah beberapa nada yang dibunyikan bersama.",
+    "wav": "WAV adalah format berkas audio yang bisa menyimpan data PCM.",
+    "adsr": "ADSR mengatur perubahan volume nada dalam empat tahap.",
+    "cache": "Cache menyimpan data agar akses berikutnya lebih cepat.",
+    "wildcard": "Wildcard adalah pola untuk mencocokkan beberapa nama.",
+    "parquet": "Parquet menyimpan data tabel berdasarkan kolom.",
+    "partisi data": "Partisi data membagi data menjadi bagian yang lebih kecil.",
+    "variabel lingkungan": "Variabel lingkungan menyimpan pengaturan untuk proses."
+  },
+  "actions": [
+    [
+      "versi",
+      "python3 --version",
+      "cek versi python",
+      "lihat versi python",
+      "tampilkan versi python",
+      "python --version",
+      "python3 --version",
+      "periksa versi python",
+      "versi python"
+    ],
+    [
+      "folder",
+      "pwd",
+      "pwd",
+      "cek folder aktif",
+      "lihat folder kerja",
+      "direktori aktif",
+      "tampilkan direktori kerja",
+      "lokasi folder kerja"
+    ],
+    [
+      "daftar",
+      "ls -la",
+      "ls",
+      "ls -la",
+      "lihat isi folder",
+      "tampilkan isi direktori",
+      "daftar file",
+      "lihat daftar file",
+      "cek isi folder"
+    ],
+    [
+      "halo",
+      "python3 halo.py",
+      "hello world",
+      "cetak halo",
+      "print hello world",
+      "cetak hello world",
+      "halo dunia",
+      "program hello world"
+    ],
+    [
+      "faktorial",
+      "python3 faktorial.py",
+      "faktorial",
+      "hitung faktorial",
+      "cari faktorial",
+      "program faktorial",
+      "kode faktorial"
+    ],
+    [
+      "urut",
+      "python3 urut.py",
+      "urutkan angka",
+      "urutkan data",
+      "urutkan",
+      "sort",
+      "sortir angka",
+      "urutkan bilangan",
+      "sorting angka"
+    ],
+    [
+      "prima",
+      "python3 prima.py",
+      "cek prima",
+      "cek bilangan prima",
+      "cek angka prima",
+      "tes bilangan prima",
+      "uji prima",
+      "bilangan prima"
+    ],
+    [
+      "fibonacci",
+      "python3 fibonacci.py",
+      "fibonacci",
+      "deret fibonacci",
+      "cetak fibonacci",
+      "tampilkan deret fibonacci",
+      "program fibonacci"
+    ],
+    [
+      "statistik",
+      "python3 statistik.py",
+      "statistik",
+      "hitung statistik",
+      "statistik data",
+      "rata rata",
+      "hitung rata rata",
+      "rata-rata"
+    ]
+  ]
 }

@@ -1,0 +1,30 @@
+cli-raft-log-sim|raft|Raft membantu beberapa komputer menyepakati urutan perubahan.
+cli-raft-log-sim|raftsim|Raftsim adalah program untuk simulasi Raft.
+cli-raft-log-sim|replikasi log|Replikasi log menyalin catatan perubahan ke beberapa komputer.
+cli-raft-log-sim|sort_keys|sort_keys=True mengurutkan kunci JSON saat ditulis.
+media-audio-biquad-dsp|limiter|Limiter membatasi puncak sinyal audio.
+media-audio-biquad-dsp|normalisasi audio|Normalisasi audio mengatur level suara ke nilai target.
+media-color-palette-wcag|kuantisasi warna|Kuantisasi warna mengurangi jumlah warna gambar.
+media-color-palette-wcag|kontras warna|Kontras warna membantu teks terlihat jelas di latarnya.
+media-image-conv-seam|konvolusi gambar|Konvolusi memakai filter untuk mengolah piksel sekitar.
+media-midi-smf-codec|midi|MIDI menyimpan pesan musik seperti nada dan durasi.
+media-midi-to-musicxml|musicxml|MusicXML adalah format untuk menyimpan notasi musik.
+media-musicxml-harmony-check|satb|SATB berarti sopran, alto, tenor dan bas.
+media-png-codec-filters|png|PNG adalah format gambar dengan kompresi tanpa kehilangan data.
+media-png-codec-filters|lossless|Lossless berarti data asli bisa dipulihkan secara utuh.
+media-ppm-raster-engine|rasterisasi|Rasterisasi mengubah bentuk menjadi piksel.
+media-ppm-raster-engine|anti aliasing|Anti aliasing menghaluskan tepi gambar yang bergerigi.
+media-sprite-atlas-packer|sprite sheet|Sprite sheet menyatukan beberapa gambar dalam satu berkas.
+media-svg-chart-layout-gen|svg|SVG adalah format gambar vektor berbasis XML.
+media-svg-chart-layout-gen|diagram batang|Diagram batang membandingkan nilai lewat panjang batang.
+media-svg-path-geometry|path svg|Path SVG berisi perintah untuk menggambar garis dan kurva.
+media-svg-transform-flatten|bounding box|Bounding box adalah kotak pembatas suatu objek.
+media-wav-pitch-chord-detect|pitch|Pitch adalah tinggi rendahnya nada.
+media-wav-pitch-chord-detect|akor|Akor adalah beberapa nada yang dibunyikan bersama.
+media-wav-synth-adsr|wav|WAV adalah format berkas audio yang bisa menyimpan data PCM.
+media-wav-synth-adsr|adsr|ADSR mengatur perubahan volume nada dalam empat tahap.
+rtl-direct-cache-tag|cache|Cache menyimpan data agar akses berikutnya lebih cepat.
+candidate-0036-software-data-engineering|wildcard|Wildcard adalah pola untuk mencocokkan beberapa nama.
+candidate-2072-software-data-engineering|parquet|Parquet menyimpan data tabel berdasarkan kolom.
+candidate-2072-software-data-engineering|partisi data|Partisi data membagi data menjadi bagian yang lebih kecil.
+candidate-2517-software-data-engineering|variabel lingkungan|Variabel lingkungan menyimpan pengaturan untuk proses.

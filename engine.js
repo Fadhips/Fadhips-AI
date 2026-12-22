@@ -506,6 +506,25 @@ const lessonKeys=new Map()
 for(const [tag,record] of Object.entries(chatData.dialog)){
  for(const q of record.questions)lessonKeys.set(q,tag)
 }
+function terminalPlan(q){
+ const s=q.trim().replace(/^(?:(?:tolong|coba|bisa|fadhips|bantu) )+/,'')
+ if(!/^(?:terminal|jalankan|eksekusi|run|(?:buat(?:kan)?|bikin) (?:dan |lalu )?jalankan|cek versi python|python3? --version$|pwd$|ls(?: -la)?$)(?:\s|$)/.test(s))return null
+ const reject=msg=>[msg,'Terminal · tidak dijalankan']
+ const text=s.replace(/^(?:(?:buat(?:kan)?|bikin) (?:dan |lalu )?)?(?:terminal|jalankan|eksekusi|run)\s*(?:di terminal )?/,'').replace(/^(?:program |kode )?python (?!-)/,'').replace(/(?: di terminal| dong| ya| dengan python| pakai python)+$/,'')
+ const parts=text.match(/^([a-z0-9_ -]+?)(?:\s+(-?\d+(?:[ ,]+-?\d+)*))?$/)
+ const phrase=parts?.[1]?.trim()
+ const action=chatData.actions.find(row=>row.slice(2).includes(phrase))
+ if(!action)return reject('Aksi ini belum didukung. Coba “cek versi python”, “jalankan faktorial 6”, “jalankan urutkan 9 3 7” atau “jalankan fibonacci 8”.')
+ const [id,cmd]=action
+ const values=parts[2]?parts[2].split(/[ ,]+/).map(Number):[]
+ if(values.some(n=>!Number.isSafeInteger(n)||Math.abs(n)>9999999))return reject('Gunakan bilangan bulat hingga tujuh digit.')
+ const limit={faktorial:100,fibonacci:50,prima:9999999}[id]
+ if(limit&&(values.length!==1||values[0]<0||values[0]>limit))return reject('Berikan satu bilangan bulat dari 0 hingga '+limit+'.')
+ if(!limit&&(['urut','statistik'].includes(id)?values.length<1||values.length>40:values.length!==0))return reject('Periksa argumen. Urutan dan statistik menerima 1–40 bilangan.')
+ const prediction=generate('jalankan '+phrase)
+ if(prediction!==cmd)return reject('Perintah hasil model tidak cocok dengan tugas. Coba tulis ulang.')
+ return ['Kirim dari mode Asisten untuk menjalankan tugas di Docker.','Terminal · siap',[id,values,'Transformer terverifikasi']]
+}
 function trainedChat(q){
  const s=words(q).replace(/^(?:kak |tolong |eh |permisi |boleh tanya |aku mau tanya )/,'').replace(/ (?:ya|dong|nih|kak|sih|bro|fadhips|deh)$/,'')
  if(!s||/\b(jangan|bukan|tidak mau|gak mau|nggak mau|ga mau)\b/.test(s))return null
@@ -513,6 +532,8 @@ function trainedChat(q){
  const term=lookup&&(lookup[1]||lookup[2])
  let target
  if(term&&Object.hasOwn(chatData.gaul,term))target='Artinya '+chatData.gaul[term]+'.'
+ const concept=s.replace(/^(?:bisa |tolong |coba )*/,'').replace(/^(?:apa itu|apa arti|apa fungsi|apa maksud|maksud|pengertian|definisi|jelasin|jelaskan|bahas|terangkan|arti) /,'').replace(/ (?:itu apa|artinya apa|apaan|sebentar|secara singkat|apa)$/,'')
+ if(Object.hasOwn(chatData.ultra,concept))target=chatData.ultra[concept]
  const direct=lessonKeys.get(s)
  if(direct)target=chatData.dialog[direct].answer
  if(!target){
@@ -547,13 +568,15 @@ function answer(q,history,mode,onChunk){
  }
  history=history.map(h=>({...h,q:userTurn(h.q)}))
  if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
-   return ['Transformer Fadhips 1.11 punya 1.558.960 parameter dalam lima lapisan. Model gambar dihitung terpisah.','Profil lokal']
+   return ['Transformer Fadhips 1.12 punya 1.558.960 parameter dalam lima lapisan. Model gambar dihitung terpisah.','Profil lokal']
  if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){
    const key=history.map(h=>h.topic||subjects(h.q).at(-1)).find(t=>topics.includes(t))
    if(!key)return ['Topik apa yang mau disederhanakan?','Percakapan']
    const simple={cpu:'CPU mengatur dan menjalankan perintah komputer satu per satu atau dalam beberapa kelompok.',gpu:'GPU mengerjakan banyak hitungan serupa sekaligus, misalnya untuk mewarnai piksel gambar.',ram:'RAM seperti meja kerja. Makin luas mejanya, makin banyak hal yang bisa dibuka bersamaan.',ssd:'SSD seperti lemari. Isinya tetap disimpan saat laptop mati.',transformer:'Transformer membaca hubungan antarkata lalu menebak potongan kata berikutnya.',parameter:'Parameter itu angka yang berubah saat AI berlatih. Angka ini memengaruhi jawaban yang dipilih AI.'}
    return [simple[key]||examples[key]||db['apa itu '+key].split('. ')[0],'Konteks percakapan',key]
  }
+ const plan=terminalPlan(q)
+ if(plan)return plan
  const trained=trainedChat(q)
  if(trained)return trained
  const specific=specificRequest(q,history)

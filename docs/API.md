@@ -1,4 +1,4 @@
-# Fadhips AI 1.11
+# Fadhips AI 1.12
 
 Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
@@ -148,3 +148,13 @@ Server membatasi tiga pencarian bersamaan. HTTP 400 menunjukkan masukan tidak va
 ### Materi percakapan 1.10
 
 Coba pesan “Apa arti gws?” dengan model fadhips dan web bernilai false. Sumber Transformer · sesuai materi menandai jawaban yang dihasilkan dan diperiksa terhadap materi. Materi lokal · percakapan berarti jawaban diambil dari acuan. Gunakan fadhips-raw untuk menilai keluaran murni tanpa pemeriksaan.
+
+## Terminal 1.12
+
+Gunakan POST `/v1/chat/completions` dengan autentikasi yang sama dan model `fadhips`. Contoh badan permintaan:
+
+```json
+{"model":"fadhips","web":false,"messages":[{"role":"user","content":"jalankan faktorial 6"}]}
+```
+
+Periksa `fadhips_source` dan isi respons. Eksekusi sukses menampilkan perintah, stdout dan kode keluar. Parameter web hanya mengatur pencarian. Untuk mematikan terminal pada seluruh server tetapkan FADHIPS_TERMINAL=0. Hanya satu kontainer per proses server yang boleh aktif, dengan batas tunggu klien Docker 25 detik. Daftar aksi ada di README. Model fadhips-raw hanya menghasilkan teks. Endpoint /v1/terminal khusus UI lokal menerima query melalui POST dengan Origin yang cocok dan X-Fadhips bernilai terminal atau autentikasi Bearer.

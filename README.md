@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.11
+# Fadhips AI 1.12
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -23,13 +23,32 @@ bash Mulai.sh
 |---|---|---|
 | **1 · Ringan** atau Enter | Chat, API, Pixel, Diffusion | Node.js 18+ untuk API. Tidak mengunduh model foto atau memasang Python. |
 | **2 · Lengkap** | Semua fitur ringan dan studio SD-Turbo | Node.js 18+, Python 3.12, venv dan internet saat pemasangan awal. Siapkan sekitar 7 GB ruang kosong. |
+| **3 · Terminal** | Chat dan sembilan tindakan terisolasi | Node.js 18+, Docker Engine aktif, internet untuk unduhan image pertama |
 | **0 · Keluar** | Membatalkan sebelum pemasangan | Tidak ada perubahan |
 
 Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan` atau `bash Mulai.sh --lengkap`. Setelah mencoba mode lengkap, memilih mode ringan tidak menjalankan studio foto. Bobot tetap tersimpan di disk. Jika persiapan foto gagal, peluncur mencoba mode ringan. Tekan Ctrl+C untuk berhenti. Gunakan `FADHIPS_BROWSER=0 bash Mulai.sh` jika tidak ingin membuka browser otomatis.
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Baru di 1.11
+## Terminal dari chat · 1.12
+
+Jalankan `bash Mulai.sh --terminal` dari folder ZIP di Linux dengan Docker aktif. Buka http://127.0.0.1:8787/ dan coba **jalankan faktorial 6**. Hasilnya 720. Pilihan 3 menyiapkan image Docker. Pilihan lain juga dapat memakai terminal jika image sudah ada. Untuk mematikan eksekusi gunakan `FADHIPS_TERMINAL=0 bash Mulai.sh --ringan`.
+
+| Coba di Asisten otomatis atau Lokal saja | Hasil |
+|---|---|
+| cek versi python | Versi Python kontainer |
+| jalankan pwd | Direktori kerja sementara |
+| jalankan ls | Isi direktori sementara |
+| jalankan hello world | Program sapaan |
+| jalankan faktorial 6 | Faktorial dari bilangan 0–100 |
+| jalankan fibonacci 7 | Deret hingga 50 suku |
+| jalankan cek prima 97 | Uji bilangan prima |
+| jalankan urutkan 9 2 5 | Urutan naik |
+| jalankan statistik 2 4 9 | Rata-rata, median, minimum dan maksimum |
+
+Transformer menghasilkan nama perintah dari frasa yang dinormalisasi. Server hanya menjalankan aksi yang cocok dengan daftar izin. Kode Python dari templat tetap menerima argumen bilangan bulat, maksimal 40 angka tujuh digit. Setiap permintaan menggunakan kontainer baru tanpa jaringan dan tanpa direktori laptop. Hasil dan kode ditampilkan di chat. HTML mandiri dan mode Transformer murni tidak menjalankan proses. Lihat [latihan dan evaluasi](training/LATIHAN-1.12.md).
+
+## Riwayat 1.11
 
 Transformer Fadhips bertambah dari 3 menjadi 5 lapisan dan dari 1.057.552 menjadi **1.558.960 parameter**. Model mendapat 2.300 langkah latihan tambahan dengan variasi panjang kalimat dan materi seperti GitHub, DNS dan gravitasi. [Lihat pelatihan, batasan dan skor per kelompok](training/LATIHAN-1.11.md).
 
@@ -73,7 +92,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 1.11** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 1.12** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 

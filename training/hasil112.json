@@ -1,0 +1,2459 @@
+{
+  "sha256": "0637eb402f3ad5e0941b1b8d0c9b208f53b6a447269d4a87b188ae61c0072881",
+  "sets": {
+    "variasi": [
+      {
+        "q": "jelaskan ai",
+        "expected": "AI adalah kecerdasan buatan.",
+        "output": "AI adalah kecerdasan buatan."
+      },
+      {
+        "q": "apa arti python",
+        "expected": "Python adalah bahasa pemrograman.",
+        "output": "Python adalah bahasa pemrograman."
+      },
+      {
+        "q": "tolong jelaskan token",
+        "expected": "Token adalah potongan teks yang diproses model.",
+        "output": "Token adalah potongan teks yang diproses model."
+      },
+      {
+        "q": "apa yang dimaksud dengan parameter",
+        "expected": "Parameter adalah nilai yang disesuaikan saat model belajar.",
+        "output": "Parameter adalah nilai yang disesuaikan saat model belajar."
+      },
+      {
+        "q": "aku mau tahu tentang cpu",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer."
+      },
+      {
+        "q": "jelaskan ram",
+        "expected": "RAM menyimpan data sementara saat program berjalan.",
+        "output": "RAM menyimpan data sementara saat program berjalan."
+      },
+      {
+        "q": "apa arti loss",
+        "expected": "Loss mengukur kesalahan prediksi model.",
+        "output": "Loss mengukur kesalahan prediksi model."
+      },
+      {
+        "q": "tolong jelaskan dataset",
+        "expected": "Dataset adalah kumpulan contoh data.",
+        "output": "Dataset adalah kumpulan contoh data."
+      },
+      {
+        "q": "apa yang dimaksud dengan gpu",
+        "expected": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel.",
+        "output": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel."
+      },
+      {
+        "q": "aku mau tahu tentang model",
+        "expected": "Model adalah sistem yang belajar pola dari data.",
+        "output": "Model adalah sistem yang belajar pola dari data."
+      },
+      {
+        "q": "jelaskan chatbot",
+        "expected": "Chatbot adalah program yang menanggapi percakapan.",
+        "output": "Chatbot adalah program yang menanggapi percakapan."
+      },
+      {
+        "q": "apa arti epoch",
+        "expected": "Satu epoch berarti satu putaran melalui seluruh data latihan.",
+        "output": "Satu epoch berarti satu putaran melalui seluruh data latihan."
+      },
+      {
+        "q": "tolong jelaskan batch",
+        "expected": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "output": "Batch adalah sekumpulan contoh yang diproses bersama."
+      },
+      {
+        "q": "apa yang dimaksud dengan tokenizer",
+        "expected": "Tokenizer memecah teks menjadi token.",
+        "output": "Tokenizer memecah teks menjadi token."
+      },
+      {
+        "q": "aku mau tahu tentang overfitting",
+        "expected": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "output": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru."
+      },
+      {
+        "q": "jelaskan gradien",
+        "expected": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "output": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi."
+      },
+      {
+        "q": "apa arti transformer",
+        "expected": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention.",
+        "output": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention."
+      },
+      {
+        "q": "tolong jelaskan attention",
+        "expected": "Attention membantu model menimbang informasi dari token lain.",
+        "output": "Attention membantu model menimbang informasi dari token lain."
+      },
+      {
+        "q": "apa yang dimaksud dengan variabel",
+        "expected": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "output": "Variabel di Python adalah nama yang merujuk ke suatu nilai."
+      },
+      {
+        "q": "aku mau tahu tentang fungsi",
+        "expected": "Fungsi adalah blok kode yang bisa dipanggil kembali.",
+        "output": "Fungsi adalah blok kode yang bisa dipanggil kembali."
+      },
+      {
+        "q": "jelaskan list",
+        "expected": "List di Python menyimpan urutan elemen yang bisa diubah.",
+        "output": "List di Python menyimpan urutan elemen elemen yang bisa diubah."
+      },
+      {
+        "q": "apa arti string",
+        "expected": "String adalah tipe data untuk teks.",
+        "output": "String adalah tipe data untuk teks."
+      },
+      {
+        "q": "tolong jelaskan integer",
+        "expected": "Integer adalah tipe data untuk bilangan bulat.",
+        "output": "Integer adalah tipe data untuk bilangan bulat."
+      },
+      {
+        "q": "apa yang dimaksud dengan boolean",
+        "expected": "Boolean memiliki dua nilai yaitu True dan False.",
+        "output": "Boolean memiliki dua nilai yaitu True dan False."
+      },
+      {
+        "q": "aku mau tahu tentang loop",
+        "expected": "Loop menjalankan blok kode berulang kali.",
+        "output": "Loop menjalankan blok kode berulang kali."
+      },
+      {
+        "q": "jelaskan bug",
+        "expected": "Bug adalah kesalahan dalam program.",
+        "output": "Bug adalah kesalahan dalam program."
+      },
+      {
+        "q": "apa arti linux",
+        "expected": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "output": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint."
+      },
+      {
+        "q": "tolong jelaskan terminal",
+        "expected": "Terminal adalah antarmuka untuk memasukkan perintah teks.",
+        "output": "Terminal adalah antarmuka untuk memasukkan perintah teks."
+      },
+      {
+        "q": "apa yang dimaksud dengan algoritma",
+        "expected": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "output": "Algoritma adalah urutan langkah untuk menyelesaikan masalah."
+      },
+      {
+        "q": "aku mau tahu tentang kode",
+        "expected": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "output": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman."
+      },
+      {
+        "q": "jelaskan debugging",
+        "expected": "Debugging adalah proses menemukan dan memperbaiki kesalahan program.",
+        "output": "Debugging adalah proses menemukan dan memperbaiki kesalahan program."
+      },
+      {
+        "q": "apa arti inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Inferensi adalah proses menggunakan model untuk membuat prediksi."
+      },
+      {
+        "q": "halo lagi",
+        "expected": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "kamu ini siapa",
+        "expected": "Aku Fadhips, chatbot kecil untuk belajar AI.",
+        "output": "Aku Fadhips, chatbot kecil untuk belajar AI."
+      },
+      {
+        "q": "makasih ya",
+        "expected": "Sama-sama!",
+        "output": "Sama-sama!"
+      },
+      {
+        "q": "bagaimana kabar kamu",
+        "expected": "Aku siap belajar bersama kamu!",
+        "output": "Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "siapa namamu fadhips",
+        "expected": "Namaku Fadhips.",
+        "output": "Namaku Fadhips."
+      },
+      {
+        "q": "cetak halo di python",
+        "expected": "Gunakan print(\"Halo\") di Python.",
+        "output": "python3 urut.py"
+      }
+    ],
+    "uji_bebas": [
+      {
+        "q": "boleh terangkan arti cpu secara singkat",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer."
+      },
+      {
+        "q": "apa sih gunanya ram di laptop",
+        "expected": "RAM menyimpan data sementara saat program berjalan.",
+        "output": "Optimizer sedi urut."
+      },
+      {
+        "q": "aku mau belajar istilah embedding",
+        "expected": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "output": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "bisa jelasin apa itu bpe dong",
+        "expected": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "output": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul."
+      },
+      {
+        "q": "tolong terangkan soal algoritma",
+        "expected": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "output": "Algoritma adalah urutan langkah untuk menyelesaikan masalah."
+      },
+      {
+        "q": "jelasin overfitting dong",
+        "expected": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "output": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru."
+      },
+      {
+        "q": "aku penasaran dengan arti machine learning",
+        "expected": "Machine learning adalah cara membuat komputer belajar pola dari data.",
+        "output": "Machine learning adalah cara membuat komputer belajar pola dari data."
+      },
+      {
+        "q": "apa sih yang disebut jaringan saraf",
+        "expected": "Jaringan saraf menyusun neuron dalam lapisan untuk mempelajari pola.",
+        "output": "Artinya on."
+      },
+      {
+        "q": "aku ingin belajar tentang html nih",
+        "expected": "HTML mengatur struktur isi halaman web.",
+        "output": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "apa maksudnya dataset ya",
+        "expected": "Dataset adalah kumpulan contoh data.",
+        "output": "Dataset adalah kumpulan contoh data."
+      },
+      {
+        "q": "kalau di python variabel itu apa sih",
+        "expected": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "output": "Variabel di Python adalah nama yang merujuk ke suatu nilai."
+      },
+      {
+        "q": "kasih tahu aku tentang git dong",
+        "expected": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "apa maksud istilah validasi",
+        "expected": "Validasi mengukur hasil pada data terpisah untuk memilih model.",
+        "output": "Validasi mengukur hasil pada data terpisah untuk memilih model."
+      },
+      {
+        "q": "saya baru belajar apa itu rekursi",
+        "expected": "Rekursi terjadi saat fungsi memanggil dirinya sendiri.",
+        "output": "Rekursi terjadi saat fungsi memanggil dirinya sendiri."
+      },
+      {
+        "q": "halo jelaskan arti learning rate",
+        "expected": "Learning rate mengatur besar langkah pembaruan parameter.",
+        "output": "Learning rate mengatur besar langkah pembaruan parameter."
+      },
+      {
+        "q": "jelasin kepadaku apa itu ssd",
+        "expected": "SSD adalah penyimpanan yang memakai memori flash.",
+        "output": "SSD adalah penyimpanan yang memakai memori flash."
+      },
+      {
+        "q": "arti kata piksel apa ya",
+        "expected": "Piksel adalah satu elemen gambar digital.",
+        "output": "Piksel adalah satu elemen gambar digital."
+      },
+      {
+        "q": "tolong terangkan tentang sistem operasi",
+        "expected": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi.",
+        "output": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi."
+      },
+      {
+        "q": "boleh tahu pengertian inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Inferensi adalah proses menggunakan model untuk membuat prediksi."
+      },
+      {
+        "q": "apa yang dimaksud dengan deep learning ya",
+        "expected": "Deep learning memakai jaringan saraf dengan banyak lapisan.",
+        "output": "Deep learning memakai jaringan saraf dengan banyak lapisan."
+      }
+    ],
+    "uji_baru": [
+      {
+        "q": "kak aku kurang paham soal tensor",
+        "expected": "Tensor adalah susunan angka dengan nol atau lebih dimensi.",
+        "output": "Tensor adalah susunan angka dengan nol atau lebih dimensi."
+      },
+      {
+        "q": "aku sering dengar kata api apa maksudnya",
+        "expected": "API adalah antarmuka agar program dapat saling berkomunikasi.",
+        "output": "API adalah antarmuka agar program dapat saling berkomunikasi."
+      },
+      {
+        "q": "definisi gradien menurutmu apa",
+        "expected": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "output": "Artinya ketemu."
+      },
+      {
+        "q": "ceritakan sedikit tentang css",
+        "expected": "CSS mengatur tampilan halaman web.",
+        "output": "CSS mengatur tampilan halaman web."
+      },
+      {
+        "q": "kenapa orang pakai git",
+        "expected": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "output": "python3 urut.py"
+      },
+      {
+        "q": "jelaskan dong yang dimaksud klasifikasi",
+        "expected": "Klasifikasi memilih kategori untuk suatu masukan.",
+        "output": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "tolong kasih penjelasan singkat soal embedding",
+        "expected": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "output": "Artinya semoga lekas sembuh."
+      },
+      {
+        "q": "arti cpu buat pemula",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer."
+      },
+      {
+        "q": "bisa bantu jelasin apa itu python",
+        "expected": "Python adalah bahasa pemrograman.",
+        "output": "Python adalah bahasa pemrograman."
+      },
+      {
+        "q": "apa maksudnya parameter fungsi di python",
+        "expected": "Parameter fungsi adalah nama untuk menerima masukan saat fungsi dipanggil.",
+        "output": "Parameter adalah nilai yang disesuaikan saat model belajar."
+      },
+      {
+        "q": "kamu ngerti istilah attention gak",
+        "expected": "Attention membantu model menimbang informasi dari token lain.",
+        "output": "Attention membantu model menimbang informasi dari token lain."
+      },
+      {
+        "q": "apaan sih yang dimaksud bpe",
+        "expected": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "output": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul."
+      },
+      {
+        "q": "boleh tahu apa itu boolean",
+        "expected": "Boolean memiliki dua nilai yaitu True dan False.",
+        "output": "Boolean memiliki dua nilai yaitu True dan False."
+      },
+      {
+        "q": "aku nggak ngerti maksud dari tokenizer",
+        "expected": "Tokenizer memecah teks menjadi token.",
+        "output": "Tokenizer memecah teks menjadi token."
+      },
+      {
+        "q": "mau nanya apa itu cnn ya",
+        "expected": "CNN memakai filter yang bergeser untuk mengenali pola lokal.",
+        "output": "CNN memakai filter yang bergeser untuk mengenali pola lokal."
+      },
+      {
+        "q": "tolong bahas topik inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Artinya semoga lekas sembuh."
+      },
+      {
+        "q": "kalau istilah batch maksudnya apa",
+        "expected": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "output": "Batch adalah sekumpulan contoh yang diproses bersama."
+      },
+      {
+        "q": "jelasin kode itu apa sih",
+        "expected": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "output": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman."
+      },
+      {
+        "q": "aku pengin tahu definisi browser",
+        "expected": "Browser adalah aplikasi untuk membuka halaman web.",
+        "output": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "tolong jelaskan secara sederhana soal linux",
+        "expected": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "output": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint."
+      }
+    ],
+    "dialog": [
+      {
+        "q": "hallo teman baik",
+        "expected": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "output": "Bagian mana yang belum kamu pahami?"
+      },
+      {
+        "q": "hallo juga kak",
+        "expected": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "output": "Sampai jumpa lagi!"
+      },
+      {
+        "q": "boleh tanya kamu bisa apa aja",
+        "expected": "Aku bisa menjawab pertanyaan dan memberi contoh kode.",
+        "output": "Aku bisa menjawab pertanyaan dan memberi contoh kode."
+      },
+      {
+        "q": "apa saja kemampuan kamu",
+        "expected": "Aku bisa menjawab pertanyaan dan memberi contoh kode.",
+        "output": "Aku bisa menjawab pertanyaan dan memberi contoh kode."
+      },
+      {
+        "q": "kamu ini siapa sebenarnya",
+        "expected": "Aku Fadhips, chatbot kecil untuk belajar AI.",
+        "output": "Aku bisa menjawab pertanyaan dan memberi contoh kode."
+      },
+      {
+        "q": "gimana kabar kamu hari ini bro",
+        "expected": "Aku siap belajar bersama kamu!",
+        "output": "Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "mksh banyak kak",
+        "expected": "Sama-sama!",
+        "output": "Sama-sama!"
+      },
+      {
+        "q": "kamu udah makan belom nih",
+        "expected": "Aku AI, jadi tidak makan. Kamu sudah makan?",
+        "output": "Aku AI, jadi tidak makan. Kamu sudah makan?"
+      },
+      {
+        "q": "aku lagi laper banget nih",
+        "expected": "Kamu mau ide makanan sederhana?",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "tolong bantu pr mtk aku",
+        "expected": "Kirim soal matematikanya, yuk kita bahas.",
+        "output": "Kirim soal matematikanya, yuk kita bahas."
+      },
+      {
+        "q": "aku belum paham nih kak",
+        "expected": "Bagian mana yang belum kamu pahami?",
+        "output": "Bagian mana yang belum kamu pahami?"
+      },
+      {
+        "q": "tips buat ulangan besok",
+        "expected": "Coba latihan soal lalu periksa jawabanmu.",
+        "output": "Coba latihan soal lalu periksa jawabanmu."
+      },
+      {
+        "q": "cara menyusun presentasi",
+        "expected": "Mulai dari tujuan, isi utama, lalu kesimpulan.",
+        "output": "Mulai dari tujuan, isi utama, lalu kesimpulan."
+      },
+      {
+        "q": "apa saja isi laporan mingguan",
+        "expected": "Tulis hasil kerja, kendala dan rencana berikutnya.",
+        "output": "Tulis hasil kerja, kendala dan rencana berikutnya."
+      },
+      {
+        "q": "boleh aku curhat sekarang",
+        "expected": "Coba ceritakan apa yang terjadi.",
+        "output": "Coba ceritakan apa yang terjadi."
+      },
+      {
+        "q": "kapan berdirinya pssi",
+        "expected": "PSSI berdiri pada 19 April 1930 di Yogyakarta.",
+        "output": "PSSI berdiri pada 19 April 1930 di Yogyakarta."
+      },
+      {
+        "q": "arti prolog dalam drama apa",
+        "expected": "Prolog adalah bagian pembuka cerita.",
+        "output": "Prolog adalah bagian pembuka cerita."
+      },
+      {
+        "q": "apa arti n_vocab",
+        "expected": "Jumlah token dalam kosakata model.",
+        "output": "Jumlah token dalam kosakata model."
+      },
+      {
+        "q": "kasih jokes garing nih",
+        "expected": "Ikan apa yang selalu diam? Ikan paus.",
+        "output": "Ikan apa yang selalu diam? Ikan paus."
+      },
+      {
+        "q": "boleh minta lelucon tentang makanan",
+        "expected": "Kenapa bikin tempe lama? Karena ke-delay.",
+        "output": "Kondenapa bikinurangim adalah Bu ga."
+      },
+      {
+        "q": "aku capek banget belajar",
+        "expected": "Istirahat sebentar lalu coba pelan-pelan.",
+        "output": "Istirahat sebentar lalu coba pelan-pelan."
+      },
+      {
+        "q": "apa arti github sih",
+        "expected": "GitHub adalah layanan untuk menyimpan proyek Git.",
+        "output": "GitHub adalah layanan untuk menyimpan proyek Git."
+      },
+      {
+        "q": "bisa jelasin fotosintesis singkat",
+        "expected": "Fotosintesis memakai cahaya untuk membuat gula.",
+        "output": "Fotosintesis memakai cahaya untuk membuat gula."
+      },
+      {
+        "q": "pengertian gravitasi itu apa",
+        "expected": "Gravitasi adalah gaya tarik antara benda bermassa.",
+        "output": "Gravitasi adalah gaya tarik antara benda bermassa."
+      },
+      {
+        "q": "apa maksud median dalam matematika",
+        "expected": "Median adalah nilai tengah data terurut.",
+        "output": "Median adalah nilai tengah setelah data diurutkan."
+      }
+    ],
+    "gaul": [
+      {
+        "q": "kak apa arti pgn sih",
+        "expected": "Artinya ingin.",
+        "output": "PNG adalah format gambar dengan kompresi tanpa kehilangan data."
+      },
+      {
+        "q": "kak apa arti dlm sih",
+        "expected": "Artinya dalam.",
+        "output": "Artinya dalam."
+      },
+      {
+        "q": "kak apa arti knp sih",
+        "expected": "Artinya kenapa.",
+        "output": "Artinya kenapa."
+      },
+      {
+        "q": "kak apa arti jd sih",
+        "expected": "Artinya jadi.",
+        "output": "Artinya jadi."
+      },
+      {
+        "q": "kak apa arti lgi sih",
+        "expected": "Artinya lagi.",
+        "output": "Artinya lagi."
+      },
+      {
+        "q": "kak apa arti pny sih",
+        "expected": "Artinya punya.",
+        "output": "PNG adalah format gambar dengan kompresi tanpa kehilangan data."
+      },
+      {
+        "q": "kak apa arti kmu sih",
+        "expected": "Artinya kamu.",
+        "output": "Artinya kamu."
+      },
+      {
+        "q": "kak apa arti dlu sih",
+        "expected": "Artinya dulu.",
+        "output": "Artinya dulu."
+      },
+      {
+        "q": "kak apa arti tpi sih",
+        "expected": "Artinya tapi.",
+        "output": "Artinya tapi."
+      },
+      {
+        "q": "kak apa arti ksh sih",
+        "expected": "Artinya kasih.",
+        "output": "Artinya kasih."
+      },
+      {
+        "q": "kak apa arti msh sih",
+        "expected": "Artinya masih.",
+        "output": "Artinya masih."
+      },
+      {
+        "q": "kak apa arti brp sih",
+        "expected": "Artinya berapa.",
+        "output": "Artinya berapa."
+      },
+      {
+        "q": "kak apa arti wkt sih",
+        "expected": "Artinya waktu.",
+        "output": "Artinya waktu."
+      },
+      {
+        "q": "kak apa arti sdh sih",
+        "expected": "Artinya sudah.",
+        "output": "Artinya sudah."
+      },
+      {
+        "q": "kak apa arti udh sih",
+        "expected": "Artinya sudah.",
+        "output": "Artinya sudah."
+      },
+      {
+        "q": "kak apa arti dgn sih",
+        "expected": "Artinya dengan.",
+        "output": "Artinya jangan."
+      },
+      {
+        "q": "kak apa arti bwt sih",
+        "expected": "Artinya buat.",
+        "output": "Artinya buat."
+      },
+      {
+        "q": "kak apa arti gpp sih",
+        "expected": "Artinya tidak apa-apa.",
+        "output": "Artinya tidak apa-apa."
+      },
+      {
+        "q": "kak apa arti smg sih",
+        "expected": "Artinya semoga.",
+        "output": "Artinya semoga."
+      },
+      {
+        "q": "kak apa arti gak sih",
+        "expected": "Artinya tidak.",
+        "output": "Artinya tidak."
+      },
+      {
+        "q": "kak apa arti dmn sih",
+        "expected": "Artinya di mana.",
+        "output": "Artinya di mana."
+      },
+      {
+        "q": "kak apa arti aja sih",
+        "expected": "Artinya saja.",
+        "output": "Artinya saja."
+      },
+      {
+        "q": "kak apa arti jln sih",
+        "expected": "Artinya jalan.",
+        "output": "Artinya jalan."
+      },
+      {
+        "q": "kak apa arti gk sih",
+        "expected": "Artinya tidak.",
+        "output": "Artinya tidak."
+      },
+      {
+        "q": "kak apa arti lht sih",
+        "expected": "Artinya lihat.",
+        "output": "Artinya lihat."
+      },
+      {
+        "q": "kak apa arti kmrn sih",
+        "expected": "Artinya kemarin.",
+        "output": "Artinya kemarin."
+      },
+      {
+        "q": "kak apa arti bls sih",
+        "expected": "Artinya balas.",
+        "output": "Artinya balas."
+      },
+      {
+        "q": "kak apa arti cpt sih",
+        "expected": "Artinya cepat.",
+        "output": "Artinya cepat."
+      },
+      {
+        "q": "kak apa arti gmn sih",
+        "expected": "Artinya bagaimana.",
+        "output": "Artinya bagaimana."
+      },
+      {
+        "q": "kak apa arti jga sih",
+        "expected": "Artinya juga.",
+        "output": "Artinya juga."
+      },
+      {
+        "q": "kak apa arti bhs sih",
+        "expected": "Artinya bahasa.",
+        "output": "Artinya bahasa."
+      },
+      {
+        "q": "kak apa arti blm sih",
+        "expected": "Artinya belum.",
+        "output": "Artinya belum."
+      },
+      {
+        "q": "kak apa arti skrg sih",
+        "expected": "Artinya sekarang.",
+        "output": "Artinya sekarang."
+      },
+      {
+        "q": "kak apa arti bsk sih",
+        "expected": "Artinya besok.",
+        "output": "Artinya besok."
+      },
+      {
+        "q": "kak apa arti jgn sih",
+        "expected": "Artinya jangan.",
+        "output": "Artinya jangan."
+      },
+      {
+        "q": "kak apa arti org sih",
+        "expected": "Artinya orang.",
+        "output": "Artinya orang."
+      },
+      {
+        "q": "kak apa arti makasih sih",
+        "expected": "Artinya terima kasih.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "kak apa arti hallo sih",
+        "expected": "Artinya halo.",
+        "output": "Artinya halo."
+      },
+      {
+        "q": "kak apa arti mksd sih",
+        "expected": "Artinya maksud.",
+        "output": "Artinya maksud."
+      },
+      {
+        "q": "kak apa arti bntu sih",
+        "expected": "Artinya bantu.",
+        "output": "Artinya bantu."
+      },
+      {
+        "q": "kak apa arti tnya sih",
+        "expected": "Artinya tanya.",
+        "output": "Artinya tanya."
+      },
+      {
+        "q": "kak apa arti ktmu sih",
+        "expected": "Artinya ketemu.",
+        "output": "Artinya ketemu."
+      },
+      {
+        "q": "kak apa arti smua sih",
+        "expected": "Artinya semua.",
+        "output": "Artinya semua."
+      },
+      {
+        "q": "kak apa arti mksh sih",
+        "expected": "Artinya terima kasih.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "kak apa arti temen sih",
+        "expected": "Artinya teman.",
+        "output": "Artinya teman."
+      },
+      {
+        "q": "kak apa arti kpan sih",
+        "expected": "Artinya kapan.",
+        "output": "Artinya kapan."
+      },
+      {
+        "q": "kak apa arti maap sih",
+        "expected": "Artinya maaf.",
+        "output": "Artinya maaf."
+      },
+      {
+        "q": "kak apa arti slmt sih",
+        "expected": "Artinya selamat.",
+        "output": "Artinya selamat."
+      },
+      {
+        "q": "kak apa arti pgen sih",
+        "expected": "Artinya ingin.",
+        "output": "Artinya ingin."
+      },
+      {
+        "q": "kak apa arti tmpt sih",
+        "expected": "Artinya tempat.",
+        "output": "Artinya tempat."
+      },
+      {
+        "q": "kak apa arti emg sih",
+        "expected": "Artinya memang.",
+        "output": "Artinya memang."
+      },
+      {
+        "q": "kak apa arti hdp sih",
+        "expected": "Artinya hidup.",
+        "output": "Artinya hidup."
+      },
+      {
+        "q": "kak apa arti wkwk sih",
+        "expected": "Artinya tertawa terbahak-bahak.",
+        "output": "Artinya tertawa terbahak-bahak."
+      },
+      {
+        "q": "kak apa arti baper sih",
+        "expected": "Artinya bawa perasaan.",
+        "output": "Artinya bawa perasaan."
+      },
+      {
+        "q": "kak apa arti gabut sih",
+        "expected": "Artinya tidak ada kegiatan.",
+        "output": "Artinya tidak ada kegiatan."
+      },
+      {
+        "q": "kak apa arti kudet sih",
+        "expected": "Artinya kurang update.",
+        "output": "Artinya kurang update."
+      },
+      {
+        "q": "kak apa arti mimin sih",
+        "expected": "Artinya admin.",
+        "output": "Artinya admin."
+      },
+      {
+        "q": "kak apa arti gws sih",
+        "expected": "Artinya semoga lekas sembuh.",
+        "output": "Artinya semoga lekas sembuh."
+      },
+      {
+        "q": "kak apa arti btw sih",
+        "expected": "Artinya omong-omong.",
+        "output": "Artinya omong-omong."
+      }
+    ],
+    "gaul_baru": [
+      {
+        "q": "permisi pgn itu maksudnya apa ya",
+        "expected": "Artinya ingin.",
+        "output": "Artinya ingin."
+      },
+      {
+        "q": "permisi dlm itu maksudnya apa ya",
+        "expected": "Artinya dalam.",
+        "output": "Artinya dalam."
+      },
+      {
+        "q": "permisi knp itu maksudnya apa ya",
+        "expected": "Artinya kenapa.",
+        "output": "Artinya kenapa."
+      },
+      {
+        "q": "permisi jd itu maksudnya apa ya",
+        "expected": "Artinya jadi.",
+        "output": "Artinya masih."
+      },
+      {
+        "q": "permisi lgi itu maksudnya apa ya",
+        "expected": "Artinya lagi.",
+        "output": "Artinya lagi."
+      },
+      {
+        "q": "permisi pny itu maksudnya apa ya",
+        "expected": "Artinya punya.",
+        "output": "PNG adalah format gambar dengan kompresi tanpa ke dan menjalankan sklien dilien."
+      },
+      {
+        "q": "permisi kmu itu maksudnya apa ya",
+        "expected": "Artinya kamu.",
+        "output": "Artinya kamu."
+      },
+      {
+        "q": "permisi dlu itu maksudnya apa ya",
+        "expected": "Artinya dulu.",
+        "output": "Artinya dulu."
+      },
+      {
+        "q": "permisi tpi itu maksudnya apa ya",
+        "expected": "Artinya tapi.",
+        "output": "Artinya tapi."
+      },
+      {
+        "q": "permisi ksh itu maksudnya apa ya",
+        "expected": "Artinya kasih.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "permisi msh itu maksudnya apa ya",
+        "expected": "Artinya masih.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "permisi brp itu maksudnya apa ya",
+        "expected": "Artinya berapa.",
+        "output": "Artinya berapa."
+      },
+      {
+        "q": "permisi wkt itu maksudnya apa ya",
+        "expected": "Artinya waktu.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "permisi sdh itu maksudnya apa ya",
+        "expected": "Artinya sudah.",
+        "output": "Artinya sudah."
+      },
+      {
+        "q": "permisi udh itu maksudnya apa ya",
+        "expected": "Artinya sudah.",
+        "output": "Artinya sudah."
+      },
+      {
+        "q": "permisi dgn itu maksudnya apa ya",
+        "expected": "Artinya dengan.",
+        "output": "Artinya dengan."
+      },
+      {
+        "q": "permisi bwt itu maksudnya apa ya",
+        "expected": "Artinya buat.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "permisi gpp itu maksudnya apa ya",
+        "expected": "Artinya tidak apa-apa.",
+        "output": "Artinya tidak apa-apa."
+      },
+      {
+        "q": "permisi smg itu maksudnya apa ya",
+        "expected": "Artinya semoga.",
+        "output": "Artinya semoga."
+      },
+      {
+        "q": "permisi gak itu maksudnya apa ya",
+        "expected": "Artinya tidak.",
+        "output": "Artinya juga."
+      },
+      {
+        "q": "permisi dmn itu maksudnya apa ya",
+        "expected": "Artinya di mana.",
+        "output": "Artinya di mana."
+      },
+      {
+        "q": "permisi aja itu maksudnya apa ya",
+        "expected": "Artinya saja.",
+        "output": "Artinya saja."
+      },
+      {
+        "q": "permisi jln itu maksudnya apa ya",
+        "expected": "Artinya jalan.",
+        "output": "Artinya jalan."
+      },
+      {
+        "q": "permisi gk itu maksudnya apa ya",
+        "expected": "Artinya tidak.",
+        "output": "Artinya semoga lekas sembuh."
+      },
+      {
+        "q": "permisi lht itu maksudnya apa ya",
+        "expected": "Artinya lihat.",
+        "output": "Artinya lihat."
+      },
+      {
+        "q": "permisi kmrn itu maksudnya apa ya",
+        "expected": "Artinya kemarin.",
+        "output": "Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "permisi bls itu maksudnya apa ya",
+        "expected": "Artinya balas.",
+        "output": "Artinya balas."
+      },
+      {
+        "q": "permisi cpt itu maksudnya apa ya",
+        "expected": "Artinya cepat.",
+        "output": "Artinya cepat."
+      },
+      {
+        "q": "permisi gmn itu maksudnya apa ya",
+        "expected": "Artinya bagaimana.",
+        "output": "Artinya bagaimana."
+      },
+      {
+        "q": "permisi jga itu maksudnya apa ya",
+        "expected": "Artinya juga.",
+        "output": "Artinya juga."
+      },
+      {
+        "q": "permisi bhs itu maksudnya apa ya",
+        "expected": "Artinya bahasa.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "permisi blm itu maksudnya apa ya",
+        "expected": "Artinya belum.",
+        "output": "Artinya belum."
+      },
+      {
+        "q": "permisi skrg itu maksudnya apa ya",
+        "expected": "Artinya sekarang.",
+        "output": "Artinya sekarang."
+      },
+      {
+        "q": "permisi bsk itu maksudnya apa ya",
+        "expected": "Artinya besok.",
+        "output": "Artinya masih."
+      },
+      {
+        "q": "permisi jgn itu maksudnya apa ya",
+        "expected": "Artinya jangan.",
+        "output": "Artinya jangan."
+      },
+      {
+        "q": "permisi org itu maksudnya apa ya",
+        "expected": "Artinya orang.",
+        "output": "Artinya orang."
+      },
+      {
+        "q": "permisi makasih itu maksudnya apa ya",
+        "expected": "Artinya terima kasih.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "permisi hallo itu maksudnya apa ya",
+        "expected": "Artinya halo.",
+        "output": "Artinya halo."
+      },
+      {
+        "q": "permisi mksd itu maksudnya apa ya",
+        "expected": "Artinya maksud.",
+        "output": "Artinya maksud."
+      },
+      {
+        "q": "permisi bntu itu maksudnya apa ya",
+        "expected": "Artinya bantu.",
+        "output": "Artinya bantu."
+      },
+      {
+        "q": "permisi tnya itu maksudnya apa ya",
+        "expected": "Artinya tanya.",
+        "output": "Artinya tanya."
+      },
+      {
+        "q": "permisi ktmu itu maksudnya apa ya",
+        "expected": "Artinya ketemu.",
+        "output": "Artinya ketemu."
+      },
+      {
+        "q": "permisi smua itu maksudnya apa ya",
+        "expected": "Artinya semua.",
+        "output": "Artinya semua."
+      },
+      {
+        "q": "permisi mksh itu maksudnya apa ya",
+        "expected": "Artinya terima kasih.",
+        "output": "Artinya terima kasih."
+      },
+      {
+        "q": "permisi temen itu maksudnya apa ya",
+        "expected": "Artinya teman.",
+        "output": "Artinya teman."
+      },
+      {
+        "q": "permisi kpan itu maksudnya apa ya",
+        "expected": "Artinya kapan.",
+        "output": "Artinya kamu."
+      },
+      {
+        "q": "permisi maap itu maksudnya apa ya",
+        "expected": "Artinya maaf.",
+        "output": "Artinya masih."
+      },
+      {
+        "q": "permisi slmt itu maksudnya apa ya",
+        "expected": "Artinya selamat.",
+        "output": "Artinya selamat."
+      },
+      {
+        "q": "permisi pgen itu maksudnya apa ya",
+        "expected": "Artinya ingin.",
+        "output": "Artinya ingin."
+      },
+      {
+        "q": "permisi tmpt itu maksudnya apa ya",
+        "expected": "Artinya tempat.",
+        "output": "Artinya tempat."
+      },
+      {
+        "q": "permisi emg itu maksudnya apa ya",
+        "expected": "Artinya memang.",
+        "output": "Artinya memang."
+      },
+      {
+        "q": "permisi hdp itu maksudnya apa ya",
+        "expected": "Artinya hidup.",
+        "output": "Artinya berapa."
+      },
+      {
+        "q": "permisi wkwk itu maksudnya apa ya",
+        "expected": "Artinya tertawa terbahak-bahak.",
+        "output": "Artinya tertawa terbahak-bahak."
+      },
+      {
+        "q": "permisi baper itu maksudnya apa ya",
+        "expected": "Artinya bawa perasaan.",
+        "output": "Artinya bawa perasaan."
+      },
+      {
+        "q": "permisi gabut itu maksudnya apa ya",
+        "expected": "Artinya tidak ada kegiatan.",
+        "output": "Artinya tidak ada kegiatan."
+      },
+      {
+        "q": "permisi kudet itu maksudnya apa ya",
+        "expected": "Artinya kurang update.",
+        "output": "Artinya kurang update."
+      },
+      {
+        "q": "permisi mimin itu maksudnya apa ya",
+        "expected": "Artinya admin.",
+        "output": "Artinya admin."
+      },
+      {
+        "q": "permisi gws itu maksudnya apa ya",
+        "expected": "Artinya semoga lekas sembuh.",
+        "output": "Artinya semoga lekas sembuh."
+      },
+      {
+        "q": "permisi btw itu maksudnya apa ya",
+        "expected": "Artinya omong-omong.",
+        "output": "Artinya omong-omong."
+      }
+    ],
+    "materi": [
+      {
+        "q": "permisi bisa terangkan github sebentar",
+        "expected": "GitHub adalah layanan untuk menyimpan proyek Git dan meninjau perubahan bersama.",
+        "output": "GitHub adalah layanan untuk menyimpan proyek Git dan meninjau perubahan bersama."
+      },
+      {
+        "q": "permisi bisa terangkan repositori sebentar",
+        "expected": "Repositori menyimpan berkas proyek beserta riwayat perubahannya.",
+        "output": "Repositori menyimpan berkas proyek beserta riwayat perubahannya."
+      },
+      {
+        "q": "permisi bisa terangkan commit sebentar",
+        "expected": "Commit merekam satu perubahan atau sekumpulan perubahan dalam riwayat Git.",
+        "output": "Commit merekam satu perubahan atau sekumpulan perubahan dalam dalam riwayat Git."
+      },
+      {
+        "q": "permisi bisa terangkan branch sebentar",
+        "expected": "Branch adalah penunjuk ke satu jalur riwayat Git.",
+        "output": "Branch adalah penunjuk ke satu jalur riwayat Git."
+      },
+      {
+        "q": "permisi bisa terangkan docker sebentar",
+        "expected": "Docker menjalankan aplikasi dalam kontainer dengan dependensi yang ditentukan proyek.",
+        "output": "Docker menjalankan aplikasi dalam kontainer dengan dependensi yang ditentukan proyek."
+      },
+      {
+        "q": "permisi bisa terangkan localhost sebentar",
+        "expected": "Localhost adalah nama yang menunjuk kembali ke komputer yang sedang kamu gunakan.",
+        "output": "Localhost adalah nama yang menunjuk kembali ke komputer yang sedang kamu gunakan."
+      },
+      {
+        "q": "permisi bisa terangkan server sebentar",
+        "expected": "Server adalah program atau perangkat yang melayani permintaan klien.",
+        "output": "Entikt y"
+      },
+      {
+        "q": "permisi bisa terangkan endpoint sebentar",
+        "expected": "Endpoint adalah alamat layanan API untuk operasi tertentu.",
+        "output": "Endpoint adalah alamat layanan API untuk operasi tertentu."
+      },
+      {
+        "q": "permisi bisa terangkan api key sebentar",
+        "expected": "API key adalah kunci untuk mengakses layanan.",
+        "output": "API key adalah kunci untuk mengakses layanan."
+      },
+      {
+        "q": "permisi bisa terangkan http sebentar",
+        "expected": "HTTP adalah aturan pertukaran permintaan dan respons antara klien dan server.",
+        "output": "Artinya sudah."
+      },
+      {
+        "q": "permisi bisa terangkan https sebentar",
+        "expected": "HTTPS melindungi lalu lintas HTTP dengan TLS sehingga orang di jaringan lebih sulit membaca atau mengubah isinya.",
+        "output": "Aran-apa."
+      },
+      {
+        "q": "permisi bisa terangkan dns sebentar",
+        "expected": "DNS membantu menerjemahkan nama domain ke informasi seperti alamat IP.",
+        "output": "DNS membantu menerjemahkan nama domain ke informasi seperti alamat IP."
+      },
+      {
+        "q": "permisi bisa terangkan ip address sebentar",
+        "expected": "Alamat IP mengidentifikasi antarmuka perangkat dalam jaringan IP.",
+        "output": "Alamat IP mengidentifikasi antarmuka perangkat dalam jaringan IP."
+      },
+      {
+        "q": "permisi bisa terangkan wifi sebentar",
+        "expected": "Wi-Fi menghubungkan perangkat ke jaringan lokal lewat gelombang radio.",
+        "output": "Wintikamukami menghula dari variabel, kondisi dan perulangan."
+      },
+      {
+        "q": "permisi bisa terangkan internet sebentar",
+        "expected": "Internet adalah jaringan global yang menghubungkan banyak jaringan komputer.",
+        "output": "Internet adalah jaringan global yang menghubungkan banyak jaringan komputer."
+      },
+      {
+        "q": "permisi bisa terangkan hdd sebentar",
+        "expected": "HDD menyimpan data pada piringan magnetik yang berputar.",
+        "output": "Artinya dengan."
+      },
+      {
+        "q": "permisi bisa terangkan vram sebentar",
+        "expected": "VRAM adalah memori untuk data grafis atau perhitungan GPU.",
+        "output": "VRAM adalah memori untuk data grafis atau perhitungan GPU."
+      },
+      {
+        "q": "permisi bisa terangkan linux mint sebentar",
+        "expected": "Linux Mint adalah distribusi Linux untuk komputer desktop.",
+        "output": "Linux Mint adalah distribusi Linux untuk komputer desktop."
+      },
+      {
+        "q": "permisi bisa terangkan bash sebentar",
+        "expected": "Bash membaca perintah terminal dan menjalankan skrip shell.",
+        "output": "Bash membaca perintah terminal dan menjalankan skrip shell."
+      },
+      {
+        "q": "permisi bisa terangkan node.js sebentar",
+        "expected": "Node.js menjalankan JavaScript di luar browser, misalnya untuk membuat server.",
+        "output": "Node.js menjalankan JavaScript di luar browser, misalnya untuk membuat server."
+      },
+      {
+        "q": "permisi bisa terangkan npm sebentar",
+        "expected": "npm mengelola paket JavaScript dan menjalankan skrip proyek.",
+        "output": "Persentase adalah benarkan sur yang mainikan kepada seperti sur su."
+      },
+      {
+        "q": "permisi bisa terangkan typescript sebentar",
+        "expected": "TypeScript menambahkan pemeriksaan tipe pada JavaScript sebelum program dijalankan.",
+        "output": "TypeScript menambahkan pemeriksaan tipe pada JavaScript sebelum sebelum"
+      },
+      {
+        "q": "permisi bisa terangkan array sebentar",
+        "expected": "Array menyimpan elemen yang bisa diakses berdasarkan indeks.",
+        "output": "Array menyimpan elemen yang bisa diakses berdasarkan indeks."
+      },
+      {
+        "q": "permisi bisa terangkan if else sebentar",
+        "expected": "If memilih blok kode saat kondisi benar.",
+        "output": "Ifilter membafibenarkan gambar Gitar."
+      },
+      {
+        "q": "permisi bisa terangkan regex sebentar",
+        "expected": "Regex adalah pola untuk mencari bagian teks tertentu.",
+        "output": "Regex adalah pola untuk mencari bagian teks tertentu."
+      },
+      {
+        "q": "permisi bisa terangkan framework sebentar",
+        "expected": "Framework menyediakan struktur dan komponen dasar untuk membuat aplikasi.",
+        "output": "Framework menyediakan struktur dan komponen dasar untuk membuat aplikasi."
+      },
+      {
+        "q": "permisi bisa terangkan library sebentar",
+        "expected": "Library adalah kumpulan kode siap pakai yang bisa dipanggil program.",
+        "output": "Library adalah kumpulan kode siap pakai yang bisa dipanggil program."
+      },
+      {
+        "q": "permisi bisa terangkan frontend sebentar",
+        "expected": "Frontend adalah bagian aplikasi yang dilihat dan digunakan langsung oleh pengguna.",
+        "output": "Frontend adalah bagian aplikasi yang dilihat dan digunakan langsung oleh pengguna."
+      },
+      {
+        "q": "permisi bisa terangkan backend sebentar",
+        "expected": "Backend menerima permintaan, memproses data dan mengirim hasil ke klien.",
+        "output": "Backend menerima permintaan, memproses data dan mengirim hasil ke klien."
+      },
+      {
+        "q": "permisi bisa terangkan ui sebentar",
+        "expected": "UI adalah tampilan dan kontrol yang dipakai untuk berinteraksi dengan aplikasi.",
+        "output": "PyTuple adalah pustaka untuk komputasi tensor dan pembelajaran mesin."
+      },
+      {
+        "q": "permisi bisa terangkan ux sebentar",
+        "expected": "UX adalah pengalaman pengguna saat menyelesaikan tugas dengan produk.",
+        "output": "UX adalah pengalaman pengguna saat menyelesaikan tugas dengan produk."
+      },
+      {
+        "q": "permisi bisa terangkan sd turbo sebentar",
+        "expected": "SD-Turbo adalah model pralatih dari Stability AI untuk membuat gambar dalam sedikit langkah.",
+        "output": "SD-Turbo adalah model pralatih dari Stabilientuk untuk sedikit langkah."
+      },
+      {
+        "q": "permisi bisa terangkan diffusion sebentar",
+        "expected": "Model diffusion belajar mengurangi derau secara bertahap untuk membentuk gambar.",
+        "output": "Model adalah roni oni bona dengan perubahan tahap menjadi entuk untuk tamp."
+      },
+      {
+        "q": "permisi bisa terangkan pretrained sebentar",
+        "expected": "Model pretrained sudah memiliki bobot hasil pelatihan sebelumnya.",
+        "output": "Model pretraineding sudah memiliki bobot hasil pelatihan sebelumnya."
+      },
+      {
+        "q": "permisi bisa terangkan fine tuning sebentar",
+        "expected": "Fine-tuning melanjutkan pelatihan model yang sudah ada dengan data yang lebih spesifik.",
+        "output": "Fine-tuning untuk mesicahan ke AI perubahan dan beberiafi."
+      },
+      {
+        "q": "permisi bisa terangkan rag sebentar",
+        "expected": "RAG mengambil potongan dokumen yang relevan untuk membantu model menyusun jawaban.",
+        "output": "Parentasi adalah pola dari data."
+      },
+      {
+        "q": "permisi bisa terangkan ollama sebentar",
+        "expected": "Ollama adalah alat untuk menjalankan model bahasa yang didukung secara lokal.",
+        "output": "Ollama adalah format ma? Kena program yang memiliki sama"
+      },
+      {
+        "q": "permisi bisa terangkan hugging face sebentar",
+        "expected": "Hugging Face menyediakan layanan berbagi model, dataset dan aplikasi pembelajaran mesin.",
+        "output": "G pembil benar."
+      },
+      {
+        "q": "permisi bisa terangkan kuantisasi sebentar",
+        "expected": "Kuantisasi mewakili angka model dengan presisi yang lebih rendah untuk menghemat ruang.",
+        "output": "Backend menerima permintaan, memproses data dan mengirim hasil ke klien."
+      },
+      {
+        "q": "permisi bisa terangkan halusinasi sebentar",
+        "expected": "Halusinasi AI terjadi ketika model menghasilkan informasi yang terdengar meyakinkan tetapi keliru atau tanpa dasar.",
+        "output": "Median adalah nilai tengah setelah data diurutkan."
+      },
+      {
+        "q": "permisi bisa terangkan fotosintesis sebentar",
+        "expected": "Fotosintesis adalah proses memakai energi cahaya untuk membuat gula dari air dan karbon dioksida.",
+        "output": "Doal adalah gerakses berputar pada data yang dijalan browser."
+      },
+      {
+        "q": "permisi bisa terangkan gravitasi sebentar",
+        "expected": "Gravitasi adalah gaya tarik antara benda yang memiliki massa.",
+        "output": "Gravitasi adalah gaya tarik antara benda yang memiliki massa."
+      },
+      {
+        "q": "permisi bisa terangkan ekosistem sebentar",
+        "expected": "Ekosistem mencakup makhluk hidup dan lingkungan fisik yang saling berinteraksi.",
+        "output": "Ekosistem mencakup makan sederhanp sederhanalamat pribut."
+      },
+      {
+        "q": "permisi bisa terangkan evaporasi sebentar",
+        "expected": "Evaporasi atau penguapan terjadi saat cairan berubah menjadi gas dari permukaannya.",
+        "output": "Evaporasi atau penguapan terjadi saat cairan berubah menjadi gas dari permukaannya."
+      },
+      {
+        "q": "permisi bisa terangkan kondensasi sebentar",
+        "expected": "Kondensasi adalah perubahan wujud gas menjadi cairan.",
+        "output": "Kondensasi adalah perubahan wujud gas menjadi cairan."
+      },
+      {
+        "q": "permisi bisa terangkan energi sebentar",
+        "expected": "Energi adalah kemampuan untuk melakukan kerja atau menyebabkan perubahan.",
+        "output": "Energi adalah kemampuan untuk melakukan kerja atau menyebabkan perubahan."
+      },
+      {
+        "q": "permisi bisa terangkan atom sebentar",
+        "expected": "Atom adalah unit terkecil unsur yang masih membawa identitas kimia unsur itu.",
+        "output": "Atom adalah pustaka Python untuk menyimpan mensi mensi."
+      },
+      {
+        "q": "permisi bisa terangkan planet sebentar",
+        "expected": "Planet dalam Tata Surya mengorbit Matahari, berbentuk hampir bulat dan mendominasi lingkungan orbitnya.",
+        "output": "Kamu mau ide makanan sederhana?"
+      },
+      {
+        "q": "permisi bisa terangkan rotasi sebentar",
+        "expected": "Rotasi adalah gerak berputar pada suatu sumbu.",
+        "output": "Persentase adalah menyatakan jumlah piksel pada lebih keh dan rendaherklih sebel ruang."
+      },
+      {
+        "q": "permisi bisa terangkan revolusi bumi sebentar",
+        "expected": "Revolusi Bumi adalah gerakan Bumi mengelilingi Matahari selama sekitar satu tahun.",
+        "output": "Revolusi Bumi adalah gerakan Bumi mengelilingi di satu satu tahun."
+      },
+      {
+        "q": "permisi bisa terangkan pecahan sebentar",
+        "expected": "Pecahan menyatakan perbandingan pembilang dengan penyebut yang tidak nol.",
+        "output": "Pecahan menyatakan perbandingan pembilang dengan penyebut yang tidak nol."
+      },
+      {
+        "q": "permisi bisa terangkan persentase sebentar",
+        "expected": "Persentase menyatakan perbandingan terhadap seratus.",
+        "output": "Persentase menyatakan perbandingan terhadap seratus."
+      },
+      {
+        "q": "permisi bisa terangkan rata rata sebentar",
+        "expected": "Rata-rata aritmetika adalah jumlah semua nilai dibagi banyaknya nilai.",
+        "output": "Rata-rata aritmetika adalah jumlah semua nilai dibagi banyaknya nilai."
+      },
+      {
+        "q": "permisi bisa terangkan median sebentar",
+        "expected": "Median adalah nilai tengah setelah data diurutkan.",
+        "output": "Median adalah nilai tengah setelah data diurutkan."
+      },
+      {
+        "q": "permisi bisa terangkan modus sebentar",
+        "expected": "Modus adalah nilai yang paling sering muncul dalam data.",
+        "output": "Modus adalah nilai yang paling sering muncul dalam data."
+      },
+      {
+        "q": "permisi bisa terangkan inflasi sebentar",
+        "expected": "Inflasi adalah kenaikan tingkat harga barang dan jasa secara umum dari waktu ke waktu.",
+        "output": "Inflasi adalah blok kode yang bisa dipanggil kembali."
+      },
+      {
+        "q": "permisi bisa terangkan anggaran sebentar",
+        "expected": "Anggaran adalah rencana pemasukan dan pengeluaran untuk periode tertentu.",
+        "output": "Anggaran adalah rencana pemasukan dan pengeluaran untuk periode tertentu."
+      },
+      {
+        "q": "permisi bisa terangkan metafora sebentar",
+        "expected": "Metafora membandingkan dua hal secara langsung untuk menyampaikan makna kiasan.",
+        "output": "Metafora membandingkan dua hal secara langsung untuk menyampaikan makna kiasan."
+      },
+      {
+        "q": "permisi bisa terangkan sinonim sebentar",
+        "expected": "Sinonim adalah kata yang memiliki makna sama atau mirip dalam konteks tertentu.",
+        "output": "Sinonim adalah kata yang memiliki makna sama atau mirip dalam konteks tertentu."
+      },
+      {
+        "q": "permisi bisa terangkan antonim sebentar",
+        "expected": "Antonim adalah kata yang maknanya berlawanan dengan kata lain.",
+        "output": "Antonim adalah kata yang maknanya berlawanan dengan kata lain."
+      }
+    ],
+    "pendek": [
+      {
+        "q": "github itu apa sih kak",
+        "expected": "GitHub adalah layanan untuk menyimpan proyek Git dan meninjau perubahan bersama.",
+        "output": "GitHub adalah layanan untuk menyimpan proyek Git."
+      },
+      {
+        "q": "repositori itu apa sih kak",
+        "expected": "Repositori menyimpan berkas proyek beserta riwayat perubahannya.",
+        "output": "Repositori menyimpan berkas proyek beserta riwayat perubahannya."
+      },
+      {
+        "q": "commit itu apa sih kak",
+        "expected": "Commit merekam satu perubahan atau sekumpulan perubahan dalam riwayat Git.",
+        "output": "Commit merekam satu perubahan atau sekumpulan perubahan dalam riwayat Git."
+      },
+      {
+        "q": "branch itu apa sih kak",
+        "expected": "Branch adalah penunjuk ke satu jalur riwayat Git.",
+        "output": "Branch adalah penunjuk ke satu jalur riwayat Git."
+      },
+      {
+        "q": "docker itu apa sih kak",
+        "expected": "Docker menjalankan aplikasi dalam kontainer dengan dependensi yang ditentukan proyek.",
+        "output": "Docker menjalankan aplikasi dalam kontainer dengan dependensi yang ditentukan proyek."
+      },
+      {
+        "q": "localhost itu apa sih kak",
+        "expected": "Localhost adalah nama yang menunjuk kembali ke komputer yang sedang kamu gunakan.",
+        "output": "Localhost adalah nama yang menunjuk kembali ke komputer yang sedang kamu gunakan."
+      },
+      {
+        "q": "server itu apa sih kak",
+        "expected": "Server adalah program atau perangkat yang melayani permintaan klien.",
+        "output": "Server adalah program atau perangkat yang melayani permintaan klien."
+      },
+      {
+        "q": "endpoint itu apa sih kak",
+        "expected": "Endpoint adalah alamat layanan API untuk operasi tertentu.",
+        "output": "Endpoint adalah alamat layanan API untuk operasi tertentu."
+      },
+      {
+        "q": "api key itu apa sih kak",
+        "expected": "API key adalah kunci untuk mengakses layanan.",
+        "output": "API key adalah kunci untuk mengakses layanan."
+      },
+      {
+        "q": "http itu apa sih kak",
+        "expected": "HTTP adalah aturan pertukaran permintaan dan respons antara klien dan server.",
+        "output": "HTTP adalah aturan pertukaran permintaan dan respons antara klien dan server."
+      },
+      {
+        "q": "https itu apa sih kak",
+        "expected": "HTTPS melindungi lalu lintas HTTP dengan TLS sehingga orang di jaringan lebih sulit membaca atau mengubah isinya.",
+        "output": "Artinya saja."
+      },
+      {
+        "q": "dns itu apa sih kak",
+        "expected": "DNS membantu menerjemahkan nama domain ke informasi seperti alamat IP.",
+        "output": "DNS membantu menerjemahkan nama domain ke informasi seperti alamat IP."
+      },
+      {
+        "q": "ip address itu apa sih kak",
+        "expected": "Alamat IP mengidentifikasi antarmuka perangkat dalam jaringan IP.",
+        "output": "Alamat IP mengidentifikasi antarmuka perangkat dalam jaringan IP."
+      },
+      {
+        "q": "wifi itu apa sih kak",
+        "expected": "Wi-Fi menghubungkan perangkat ke jaringan lokal lewat gelombang radio.",
+        "output": "Wi-Fi menghubungkan perangkat ke jaringan lokal lewat gelombang radio."
+      },
+      {
+        "q": "internet itu apa sih kak",
+        "expected": "Internet adalah jaringan global yang menghubungkan banyak jaringan komputer.",
+        "output": "Internet adalah jaringan global yang menghubungkan banyak jaringan komputer."
+      },
+      {
+        "q": "hdd itu apa sih kak",
+        "expected": "HDD menyimpan data pada piringan magnetik yang berputar.",
+        "output": "HDD menyimpan data pada piringan magnetik yang berputar."
+      },
+      {
+        "q": "vram itu apa sih kak",
+        "expected": "VRAM adalah memori untuk data grafis atau perhitungan GPU.",
+        "output": "VRAM adalah memori untuk data grafis atau perhitungan GPU."
+      },
+      {
+        "q": "linux mint itu apa sih kak",
+        "expected": "Linux Mint adalah distribusi Linux untuk komputer desktop.",
+        "output": "Linux Mint adalah distribusi Linux untuk komputer desktop."
+      },
+      {
+        "q": "bash itu apa sih kak",
+        "expected": "Bash membaca perintah terminal dan menjalankan skrip shell.",
+        "output": "Bash membaca perintah terminal dan menjalankan skrip shell."
+      },
+      {
+        "q": "node.js itu apa sih kak",
+        "expected": "Node.js menjalankan JavaScript di luar browser, misalnya untuk membuat server.",
+        "output": "Node.js menjalankan JavaScript di luar browser, misalnya untuk membuat server."
+      },
+      {
+        "q": "npm itu apa sih kak",
+        "expected": "npm mengelola paket JavaScript dan menjalankan skrip proyek.",
+        "output": "npm mengelola paket JavaScript dan menjalankan skrip proyek."
+      },
+      {
+        "q": "typescript itu apa sih kak",
+        "expected": "TypeScript menambahkan pemeriksaan tipe pada JavaScript sebelum program dijalankan.",
+        "output": "TypeScript menambahkan pemeriksaan tipe pada JavaScript sebelum program dijalankan."
+      },
+      {
+        "q": "array itu apa sih kak",
+        "expected": "Array menyimpan elemen yang bisa diakses berdasarkan indeks.",
+        "output": "Array menyimpan elemen yang bisa diakses berdasarkan indeks."
+      },
+      {
+        "q": "if else itu apa sih kak",
+        "expected": "If memilih blok kode saat kondisi benar.",
+        "output": "If memilih blok kode saat kondisi benar."
+      },
+      {
+        "q": "regex itu apa sih kak",
+        "expected": "Regex adalah pola untuk mencari bagian teks tertentu.",
+        "output": "Regex adalah pola untuk mencari bagian teks tertentu."
+      },
+      {
+        "q": "framework itu apa sih kak",
+        "expected": "Framework menyediakan struktur dan komponen dasar untuk membuat aplikasi.",
+        "output": "Framework menyediakan struktur dan komponen dasar untuk membuat aplikasi."
+      },
+      {
+        "q": "library itu apa sih kak",
+        "expected": "Library adalah kumpulan kode siap pakai yang bisa dipanggil program.",
+        "output": "python3 halo.py"
+      },
+      {
+        "q": "frontend itu apa sih kak",
+        "expected": "Frontend adalah bagian aplikasi yang dilihat dan digunakan langsung oleh pengguna.",
+        "output": "Frontend adalah bagian aplikasi yang dilihat dan digunakan langsung oleh pengguna."
+      },
+      {
+        "q": "backend itu apa sih kak",
+        "expected": "Backend menerima permintaan, memproses data dan mengirim hasil ke klien.",
+        "output": "Backend menerima permintaan, memproses data dan mengirim hasil ke klien."
+      },
+      {
+        "q": "ui itu apa sih kak",
+        "expected": "UI adalah tampilan dan kontrol yang dipakai untuk berinteraksi dengan aplikasi.",
+        "output": "UI adalah tampilan dan kontrol yang dipakai untuk berinteraksi dengan aplikasi."
+      },
+      {
+        "q": "ux itu apa sih kak",
+        "expected": "UX adalah pengalaman pengguna saat menyelesaikan tugas dengan produk.",
+        "output": "UX adalah pengalaman pengguna saat menyelesaikan tugas dengan produk."
+      },
+      {
+        "q": "sd turbo itu apa sih kak",
+        "expected": "SD-Turbo adalah model pralatih dari Stability AI untuk membuat gambar dalam sedikit langkah.",
+        "output": "SD-Turbo adalah model pralatih dari Stability AI untuk membuat gambar dalam sedikit langkah."
+      },
+      {
+        "q": "diffusion itu apa sih kak",
+        "expected": "Model diffusion belajar mengurangi derau secara bertahap untuk membentuk gambar.",
+        "output": "Model diffusion belajar mengurangi derau secara bertahap untuk membentuk gambar."
+      },
+      {
+        "q": "pretrained itu apa sih kak",
+        "expected": "Model pretrained sudah memiliki bobot hasil pelatihan sebelumnya.",
+        "output": "Model pretrained sudah memiliki bobot hasil pelatihan sebelumnya."
+      },
+      {
+        "q": "fine tuning itu apa sih kak",
+        "expected": "Fine-tuning melanjutkan pelatihan model yang sudah ada dengan data yang lebih spesifik.",
+        "output": "Fine-tuning melanjutkan pelatihan model yang sudah ada yang lebih spesifik."
+      },
+      {
+        "q": "rag itu apa sih kak",
+        "expected": "RAG mengambil potongan dokumen yang relevan untuk membantu model menyusun jawaban.",
+        "output": "Artinya sudah."
+      },
+      {
+        "q": "ollama itu apa sih kak",
+        "expected": "Ollama adalah alat untuk menjalankan model bahasa yang didukung secara lokal.",
+        "output": "Ollama adalah alat untuk menjalankan model bahasa yang didukung secara lokal."
+      },
+      {
+        "q": "hugging face itu apa sih kak",
+        "expected": "Hugging Face menyediakan layanan berbagi model, dataset dan aplikasi pembelajaran mesin.",
+        "output": "Hugging Face menyediace igi model, dataset dan aplikasi pembelajaran mesin."
+      },
+      {
+        "q": "kuantisasi itu apa sih kak",
+        "expected": "Kuantisasi mewakili angka model dengan presisi yang lebih rendah untuk menghemat ruang.",
+        "output": "Kuantisasi mewakili angka model dengan presisi yang lebih rendah untuk menghemat ruang."
+      },
+      {
+        "q": "halusinasi itu apa sih kak",
+        "expected": "Halusinasi AI terjadi ketika model menghasilkan informasi yang terdengar meyakinkan tetapi keliru atau tanpa dasar.",
+        "output": "Artinya halo."
+      },
+      {
+        "q": "fotosintesis itu apa sih kak",
+        "expected": "Fotosintesis adalah proses memakai energi cahaya untuk membuat gula dari air dan karbon dioksida.",
+        "output": "Fotosintesis memakai cahaya untuk membuat gula."
+      },
+      {
+        "q": "gravitasi itu apa sih kak",
+        "expected": "Gravitasi adalah gaya tarik antara benda yang memiliki massa.",
+        "output": "Gravitasi adalah gaya tarik antara benda bermassa."
+      },
+      {
+        "q": "ekosistem itu apa sih kak",
+        "expected": "Ekosistem mencakup makhluk hidup dan lingkungan fisik yang saling berinteraksi.",
+        "output": "Ekosistem mencakup makhluk hidup dan lingkungan fisik yang saling berinteraksi."
+      },
+      {
+        "q": "evaporasi itu apa sih kak",
+        "expected": "Evaporasi atau penguapan terjadi saat cairan berubah menjadi gas dari permukaannya.",
+        "output": "Evaporasi atau penguapan terjadi saat cairan berubah menjadi gas dari permukaannya."
+      },
+      {
+        "q": "kondensasi itu apa sih kak",
+        "expected": "Kondensasi adalah perubahan wujud gas menjadi cairan.",
+        "output": "Kondensasi adalah perubahan wujud gas menjadi cairan."
+      },
+      {
+        "q": "energi itu apa sih kak",
+        "expected": "Energi adalah kemampuan untuk melakukan kerja atau menyebabkan perubahan.",
+        "output": "Energi adalah kemampuan untuk melakukan kerja atau menyebabkan perubahan."
+      },
+      {
+        "q": "atom itu apa sih kak",
+        "expected": "Atom adalah unit terkecil unsur yang masih membawa identitas kimia unsur itu.",
+        "output": "Atom adalah unit terkecil unsur yang masih membawa identitas kimia unsur itu."
+      },
+      {
+        "q": "planet itu apa sih kak",
+        "expected": "Planet dalam Tata Surya mengorbit Matahari, berbentuk hampir bulat dan mendominasi lingkungan orbitnya.",
+        "output": "HeAku Fadhips, chatbot kecil untuk belajar AI."
+      },
+      {
+        "q": "rotasi itu apa sih kak",
+        "expected": "Rotasi adalah gerak berputar pada suatu sumbu.",
+        "output": "Halo! Aku Fadhips. Mau belajar apa hari ini?"
+      },
+      {
+        "q": "revolusi bumi itu apa sih kak",
+        "expected": "Revolusi Bumi adalah gerakan Bumi mengelilingi Matahari selama sekitar satu tahun.",
+        "output": "Revolusi Bumi adalah gerakan Bumi mengelilingi Matahari selama sekitar satu tahun."
+      },
+      {
+        "q": "pecahan itu apa sih kak",
+        "expected": "Pecahan menyatakan perbandingan pembilang dengan penyebut yang tidak nol.",
+        "output": "Pecahan menyatakan perbandingan pembilang dengan penyebut yang tidak nol."
+      },
+      {
+        "q": "persentase itu apa sih kak",
+        "expected": "Persentase menyatakan perbandingan terhadap seratus.",
+        "output": "Persentase menyatakan perbandingan terhadap seratus."
+      },
+      {
+        "q": "rata rata itu apa sih kak",
+        "expected": "Rata-rata aritmetika adalah jumlah semua nilai dibagi banyaknya nilai.",
+        "output": "python3 statistik.py"
+      },
+      {
+        "q": "median itu apa sih kak",
+        "expected": "Median adalah nilai tengah setelah data diurutkan.",
+        "output": "Median adalah nilai tengah setelah data diurutkan."
+      },
+      {
+        "q": "modus itu apa sih kak",
+        "expected": "Modus adalah nilai yang paling sering muncul dalam data.",
+        "output": "Modus adalah nilai yang paling sering muncul dalam data."
+      },
+      {
+        "q": "inflasi itu apa sih kak",
+        "expected": "Inflasi adalah kenaikan tingkat harga barang dan jasa secara umum dari waktu ke waktu.",
+        "output": "Aku Fadhips, chatbot kecil untuk belajar AI."
+      },
+      {
+        "q": "anggaran itu apa sih kak",
+        "expected": "Anggaran adalah rencana pemasukan dan pengeluaran untuk periode tertentu.",
+        "output": "Artinya sudah."
+      },
+      {
+        "q": "metafora itu apa sih kak",
+        "expected": "Metafora membandingkan dua hal secara langsung untuk menyampaikan makna kiasan.",
+        "output": "Metafora membandingkan dua hal secara langsung untuk menyampaikan makna kiasan."
+      },
+      {
+        "q": "sinonim itu apa sih kak",
+        "expected": "Sinonim adalah kata yang memiliki makna sama atau mirip dalam konteks tertentu.",
+        "output": "Sinonim adalah kata yang memiliki makna sama atau mirip dalam konteks tertentu."
+      },
+      {
+        "q": "antonim itu apa sih kak",
+        "expected": "Antonim adalah kata yang maknanya berlawanan dengan kata lain.",
+        "output": "Antonim adalah kata yang maknanya berlawanan dengan kata lain."
+      }
+    ],
+    "aksi": [
+      {
+        "q": "mohon jalankan cek versi python",
+        "expected": "python3 --version",
+        "output": "python3 --version"
+      },
+      {
+        "q": "mohon jalankan lihat versi python",
+        "expected": "python3 --version",
+        "output": "python3 --version"
+      },
+      {
+        "q": "mohon jalankan tampilkan versi python",
+        "expected": "python3 --version",
+        "output": "python3 --version"
+      },
+      {
+        "q": "mohon jalankan python --version",
+        "expected": "python3 --version",
+        "output": "python3 --version"
+      },
+      {
+        "q": "mohon jalankan python3 --version",
+        "expected": "python3 --version",
+        "output": "python3 --version"
+      },
+      {
+        "q": "mohon jalankan periksa versi python",
+        "expected": "python3 --version",
+        "output": "python3 --version"
+      },
+      {
+        "q": "mohon jalankan versi python",
+        "expected": "python3 --version",
+        "output": "python3 --version"
+      },
+      {
+        "q": "mohon jalankan pwd",
+        "expected": "pwd",
+        "output": "pwd"
+      },
+      {
+        "q": "mohon jalankan cek folder aktif",
+        "expected": "pwd",
+        "output": "pwd"
+      },
+      {
+        "q": "mohon jalankan lihat folder kerja",
+        "expected": "pwd",
+        "output": "pwd"
+      },
+      {
+        "q": "mohon jalankan direktori aktif",
+        "expected": "pwd",
+        "output": "pwd"
+      },
+      {
+        "q": "mohon jalankan tampilkan direktori kerja",
+        "expected": "pwd",
+        "output": "pwd"
+      },
+      {
+        "q": "mohon jalankan lokasi folder kerja",
+        "expected": "pwd",
+        "output": "pwd"
+      },
+      {
+        "q": "mohon jalankan ls",
+        "expected": "ls -la",
+        "output": "ls -la"
+      },
+      {
+        "q": "mohon jalankan ls -la",
+        "expected": "ls -la",
+        "output": "ls -la"
+      },
+      {
+        "q": "mohon jalankan lihat isi folder",
+        "expected": "ls -la",
+        "output": "ls -la"
+      },
+      {
+        "q": "mohon jalankan tampilkan isi direktori",
+        "expected": "ls -la",
+        "output": "ls -la"
+      },
+      {
+        "q": "mohon jalankan daftar file",
+        "expected": "ls -la",
+        "output": "ls -la"
+      },
+      {
+        "q": "mohon jalankan lihat daftar file",
+        "expected": "ls -la",
+        "output": "ls -la"
+      },
+      {
+        "q": "mohon jalankan cek isi folder",
+        "expected": "ls -la",
+        "output": "ls -la"
+      },
+      {
+        "q": "mohon jalankan hello world",
+        "expected": "python3 halo.py",
+        "output": "python3 halo.py"
+      },
+      {
+        "q": "mohon jalankan cetak halo",
+        "expected": "python3 halo.py",
+        "output": "python3 halo.py"
+      },
+      {
+        "q": "mohon jalankan print hello world",
+        "expected": "python3 halo.py",
+        "output": "python3 halo.py"
+      },
+      {
+        "q": "mohon jalankan cetak hello world",
+        "expected": "python3 halo.py",
+        "output": "python3 halo.py"
+      },
+      {
+        "q": "mohon jalankan halo dunia",
+        "expected": "python3 halo.py",
+        "output": "python3 halo.py"
+      },
+      {
+        "q": "mohon jalankan program hello world",
+        "expected": "python3 halo.py",
+        "output": "python3 halo.py"
+      },
+      {
+        "q": "mohon jalankan faktorial",
+        "expected": "python3 faktorial.py",
+        "output": "python3 faktorial.py"
+      },
+      {
+        "q": "mohon jalankan hitung faktorial",
+        "expected": "python3 faktorial.py",
+        "output": "python3 faktorial.py"
+      },
+      {
+        "q": "mohon jalankan cari faktorial",
+        "expected": "python3 faktorial.py",
+        "output": "python3 faktorial.py"
+      },
+      {
+        "q": "mohon jalankan program faktorial",
+        "expected": "python3 faktorial.py",
+        "output": "python3 faktorial.py"
+      },
+      {
+        "q": "mohon jalankan kode faktorial",
+        "expected": "python3 faktorial.py",
+        "output": "python3 faktorial.py"
+      },
+      {
+        "q": "mohon jalankan urutkan angka",
+        "expected": "python3 urut.py",
+        "output": "python3 urut.py"
+      },
+      {
+        "q": "mohon jalankan urutkan data",
+        "expected": "python3 urut.py",
+        "output": "python3 urut.py"
+      },
+      {
+        "q": "mohon jalankan urutkan",
+        "expected": "python3 urut.py",
+        "output": "python3 urut.py"
+      },
+      {
+        "q": "mohon jalankan sort",
+        "expected": "python3 urut.py",
+        "output": "python3 urut.py"
+      },
+      {
+        "q": "mohon jalankan sortir angka",
+        "expected": "python3 urut.py",
+        "output": "python3 urut.py"
+      },
+      {
+        "q": "mohon jalankan urutkan bilangan",
+        "expected": "python3 urut.py",
+        "output": "python3 urut.py"
+      },
+      {
+        "q": "mohon jalankan sorting angka",
+        "expected": "python3 urut.py",
+        "output": "python3 urut.py"
+      },
+      {
+        "q": "mohon jalankan cek prima",
+        "expected": "python3 prima.py",
+        "output": "python3 prima.py"
+      },
+      {
+        "q": "mohon jalankan cek bilangan prima",
+        "expected": "python3 prima.py",
+        "output": "python3 prima.py"
+      },
+      {
+        "q": "mohon jalankan cek angka prima",
+        "expected": "python3 prima.py",
+        "output": "python3 prima.py"
+      },
+      {
+        "q": "mohon jalankan tes bilangan prima",
+        "expected": "python3 prima.py",
+        "output": "python3 prima.py"
+      },
+      {
+        "q": "mohon jalankan uji prima",
+        "expected": "python3 prima.py",
+        "output": "python3 prima.py"
+      },
+      {
+        "q": "mohon jalankan bilangan prima",
+        "expected": "python3 prima.py",
+        "output": "python3 prima.py"
+      },
+      {
+        "q": "mohon jalankan fibonacci",
+        "expected": "python3 fibonacci.py",
+        "output": "python3 fibonacci.py"
+      },
+      {
+        "q": "mohon jalankan deret fibonacci",
+        "expected": "python3 fibonacci.py",
+        "output": "python3 fibonacci.py"
+      },
+      {
+        "q": "mohon jalankan cetak fibonacci",
+        "expected": "python3 fibonacci.py",
+        "output": "python3 fibonacci.py"
+      },
+      {
+        "q": "mohon jalankan tampilkan deret fibonacci",
+        "expected": "python3 fibonacci.py",
+        "output": "python3 fibonacci.py"
+      },
+      {
+        "q": "mohon jalankan program fibonacci",
+        "expected": "python3 fibonacci.py",
+        "output": "python3 fibonacci.py"
+      },
+      {
+        "q": "mohon jalankan statistik",
+        "expected": "python3 statistik.py",
+        "output": "python3 statistik.py"
+      },
+      {
+        "q": "mohon jalankan hitung statistik",
+        "expected": "python3 statistik.py",
+        "output": "python3 statistik.py"
+      },
+      {
+        "q": "mohon jalankan statistik data",
+        "expected": "python3 statistik.py",
+        "output": "python3 statistik.py"
+      },
+      {
+        "q": "mohon jalankan rata rata",
+        "expected": "python3 statistik.py",
+        "output": "python3 statistik.py"
+      },
+      {
+        "q": "mohon jalankan hitung rata rata",
+        "expected": "python3 statistik.py",
+        "output": "python3 statistik.py"
+      },
+      {
+        "q": "mohon jalankan rata-rata",
+        "expected": "python3 statistik.py",
+        "output": "python3 statistik.py"
+      }
+    ],
+    "ultra_a": [
+      {
+        "q": "kak apa itu raft ya",
+        "expected": "Raft membantu beberapa komputer menyepakati urutan perubahan.",
+        "output": "Raft membantu beberapa komputer menyepakati urutan perubahan."
+      },
+      {
+        "q": "kak apa itu raftsim ya",
+        "expected": "Raftsim adalah program untuk simulasi Raft.",
+        "output": "Raftsim adalah program untuk simulasi Raft."
+      },
+      {
+        "q": "kak apa itu replikasi log ya",
+        "expected": "Replikasi log menyalin catatan perubahan ke beberapa komputer.",
+        "output": "Replikasi log menyalin catatan perubahan ke beberapa komputer."
+      },
+      {
+        "q": "kak apa itu sort_keys ya",
+        "expected": "sort_keys=True mengurutkan kunci JSON saat ditulis.",
+        "output": "sort_keys=True mengurutkan kunci JSON saat ditulis."
+      },
+      {
+        "q": "kak apa itu limiter ya",
+        "expected": "Limiter membatasi puncak sinyal audio.",
+        "output": "Limiter membatasi puncak sinyal audio."
+      },
+      {
+        "q": "kak apa itu normalisasi audio ya",
+        "expected": "Normalisasi audio mengatur level suara ke nilai target.",
+        "output": "Normalisasi audio mengatur level suara ke nilai target."
+      },
+      {
+        "q": "kak apa itu kuantisasi warna ya",
+        "expected": "Kuantisasi warna mengurangi jumlah warna gambar.",
+        "output": "Kuantisasi warna mengurangi jumlah warna gambar."
+      },
+      {
+        "q": "kak apa itu kontras warna ya",
+        "expected": "Kontras warna membantu teks terlihat jelas di latarnya.",
+        "output": "Kontras warna membantu teks terlihat jelas di latarnya."
+      },
+      {
+        "q": "kak apa itu konvolusi gambar ya",
+        "expected": "Konvolusi memakai filter untuk mengolah piksel sekitar.",
+        "output": "Konvolusi memakai filter untuk mengolah piksel sekitar."
+      },
+      {
+        "q": "kak apa itu midi ya",
+        "expected": "MIDI menyimpan pesan musik seperti nada dan durasi.",
+        "output": "MIDI menyimpan pesan musik seperti nada dan durasi."
+      },
+      {
+        "q": "kak apa itu musicxml ya",
+        "expected": "MusicXML adalah format untuk menyimpan notasi musik.",
+        "output": "MusicXML adalah format untuk menyimpan notasi musik."
+      },
+      {
+        "q": "kak apa itu satb ya",
+        "expected": "SATB berarti sopran, alto, tenor dan bas.",
+        "output": "SATB berarti sopran, alto, tenor dan bas."
+      },
+      {
+        "q": "kak apa itu png ya",
+        "expected": "PNG adalah format gambar dengan kompresi tanpa kehilangan data.",
+        "output": "PNG adalah format gambar dengan kompresi tanpa kehilangan data."
+      },
+      {
+        "q": "kak apa itu lossless ya",
+        "expected": "Lossless berarti data asli bisa dipulihkan secara utuh.",
+        "output": "Lossless berarti data asli bisa dipulihkan secara utuh."
+      },
+      {
+        "q": "kak apa itu rasterisasi ya",
+        "expected": "Rasterisasi mengubah bentuk menjadi piksel.",
+        "output": "Rasterisasi mengubah bentuk menjadi piksel."
+      },
+      {
+        "q": "kak apa itu anti aliasing ya",
+        "expected": "Anti aliasing menghaluskan tepi gambar yang bergerigi.",
+        "output": "Anti aliasing menghaluskan tepi gambar yang bergerigi."
+      },
+      {
+        "q": "kak apa itu sprite sheet ya",
+        "expected": "Sprite sheet menyatukan beberapa gambar dalam satu berkas.",
+        "output": "Sprite sheet menyatukan beberapa gambar dalam satu berkas."
+      },
+      {
+        "q": "kak apa itu svg ya",
+        "expected": "SVG adalah format gambar vektor berbasis XML.",
+        "output": "SVG adalah format gambar vektor berbasis XML."
+      },
+      {
+        "q": "kak apa itu diagram batang ya",
+        "expected": "Diagram batang membandingkan nilai lewat panjang batang.",
+        "output": "Diagram batang membandingkan nilai lewat panjang batang."
+      },
+      {
+        "q": "kak apa itu path svg ya",
+        "expected": "Path SVG berisi perintah untuk menggambar garis dan kurva.",
+        "output": "Path SVG berisi perintah untuk menggambar garis dan kurva."
+      },
+      {
+        "q": "kak apa itu bounding box ya",
+        "expected": "Bounding box adalah kotak pembatas suatu objek.",
+        "output": "Bounding box adalah kotak pembatas suatu objek."
+      },
+      {
+        "q": "kak apa itu pitch ya",
+        "expected": "Pitch adalah tinggi rendahnya nada.",
+        "output": "Pitch adalah tinggi rendahnya nada."
+      },
+      {
+        "q": "kak apa itu akor ya",
+        "expected": "Akor adalah beberapa nada yang dibunyikan bersama.",
+        "output": "Akor adalah beberapa nada yang dibunyikan bersama."
+      },
+      {
+        "q": "kak apa itu wav ya",
+        "expected": "WAV adalah format berkas audio yang bisa menyimpan data PCM.",
+        "output": "WAV adalah format berkas audio yang bisa menyimpan data PCM."
+      },
+      {
+        "q": "kak apa itu adsr ya",
+        "expected": "ADSR mengatur perubahan volume nada dalam empat tahap.",
+        "output": "ADSR mengatur perubahan volume nada dalam empat tahap."
+      },
+      {
+        "q": "kak apa itu cache ya",
+        "expected": "Cache menyimpan data agar akses berikutnya lebih cepat.",
+        "output": "Cache menyimpan data agar akses berikutnya lebih cepat."
+      },
+      {
+        "q": "kak apa itu wildcard ya",
+        "expected": "Wildcard adalah pola untuk mencocokkan beberapa nama.",
+        "output": "Wildcard adalah pola untuk mencocokkan beberapa nama."
+      },
+      {
+        "q": "kak apa itu parquet ya",
+        "expected": "Parquet menyimpan data tabel berdasarkan kolom.",
+        "output": "Parquet menyimpan data tabel berdasarkan kolom."
+      },
+      {
+        "q": "kak apa itu partisi data ya",
+        "expected": "Partisi data membagi data menjadi bagian yang lebih kecil.",
+        "output": "Partisi data membagi data menjadi bagian yang lebih kecil."
+      },
+      {
+        "q": "kak apa itu variabel lingkungan ya",
+        "expected": "Variabel lingkungan menyimpan pengaturan untuk proses.",
+        "output": "Variabel lingkungan menyimpan pengaturan untuk proses."
+      }
+    ],
+    "ultra_b": [
+      {
+        "q": "bisa jelasin raft sebentar",
+        "expected": "Raft membantu beberapa komputer menyepakati urutan perubahan.",
+        "output": "Raft membantu beberapa komputer menyepakati urutan perubahan."
+      },
+      {
+        "q": "bisa jelasin raftsim sebentar",
+        "expected": "Raftsim adalah program untuk simulasi Raft.",
+        "output": "Raft membantu beberapa komputer menyepakati urutan perubahan."
+      },
+      {
+        "q": "bisa jelasin replikasi log sebentar",
+        "expected": "Replikasi log menyalin catatan perubahan ke beberapa komputer.",
+        "output": "Replikasi log menyalin catatan perubahan ke beberapa komputer."
+      },
+      {
+        "q": "bisa jelasin sort_keys sebentar",
+        "expected": "sort_keys=True mengurutkan kunci JSON saat ditulis.",
+        "output": "sort_keys=True mengurutkan kunci JSON saat ditulis."
+      },
+      {
+        "q": "bisa jelasin limiter sebentar",
+        "expected": "Limiter membatasi puncak sinyal audio.",
+        "output": "Backend menerima permintaan, memproses data dan mengirim hasil ke klien."
+      },
+      {
+        "q": "bisa jelasin normalisasi audio sebentar",
+        "expected": "Normalisasi audio mengatur level suara ke nilai target.",
+        "output": "Normalisasi audio mengatur level suara ke nilai target."
+      },
+      {
+        "q": "bisa jelasin kuantisasi warna sebentar",
+        "expected": "Kuantisasi warna mengurangi jumlah warna gambar.",
+        "output": "Backend menerima dikan yang browser, lewarnya mengiriwarnya perubahan."
+      },
+      {
+        "q": "bisa jelasin kontras warna sebentar",
+        "expected": "Kontras warna membantu teks terlihat jelas di latarnya.",
+        "output": "Kontras gambar menyatakan jumlah dibagi bendasarinebermassa."
+      },
+      {
+        "q": "bisa jelasin konvolusi gambar sebentar",
+        "expected": "Konvolusi memakai filter untuk mengolah piksel sekitar.",
+        "output": "Konvolusi memakai filter untuk mengolah piksel sekitar."
+      },
+      {
+        "q": "bisa jelasin midi sebentar",
+        "expected": "MIDI menyimpan pesan musik seperti nada dan durasi.",
+        "output": "Bagian mana yang belum kamu pahami?"
+      },
+      {
+        "q": "bisa jelasin musicxml sebentar",
+        "expected": "MusicXML adalah format untuk menyimpan notasi musik.",
+        "output": "MusicXML adalah format untuk menyimpan notasi musik."
+      },
+      {
+        "q": "bisa jelasin satb sebentar",
+        "expected": "SATB berarti sopran, alto, tenor dan bas.",
+        "output": "D adalah penyimpanan yang memakai memori flash."
+      },
+      {
+        "q": "bisa jelasin png sebentar",
+        "expected": "PNG adalah format gambar dengan kompresi tanpa kehilangan data.",
+        "output": "Artinya tidak apa-apa."
+      },
+      {
+        "q": "bisa jelasin lossless sebentar",
+        "expected": "Lossless berarti data asli bisa dipulihkan secara utuh.",
+        "output": "Parquran, adalah program untuk alum mengil."
+      },
+      {
+        "q": "bisa jelasin rasterisasi sebentar",
+        "expected": "Rasterisasi mengubah bentuk menjadi piksel.",
+        "output": "Robagian mana yang belum kamu pahami?"
+      },
+      {
+        "q": "bisa jelasin anti aliasing sebentar",
+        "expected": "Anti aliasing menghaluskan tepi gambar yang bergerigi.",
+        "output": "Anti aliasing menghaluskan tepi gambar yang bergerigi."
+      },
+      {
+        "q": "bisa jelasin sprite sheet sebentar",
+        "expected": "Sprite sheet menyatukan beberapa gambar dalam satu berkas.",
+        "output": "Sprite sheetetet menyatukan beberapa beberapa satu langkah."
+      },
+      {
+        "q": "bisa jelasin svg sebentar",
+        "expected": "SVG adalah format gambar vektor berbasis XML.",
+        "output": "SVG adalah format gambar vektor berbasis XML."
+      },
+      {
+        "q": "bisa jelasin diagram batang sebentar",
+        "expected": "Diagram batang membandingkan nilai lewat panjang batang.",
+        "output": "Diagram adalah format gambar dengan kompel dang."
+      },
+      {
+        "q": "bisa jelasin path svg sebentar",
+        "expected": "Path SVG berisi perintah untuk menggambar garis dan kurva.",
+        "output": "Path SVG berisi perintah untuk menggambar garis dan kurva."
+      },
+      {
+        "q": "bisa jelasin bounding box sebentar",
+        "expected": "Bounding box adalah kotak pembatas suatu objek.",
+        "output": "Bounding menghecahan perban ilangs dengan komputer menyampaikan piksel."
+      },
+      {
+        "q": "bisa jelasin pitch sebentar",
+        "expected": "Pitch adalah tinggi rendahnya nada.",
+        "output": "Pitch adalah tinggi rendahnya nada."
+      },
+      {
+        "q": "bisa jelasin akor sebentar",
+        "expected": "Akor adalah beberapa nada yang dibunyikan bersama.",
+        "output": "Aranch adalah penunjuk ke satu jalur riwayat Git."
+      },
+      {
+        "q": "bisa jelasin wav sebentar",
+        "expected": "WAV adalah format berkas audio yang bisa menyimpan data PCM.",
+        "output": "W adalah format berkas audio yang bisa menyimpan data PCM."
+      },
+      {
+        "q": "bisa jelasin adsr sebentar",
+        "expected": "ADSR mengatur perubahan volume nada dalam empat tahap.",
+        "output": "Branch adalah penunjuk ke satu jalur riwayat Git."
+      },
+      {
+        "q": "bisa jelasin cache sebentar",
+        "expected": "Cache menyimpan data agar akses berikutnya lebih cepat.",
+        "output": "Cache menyimpan data agar akses berikutnya lebih cepat."
+      },
+      {
+        "q": "bisa jelasin wildcard sebentar",
+        "expected": "Wildcard adalah pola untuk mencocokkan beberapa nama.",
+        "output": "Wildcardcard adalah pola untuk mencocokkan beberapa nama."
+      },
+      {
+        "q": "bisa jelasin parquet sebentar",
+        "expected": "Parquet menyimpan data tabel berdasarkan kolom.",
+        "output": "Parqueberdasarkan kolom."
+      },
+      {
+        "q": "bisa jelasin partisi data sebentar",
+        "expected": "Partisi data membagi data menjadi bagian yang lebih kecil.",
+        "output": "Partisi data membagi data menjadi bagian yang lebih kecil."
+      },
+      {
+        "q": "bisa jelasin variabel lingkungan sebentar",
+        "expected": "Variabel lingkungan menyimpan pengaturan untuk proses.",
+        "output": "Variabel di Python adalah nama yang merujuk ke suatu nilai."
+      }
+    ],
+    "ultra_c": [
+      {
+        "q": "raft itu apa sih kak",
+        "expected": "Raft membantu beberapa komputer menyepakati urutan perubahan.",
+        "output": "Raft membantu beberapa komputer menyepakati urutan perubahan."
+      },
+      {
+        "q": "raftsim itu apa sih kak",
+        "expected": "Raftsim adalah program untuk simulasi Raft.",
+        "output": "Raftsim adalah program untuk simulasi Raft."
+      },
+      {
+        "q": "replikasi log itu apa sih kak",
+        "expected": "Replikasi log menyalin catatan perubahan ke beberapa komputer.",
+        "output": "Replikasi log menyalin catatan perubahan ke beberapa komputer."
+      },
+      {
+        "q": "sort_keys itu apa sih kak",
+        "expected": "sort_keys=True mengurutkan kunci JSON saat ditulis.",
+        "output": "sort_keys=True mengurutkan kunci JSON saat ditulis."
+      },
+      {
+        "q": "limiter itu apa sih kak",
+        "expected": "Limiter membatasi puncak sinyal audio.",
+        "output": "Lim membatasi puncak sinyal audio."
+      },
+      {
+        "q": "normalisasi audio itu apa sih kak",
+        "expected": "Normalisasi audio mengatur level suara ke nilai target.",
+        "output": "Normalisasi audio mengatur level suara ke nilai target."
+      },
+      {
+        "q": "kuantisasi warna itu apa sih kak",
+        "expected": "Kuantisasi warna mengurangi jumlah warna gambar.",
+        "output": "Kuantisasi warna mengurangi jumlah warna gambar."
+      },
+      {
+        "q": "kontras warna itu apa sih kak",
+        "expected": "Kontras warna membantu teks terlihat jelas di latarnya.",
+        "output": "Kontras warna membantu teks terlihat jelas di latarnya."
+      },
+      {
+        "q": "konvolusi gambar itu apa sih kak",
+        "expected": "Konvolusi memakai filter untuk mengolah piksel sekitar.",
+        "output": "Konvolusi memakai filter untuk mengolah piksel sekitar."
+      },
+      {
+        "q": "midi itu apa sih kak",
+        "expected": "MIDI menyimpan pesan musik seperti nada dan durasi.",
+        "output": "MIDI menyimpan pesan musik seperti nada dan durasi."
+      },
+      {
+        "q": "musicxml itu apa sih kak",
+        "expected": "MusicXML adalah format untuk menyimpan notasi musik.",
+        "output": "MusicXML adalah format untuk menyimpan notasi musik."
+      },
+      {
+        "q": "satb itu apa sih kak",
+        "expected": "SATB berarti sopran, alto, tenor dan bas.",
+        "output": "SATB berarti sopran, alto, tenor dan bas."
+      },
+      {
+        "q": "png itu apa sih kak",
+        "expected": "PNG adalah format gambar dengan kompresi tanpa kehilangan data.",
+        "output": "Artinya kenapa."
+      },
+      {
+        "q": "lossless itu apa sih kak",
+        "expected": "Lossless berarti data asli bisa dipulihkan secara utuh.",
+        "output": "Lossless berarti data asli bisa dipulihkan secara utuh."
+      },
+      {
+        "q": "rasterisasi itu apa sih kak",
+        "expected": "Rasterisasi mengubah bentuk menjadi piksel.",
+        "output": "Rasterisasi mengubah bentuk menjadi piksel."
+      },
+      {
+        "q": "anti aliasing itu apa sih kak",
+        "expected": "Anti aliasing menghaluskan tepi gambar yang bergerigi.",
+        "output": "Anti aliasing menghaluskan tepi gambar yang bergerigi."
+      },
+      {
+        "q": "sprite sheet itu apa sih kak",
+        "expected": "Sprite sheet menyatukan beberapa gambar dalam satu berkas.",
+        "output": "Sprite sheet menyatukan beberapa gambar dalam satu berkas."
+      },
+      {
+        "q": "svg itu apa sih kak",
+        "expected": "SVG adalah format gambar vektor berbasis XML.",
+        "output": "SVG adalah format gambar vektor berbasis XML."
+      },
+      {
+        "q": "diagram batang itu apa sih kak",
+        "expected": "Diagram batang membandingkan nilai lewat panjang batang.",
+        "output": "Diagram batang membandingkan nilai lewat panjang batang."
+      },
+      {
+        "q": "path svg itu apa sih kak",
+        "expected": "Path SVG berisi perintah untuk menggambar garis dan kurva.",
+        "output": "Path SVG berisi perintah untuk menggambar garis dan kurva."
+      },
+      {
+        "q": "bounding box itu apa sih kak",
+        "expected": "Bounding box adalah kotak pembatas suatu objek.",
+        "output": "Bounding box adalah kotak pembatas suatu objek."
+      },
+      {
+        "q": "pitch itu apa sih kak",
+        "expected": "Pitch adalah tinggi rendahnya nada.",
+        "output": "Pitch adalah tinggi rendahnya nada."
+      },
+      {
+        "q": "akor itu apa sih kak",
+        "expected": "Akor adalah beberapa nada yang dibunyikan bersama.",
+        "output": "Akor adalah beberapa nada yang dibunyikan bersama."
+      },
+      {
+        "q": "wav itu apa sih kak",
+        "expected": "WAV adalah format berkas audio yang bisa menyimpan data PCM.",
+        "output": "WAV adalah format berkas audio yang bisa menyimpan data PCM."
+      },
+      {
+        "q": "adsr itu apa sih kak",
+        "expected": "ADSR mengatur perubahan volume nada dalam empat tahap.",
+        "output": "ADSR mengatur perubahan volume nada dalam empat tahap."
+      },
+      {
+        "q": "cache itu apa sih kak",
+        "expected": "Cache menyimpan data agar akses berikutnya lebih cepat.",
+        "output": "Cache menyimpan data agar akses berikutnya lebih cepat."
+      },
+      {
+        "q": "wildcard itu apa sih kak",
+        "expected": "Wildcard adalah pola untuk mencocokkan beberapa nama.",
+        "output": "Wildcard adalah pola untuk mencocokkan beberapa nama."
+      },
+      {
+        "q": "parquet itu apa sih kak",
+        "expected": "Parquet menyimpan data tabel berdasarkan kolom.",
+        "output": "Rotasi adalah gerak berputar pada suatu sumbu."
+      },
+      {
+        "q": "partisi data itu apa sih kak",
+        "expected": "Partisi data membagi data menjadi bagian yang lebih kecil.",
+        "output": "Partisi data membagi data menjadi bagian yang lebih kecil."
+      },
+      {
+        "q": "variabel lingkungan itu apa sih kak",
+        "expected": "Variabel lingkungan menyimpan pengaturan untuk proses.",
+        "output": "Variabel lingkungan menyimpan pengaturan untuk proses."
+      }
+    ]
+  }
+}

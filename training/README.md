@@ -1,6 +1,6 @@
-# Latihan bahasa Indonesia 1.11
+# Latihan bahasa Indonesia 1.12
 
-Lihat [panduan pelatihan dan hasil 1.11](LATIHAN-1.11.md) dan [riwayat 1.10](LATIHAN-1.10.md).
+Lihat [latihan 1.12](LATIHAN-1.12.md), [panduan pelatihan dan hasil 1.11](LATIHAN-1.11.md) dan [riwayat 1.10](LATIHAN-1.10.md).
 
 # Fadhips Diffusion v1.3
 

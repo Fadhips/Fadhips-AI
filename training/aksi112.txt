@@ -1,0 +1,9 @@
+versi|python3 --version|cek versi python|lihat versi python|tampilkan versi python|python --version|python3 --version|periksa versi python|versi python
+folder|pwd|pwd|cek folder aktif|lihat folder kerja|direktori aktif|tampilkan direktori kerja|lokasi folder kerja
+daftar|ls -la|ls|ls -la|lihat isi folder|tampilkan isi direktori|daftar file|lihat daftar file|cek isi folder
+halo|python3 halo.py|hello world|cetak halo|print hello world|cetak hello world|halo dunia|program hello world
+faktorial|python3 faktorial.py|faktorial|hitung faktorial|cari faktorial|program faktorial|kode faktorial
+urut|python3 urut.py|urutkan angka|urutkan data|urutkan|sort|sortir angka|urutkan bilangan|sorting angka
+prima|python3 prima.py|cek prima|cek bilangan prima|cek angka prima|tes bilangan prima|uji prima|bilangan prima
+fibonacci|python3 fibonacci.py|fibonacci|deret fibonacci|cetak fibonacci|tampilkan deret fibonacci|program fibonacci
+statistik|python3 statistik.py|statistik|hitung statistik|statistik data|rata rata|hitung rata rata|rata-rata
