@@ -72,3 +72,17 @@ node --test test.js
 Skrip pertama melatih pengenal topik dari bobot acak dengan PyTorch CPU menggunakan data.txt dan 60 entri materi.txt. Setiap baris materi berisi topik, penjelasan dan contoh dipisahkan tanda |. Jaringan memakai 2.048 fitur trigram, 96 unit tersembunyi dan 144 keluaran dengan total 210.672 parameter. Pelatihan memakai 6.862 contoh berlabel termasuk variasi sintetis selama 20 epoch dengan seed 17. Skrip kedua menyelaraskan logika engine.js dan data pengenal ke HTML. Keduanya mempertahankan bobot Transformer.
 
 Pada uji fitur terarah, versi 1.4 cocok dengan 1 dari 25 pola yang diharapkan dan versi 1.5 cocok dengan 25. Pada tiga set acuan lama, kecocokan teks Asisten lokal berubah dari 35/38, 19/20 dan 20/20 menjadi 38/38, 20/20 dan 20/20. Sebagian perubahan berupa susunan kata. Ini uji regresi internal. Untuk membandingkan dengan rilis lain, berikan lokasi engine.js rilis itu sebagai argumen uji_chat.cjs.
+
+## Parafrasa bahasa Indonesia 1.7
+
+Jalankan dari folder utama dengan Python 3.12, NumPy dan scikit-learn seperti pengenal MASSIVE.
+
+```bash
+python training/latih_parafrasa.py
+python training/kemas_chat.py
+npm test
+```
+
+Data parafrasa.txt memuat contoh lokal untuk 11 maksud serta kelas lain. Latihan memakai 1.119 variasi unik termasuk kombinasi sapaan dan partikel, dengan LinearSVC dan fitur TF-IDF dari latih_intent.py. Skrip tidak mengunduh dataset, tidak memakai riwayat pengguna dan tidak mengubah Transformer. Bobot kelas dipadatkan ke int8. Pencocokan mempertimbangkan skor, jarak ke kelas berikutnya, kata pendukung dan konteks. Salah ketik dicocokkan hanya ketika ada satu kandidat dekat di glosarium.
+
+Pada 43 kalimat pengembangan yang sama, versi 1.6.1 cocok dengan 13 pola keluaran dan versi 1.7 cocok dengan 43. Pengujian ini mencakup aturan, normalisasi dan klasifikasi sekaligus. Contoh dipakai selama perbaikan, jadi angka tersebut tidak mewakili akurasi umum. Uji tambahan membedakan nama pengguna dan asisten, pembuat teknologi dan penolakan humor.

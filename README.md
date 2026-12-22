@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.6.1
+# Fadhips AI 1.7
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -29,7 +29,13 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Asisten lokal 1.6.1
+## Asisten lokal 1.7
+
+Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km bantuin buat aku”. Ketiganya mengarah ke panduan kemampuan. “Siapa pembuat Python?” mengarah ke informasi tentang Python, sedangkan “siapa pembuatmu?” menanyakan pengembang Fadhips.
+
+Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
+
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Offline · 1.7** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 

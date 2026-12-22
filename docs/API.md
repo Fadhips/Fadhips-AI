@@ -1,4 +1,4 @@
-# Fadhips AI 1.6.1
+# Fadhips AI 1.7
 
 Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 

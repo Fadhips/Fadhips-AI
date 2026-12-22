@@ -91,10 +91,10 @@ const clean=s=>s.toLowerCase().replace(/^[ ?!.]+|[ ?!.]+$/g,'').trim().replace(/
 const examples={
  'variabel':'umur = 20','list':'buah = ["apel", "jeruk"]','string':'nama = "Fadhil"','integer':'jumlah = 42','boolean':'aktif = True','loop':'for i in range(3):\n    print(i)','fungsi':'def tambah(a, b):\n    return a + b\n\nprint(tambah(2, 3))','python':'print("Halo, dunia!")','dictionary':'profil = {"nama": "Fadhil"}','tuple':'posisi = (3, 4)','float':'suhu = 27.5','kelas':'class Kucing:\n    def suara(self):\n        return "Meong"','modulo':'print(17 % 5)  # 2','indeks':'print(["apel", "jeruk"][0])','gpu':'Intel UHD Graphics adalah salah satu GPU terintegrasi.','cpu':'Intel Core i3-1215U adalah contoh CPU laptop.','tokenizer':'Buka rincian token di bawah jawabanku untuk melihat hasilnya.','ai':'Pengenalan bentuk di Studio media memakai jaringan saraf kecil.'}
 // MASSIVE 1.1 id-ID, FitzGerald et al., CC BY 4.0. See training/MASSIVE.md.
-const intentModel=require('./model/intent.json')
+function intentClassifier(intentModel){
 const intentIDF=new Float32Array(Uint8Array.from(atob(intentModel.idf),c=>c.charCodeAt(0)).buffer)
 const intentWeights=Int8Array.from(atob(intentModel.weights),c=>c.charCodeAt(0))
-function classifyIntent(text){
+return function classify(text){
  const tokens=text.toLowerCase().match(/[a-z0-9]+/g)||[]
  const ids=new Set()
  function add(term){
@@ -121,6 +121,9 @@ function classifyIntent(text){
  scores[index]=-Infinity
  return {label:labels[index],score:best,margin:best-Math.max(...scores)}
 }
+}
+const classifyIntent=intentClassifier(require('./model/intent.json'))
+const classifyParaphrase=intentClassifier(require('./model/parafrasa.json'))
 const materi=require('./model/materi.json')
 for(const [key,[desc,sample]] of Object.entries(materi)){
  db['apa itu '+key]=desc
@@ -374,6 +377,110 @@ function everyday(q,history,now=new Date()){
  if(is('general_greet')&&/halo|hai|pagi|siang|malam|kabar/.test(s))return reply('Hai! Mau ngobrol, main tebak-tebakan, atau belajar sesuatu?',label)
  return null
 }
+function guidance(){return ['Aku bisa menjelaskan 144 topik, memberi contoh kode Python, berhitung, membuat daftar sementara, dan main tebak-tebakan.\n\nCoba ketik “Apa bedanya RAM dan SSD?”, “Berapa 15% dari 200?” atau “Bikin aku ketawa”. Untuk gambar, Fadhips punya fitur Pixel dan Diffusion.','Panduan']}
+const namePattern=/^(?:namaku|nama (?:saya|aku|gue|gw|gua)|panggil (?:aku|saya|gue|gw))(?: adalah)? ([a-z -]{1,40})$/
+const slang={
+ ngomong:'bicara',kocak:'lucu',ap:'apa',km:'kamu',kmu:'kamu',loe:'kamu',elo:'kamu',lu:'kamu',lo:'kamu',kau:'kamu',anda:'kamu',
+ gue:'aku',gw:'aku',gua:'aku',sy:'saya',aq:'aku',ak:'aku',aj:'saja',aja:'saja',yg:'yang',dgn:'dengan',
+ ama:'sama',sm:'sama',dg:'dengan',bsa:'bisa',bs:'bisa',gmn:'bagaimana',gimana:'bagaimana',
+ brp:'berapa',kbr:'kabar',bgt:'banget',tau:'tahu',ksh:'kasih',thx:'thanks',makasi:'makasih',
+ udah:'sudah',udahh:'sudah',nolongin:'menolong',ngga:'tidak',nggak:'tidak',ga:'tidak',gak:'tidak',
+ inget:'ingat',mksd:'maksud',tuh:'itu',maen:'main',pake:'pakai',sebenernya:'sebenarnya',
+ bedain:'bandingkan',bandingin:'bandingkan',membedakan:'bedanya',bedany:'bedanya',
+ hitungin:'hitung',contohin:'contoh',misal:'contoh',simpel:'sederhana',bantuin:'bantu',
+ dikembangin:'dikembangkan',nyiptain:'menciptakan',ceritain:'jelaskan',piton:'python'
+}
+function standardText(q){
+ return q.toLowerCase().replace(/[a-z]+/g,word=>{
+   const short=word.replace(/([a-z])\1{2,}/g,'$1').replace(/^(yaa|iyaa|dongg|sihh|makasii|haloo|hii|duluu)$/,'$1').replace(/^(ya|iya|dong|sih|makasi|halo|hi|dulu).$/,'$1')
+   return Object.hasOwn(slang,short)?slang[short]:short
+ })
+}
+// Only correct a unique long glossary word at edit distance one, including transposition.
+const longWords=[...new Set(termsByLength.flatMap(x=>words(x).split(' ')).filter(x=>x.length>=5))]
+function closeWord(a,b){
+ if(a.length>b.length)return closeWord(b,a)
+ if(b.length-a.length>1)return false
+ let i=0
+ while(i<a.length&&a[i]===b[i])i++
+ if(a.length<b.length)return a.slice(i)===b.slice(i+1)
+ return a.slice(i+1)===b.slice(i+1)||
+   a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)
+}
+function topicText(q){
+ const s=standardText(q)
+ if(!/\b(apa|apaan|jelas\w*|arti|maksud|contoh|bedanya|bandingkan|beda|pengertian)\b/.test(s))return s
+ return s.replace(/[a-z]{5,}/g,w=>{
+   if(longWords.includes(w))return w
+   const candidates=longWords.filter(t=>closeWord(w,t))
+   return candidates.length===1?candidates[0]:w
+ })
+}
+function paraphrase(q,history){
+ const s=words(standardText(q))
+ if(!s||s.split(' ').length>15||/\b(jangan|bukan|kecuali|tanpa)\b/.test(s))return null
+ const found=subjects(topicText(q))
+ if(found.length){
+   const t=found[0]
+   if(found.length===2&&/\b(beda|bedanya|perbedaan|bandingkan|vs)\b/.test(s))
+     return [found.map(x=>db['apa itu '+x]).join('\n\n'),'Perbandingan lokal',found[1]]
+   if(/\b(contoh|contohnya|misalnya)\b/.test(s)&&Object.hasOwn(examples,t))return [examples[t],'Contoh lokal',t]
+   if(found.length===1&&/\b(apa|apaan|maksud|jelas\w*|arti|artinya|definisi)\b/.test(s)&&!/\b(pembuat|menciptakan|penemu|pencipta|siapa|fitur|kelebihan)\b/.test(s))
+     return [db['apa itu '+t],'Glosarium',t]
+   return null
+ }
+ const {label,score,margin}=classifyParaphrase(s)
+ if(score<-.35||margin<.22||label==='lain')return null
+ const result=text=>[text,'Parafrasa · '+label]
+ if(label==='fitur'&&/\b(apa|ngapain|kemampuan\w*|fitur\w*|keahlian\w*|kelebihan\w*|fungsimu)\b/.test(s)&&/\b(kemampuan\w*|bantu|tugas\w*|jago|bisa|keahlian\w*|fitur\w*|kelebihan\w*|pintar|fungsimu)\b/.test(s))return guidance()
+ if(label==='pembuat'&&/\b(kamu|fadhips|\w+mu)\b/.test(s))return result('Fadhips AI dikembangkan oleh Fadhips sebagai proyek belajar AI lokal.')
+ if(label==='profil'&&!/\b(ibu|ayah|orang tua|keluarga|teman|adik|kakak|hewan|kucing|anjing|pacar|sahabat|guru|anak)\b/.test(s)&&/\b(kamu|namamu|dirimu|fadhips|ngobrol|bicara|robot)\b/.test(s))return result('Aku Fadhips, chatbot lokal untuk belajar dan ngobrol.')
+ if(label==='namaku'&&/\b(namaku|nama (?:aku|saya)|aku siapa|ingat aku)\b/.test(s)){
+   for(const h of history){
+     const match=clean(h.q).match(namePattern)
+     if(match&&!/\b(siapa|apa)\b/.test(match[1]))return result('Namamu '+match[1].replace(/\b[a-z]/g,x=>x.toUpperCase())+'.')
+   }
+   return result('Aku belum tahu namamu. Coba ketik “Namaku Fadhil”.')
+ }
+ if(label==='terima'&&/makasi|thanks|terima kasih|trims/.test(s))return result('Sama-sama! Senang bisa membantu.')
+ if(label==='kabar'&&/kabar|harimu|keadaan kamu|baik baik|sehat/.test(s))return result('Kabarku baik, siap menemani kamu belajar. Bagaimana harimu?')
+ if(label==='pamit'&&/jumpa|pamit|dulu|sampai|dadah|bye/.test(s))return result('Sampai jumpa! Semoga harimu menyenangkan.')
+ if(label==='humor'&&/lucu|joke|ngakak|ketawa|lelucon|humor|tertawa|lawak/.test(s))return everyday('bikin aku ketawa',history)
+ if(label==='tebak'&&/tebak|teka|kuis/.test(s))return result(riddles[0][0])
+ if(label==='ulang'&&history[0]?.answer&&/ulang|jawaban tadi/.test(s))return [history[0].answer,'Memori sesi',history[0].topic]
+ if(label==='contoh'&&/contoh|misal/.test(s)&&!/kode|buat|resep/.test(s))return conversation('contohnya',history)
+ return null
+}
+function specificRequest(q,history){
+ const s=words(standardText(q))
+ const say=text=>[text,'Percakapan']
+ if(/\b(jangan|tidak (?:mau|ingin|usah|perlu|suka)|berhenti)\b.*\b(lucu|ketawa|tertawa|lelucon|lawak\w*|jokes?|tebak\w*|teka|kuis|bercanda|ngakak)\b/.test(s))
+   return say('Oke, kita lewati itu. Mau bahas apa?')
+ if(/\b(ceritain|ceritakan|jelaskan|beri|kasih|punya|ada|buat|bikin)\b.*\b(sesuatu|hal|cerita|kisah|candaan|jokes?) (?:yang )?lucu\b/.test(s))
+   return everyday('bikin aku ketawa',history)
+ if(/\bsiapa\b/.test(s)&&/\b(pembuat|pengembang|pendiri|pencipta|penemu|membuat|bikin|menciptakan|dibuat|menemukan|mengembangkan)\b/.test(s)){
+   const creators={
+     python:'Guido van Rossum membuat Python. Versi publik pertamanya dirilis pada 1991.',
+     javascript:'Brendan Eich membuat JavaScript di Netscape pada 1995.',
+     git:'Linus Torvalds membuat Git pada 2005.',
+     linux:'Linus Torvalds memulai pengembangan kernel Linux pada 1991.',
+     html:'Tim Berners-Lee merancang HTML untuk World Wide Web.',
+     gravitasi:'Isaac Newton merumuskan hukum gravitasi universal. Albert Einstein kemudian menjelaskan gravitasi melalui relativitas umum.'
+   }
+   const keys=subjects(topicText(q))
+   if(keys.length===1&&Object.hasOwn(creators,keys[0]))return [creators[keys[0]],'Profil teknologi',keys[0]]
+   if(keys.length)return say('Aku belum punya informasi pembuat yang cukup untuk menjawab pertanyaan itu.')
+ }
+ if(/\b(cara|bagaimana|gimana)\b.*\b(pakai|gunakan|menggunakan|memakai|jalankan|menjalankan)\b.*\bfadhips\b/.test(s))
+   return say('Pilih Asisten lokal lalu tulis pertanyaan seperti “apa itu CPU?”. Ketik “contohnya?” untuk melanjutkan. Chat HTML bisa berjalan offline. Untuk API, jalankan bash Mulai.sh dari folder ZIP yang sudah diekstrak.')
+ if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:bantu )?(?:(?:buat|bikin|membuat|generate) )?(?:gambar|foto|image)(?: tidak| ya)?$/.test(s))
+   return say('Bisa. Di demo pilih Buat gambar untuk Pixel dan Diffusion. Foto realistis perlu studio SD-Turbo terpisah. Pilih mode lengkap saat menjalankan bash Mulai.sh dari folder ZIP.')
+ if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:bantu )?(?:coding|ngoding|pemrograman|buat kode)(?: tidak| ya)?$/.test(s))
+   return say('Aku bisa memberi contoh kode Python sederhana. Coba “contoh fungsi Python” atau “buatkan program faktorial”.')
+ if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:apa (?:saja )?)?(?:pakai )?python(?: tidak| ya)?$/.test(s)||/^python bisa apa/.test(s))
+   return say('Python bisa dipakai untuk mengolah data, membuat aplikasi web dan melatih model AI. Coba “contoh fungsi Python”.')
+ return null
+}
 function asksCapabilities(q){
  const s=words(q).replace(/^(?:hai |halo |terus |jadi |kalau )/,'')
    .replace(/\b(?:km|kmu|lu|lo|anda|kalian|fadhips|kamu|kau|mu|sih|dong|nih|ya|deh|tuh|aja|saja|yang|yg|itu)\b/g,' ')
@@ -383,14 +490,18 @@ function asksCapabilities(q){
 function answer(q,history,mode,onChunk){
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
- if(asksCapabilities(q))return ['Aku bisa menjelaskan 144 topik, memberi contoh kode Python, berhitung, membuat daftar sementara, dan main tebak-tebakan.\n\nCoba ketik “Apa bedanya RAM dan SSD?”, “Berapa 15% dari 200?” atau “Bikin aku ketawa”. Untuk gambar, Fadhips punya fitur Pixel dan Diffusion.','Panduan']
- let name=/^(?:namaku|nama saya|nama aku|panggil aku) ([a-z -]{1,40})$/
+ const specific=specificRequest(q,history)
+ if(specific)return specific
+ if(asksCapabilities(q))return guidance()
+
  for(let t of [q,...history.map(m=>clean(m.q))]){
-  let r=t.match(name)
+  let r=t.match(namePattern)
+  if(r&&/\b(siapa|apa)\b/.test(r[1]))continue
   if(r&&(t===q||/^(siapa namaku|siapa nama saya|siapa nama aku|ingat namaku)$/.test(q)))return ['Namamu '+r[1].replace(/\b[a-z]/g,x=>x.toUpperCase())+'.','Memori sesi']
  }
  if(/^(ulangi|ulangi jawaban tadi|jelaskan lagi)$/.test(q)&&history[0])return [history[0].answer,'Memori sesi',history[0].topic]
- let calc=q.match(/^(?:(?:berapa|hitung) )?(-?\d{1,8}(?:[.,]\d+)?)\s*(tambah|ditambah|kurang|dikurangi|kali|dikali|bagi|dibagi|modulo|[+*/x%\-])\s*(-?\d{1,8}(?:[.,]\d+)?)$/)
+ const mathText=standardText(q).replace(/ (?:dong|ya|sih)$/,"")
+ let calc=mathText.match(/^(?:(?:berapa|hitung) )?(-?\d{1,8}(?:[.,]\d+)?)\s*(tambah|ditambah|kurang|dikurangi|kali|dikali|bagi|dibagi|modulo|[+*/x%\-])\s*(-?\d{1,8}(?:[.,]\d+)?)$/)
  if(calc){
  let a=Number(calc[1].replace(',','.')),b=Number(calc[3].replace(',','.')),op=calc[2],result
  if(['tambah','ditambah','+'].includes(op))result=a+b
@@ -424,6 +535,8 @@ function answer(q,history,mode,onChunk){
  for(let [k,v] of Object.entries(snippets))if(q.includes(k))return [v,'Contoh Python']
  }
  if(/^(halo|hai|hei|pagi|malam|siang|sore)( fadhips)?$/.test(q))return ['Halo! Mau mencoba Python atau Studio media?','Sapaan']
+ const similar=paraphrase(q,history)
+ if(similar)return similar
  const daily=everyday(q,history)
  if(daily)return daily
  let predicted=predictTopic(q)
@@ -431,4 +544,4 @@ function answer(q,history,mode,onChunk){
  return ['Aku belum mengenali pertanyaan itu. Bisa sebutkan topik dan tujuanmu? Misalnya “beda RAM dan SSD” atau “contoh fotosintesis”.','Bantuan']
 }
 
-module.exports = {clean, answer, topics, encode, subjects, classifyIntent}
+module.exports = {clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText}
