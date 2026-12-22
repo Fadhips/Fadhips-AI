@@ -32,7 +32,18 @@ function gelu(x){
  let erf=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z)
  return .5*x*(1+Math.sign(x)*erf)
 }
-function generate(s){
+function generate(s,onChunk){
+ const decoder=new TextDecoder()
+ let partial='', emitted=0
+ function flush(chunk){
+  if(!onChunk)return
+  partial+=decoder.decode(chunk,{stream:chunk!==undefined})
+  const trimmed=partial.trim()
+  if(trimmed.length>emitted){
+   onChunk(trimmed.slice(emitted))
+   emitted=trimmed.length
+  }
+ }
  let ids=encode(s)
  if(!ids.length||ids.length>60)return 'Gunakan pertanyaan pendek, maksimal 60 token.'
  if(!W['token.weight'])for(let [k,v] of Object.entries(packed))W[k]=new Float32Array(Uint8Array.from(atob(v),c=>c.charCodeAt(0)).buffer)
@@ -55,9 +66,10 @@ function generate(s){
   if(pos===seq.length-1){
    let logits=dense(norm(x,'head.0'),'head.1'),token=logits.indexOf(Math.max(...logits))
    if(token<4)break
-   out.push(...bytes[token]);seq.push(token)
+   out.push(...bytes[token]);seq.push(token);if(onChunk)flush(Uint8Array.from(bytes[token]))
   }
  }
+ flush()
  return new TextDecoder().decode(Uint8Array.from(out)).trim()||'Aku belum bisa menjawab.'
 }
 const [terms,...encoded]=require('./model/topik.json')
@@ -79,8 +91,8 @@ const clean=s=>s.toLowerCase().replace(/^[ ?!.]+|[ ?!.]+$/g,'').trim().replace(/
 const examples={
  'variabel':'umur = 20','list':'buah = ["apel", "jeruk"]','string':'nama = "Fadhil"','integer':'jumlah = 42','boolean':'aktif = True','loop':'for i in range(3):\n    print(i)','fungsi':'def tambah(a, b):\n    return a + b\n\nprint(tambah(2, 3))','python':'print("Halo, dunia!")','dictionary':'profil = {"nama": "Fadhil"}','tuple':'posisi = (3, 4)','float':'suhu = 27.5','kelas':'class Kucing:\n    def suara(self):\n        return "Meong"','modulo':'print(17 % 5)  # 2','indeks':'print(["apel", "jeruk"][0])','gpu':'Intel UHD Graphics adalah salah satu GPU terintegrasi.','cpu':'Intel Core i3-1215U adalah contoh CPU laptop.','tokenizer':'Buka rincian token di bawah jawabanku untuk melihat hasilnya.','ai':'Pengenalan bentuk di Studio media memakai jaringan saraf kecil.'}
 const topics=Object.keys(db).filter(q=>q.startsWith('apa itu ')).map(q=>q.slice(8))
-function answer(q,history,mode){
- if(mode==='raw')return [generate(q),'Transformer']
+function answer(q,history,mode,onChunk){
+ if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
  let name=/^(?:namaku|nama saya|nama aku|panggil aku) ([a-z -]{1,40})$/
  for(let t of [q,...history.map(m=>clean(m.q))]){

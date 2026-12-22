@@ -1,0 +1,20 @@
+kak aku kurang paham soal tensor|tensor
+aku sering dengar kata api apa maksudnya|api
+definisi gradien menurutmu apa|gradien
+ceritakan sedikit tentang css|css
+kenapa orang pakai git|git
+jelaskan dong yang dimaksud klasifikasi|klasifikasi
+tolong kasih penjelasan singkat soal embedding|embedding
+arti cpu buat pemula|cpu
+bisa bantu jelasin apa itu python|python
+apa maksudnya parameter fungsi di python|parameter fungsi
+kamu ngerti istilah attention gak|attention
+apaan sih yang dimaksud bpe|bpe
+boleh tahu apa itu boolean|boolean
+aku nggak ngerti maksud dari tokenizer|tokenizer
+mau nanya apa itu cnn ya|cnn
+tolong bahas topik inferensi|inferensi
+kalau istilah batch maksudnya apa|batch
+jelasin kode itu apa sih|kode
+aku pengin tahu definisi browser|browser
+tolong jelaskan secara sederhana soal linux|linux

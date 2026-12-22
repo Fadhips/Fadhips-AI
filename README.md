@@ -7,11 +7,60 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI
+# Fadhips AI 1.4
+
+Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
+
+## Fadhips Foto
+
+[![Studio lokal dengan tiga referensi dan hasil foto secangkir kopi](foto/contoh/studio.png)](foto/README.md)
+
+Tulis deskripsi atau pilih hingga lima gambar. Foto utama memandu komposisi. Foto lain memengaruhi warna dan kontras. Lihat [contoh asli](foto/contoh/mobil.png) dan [variasinya](foto/contoh/variasi.png) untuk membandingkan hasil.
+
+Dari direktori utama repositori di Linux Mint 22.2, jalankan perintah berikut dengan Python 3.12 dan venv tersedia.
+
+```bash
+bash foto/Mulai.sh
+```
+
+Pemasang mengunduh dependensi dan sekitar 2,6 GB bobot model saat pertama kali dijalankan. Setelah itu, buka [studio lokal](http://127.0.0.1:8790/) dan coba resolusi 384 × 384. Studio bisa berjalan offline dan memakai server Python serta kunci API tersendiri.
+
+Powered by Stability AI · [Panduan dan API foto](foto/README.md) · [Lisensi model](foto/LICENSE-Stability.md)
+
+## Buat gambar offline
+
+Buka [demo/Fadhips.html](demo/Fadhips.html) di browser. Klik **Buat gambar** dan pilih contoh di tab **Diffusion** atau **Pixel**. Bisa juga langsung tulis `buat gambar kucing jingga di tepi danau saat senja` di chat. Klik **Variasi** untuk komposisi baru, **Ubah prompt** untuk mengganti warna, dan **Unduh PNG** untuk menyimpan. Gunakan seed 12 untuk mengulangi contoh kucing di bawah dengan prompt yang sama.
+
+Coba **mobil merah di kota senja** dengan seed **42**. Buka **Lihat proses diffusion** di bawah gambar. Tampilan menampilkan empat cuplikan antara dan satu siluet akhir. Langit dan warna ditambahkan setelah objek selesai.
+
+![Dua belas contoh Diffusion](docs/diffusion.png)
+
+**Diffusion** menghasilkan satu objek 32 × 32 dari noise Gaussian dalam 20 langkah DDIM. Model dilatih dari bobot acak pada 6.000 sampel sintetis. Bentuk dasar berulang dan seed berbeda kadang menghasilkan siluet identik. Pilihan objek baru meliputi mobil, robot, UFO, ikan, hantu, apel, hati, bintang, bunga, planet, cangkir dan kepiting.
+
+![Galeri ilustrasi Fadhips Pixel](docs/galeri.png)
+
+| Bagian | Pilihan |
+|---|---|
+| Pixel | kucing, kelinci, rumah, roket, jamur, perahu, mercusuar, kastel |
+| Latar | hutan, danau, laut, pantai, gunung, kota |
+| Cahaya | pagi, siang, senja, malam, aurora |
+| Tambahan | salju, warna objek seperti merah, biru, hijau, ungu, jingga atau putih |
+| Ukuran | 128, 256, 512 atau 1.024 piksel persegi |
+
+Model **Fadhips Pixel** belajar menghasilkan bagian objek dari label dan dua nilai variasi. Kode memilih label memakai kata kunci, lalu menggambar langit, lanskap dan pencahayaan secara prosedural. Tanpa objek, hanya lanskap yang dibuat. Kata lain bisa diabaikan. Jika ada beberapa objek, hanya satu yang dipilih sesuai prioritas kategori. Gaya dibatasi pada ilustrasi pixel art. Resolusi asli komposisi 128 × 128, ukuran ekspor yang lebih besar memperbesar piksel tanpa menambah detail.
+
+Server lokal juga menyediakan [API gambar](docs/API.md#gambar-di-v13). Untuk menguji endpoint, jalankan `python3 contoh_gambar.py` dari terminal kedua. Hasil disimpan dalam mobil-42.png.
+
+## Bandingkan mode chat
+
+
+Buka **demo/Fadhips.html**. Ketik “Boleh tahu apa itu boolean?” dan klik **Bandingkan dengan Transformer** di bawah jawaban. Mode Transformer murni juga menyediakan perbandingan dengan Asisten.
+
+![Perbandingan dua mode](docs/bandingkan.png)
 
 **Bagaimana sebuah AI menjawab “Apa itu fungsi?” dan mengapa ia kadang salah saat pertanyaannya diubah sedikit?** Fadhips AI mengajak kamu mengujinya langsung. Jalankan model bahasa kecil di CPU, lihat cara kalimat dipecah menjadi token, lalu bandingkan prediksi model dengan jawaban yang dibantu glosarium.
 
-Fadhips AI dilatih dari bobot acak untuk belajar AI dalam bahasa Indonesia. Bobot, data latihan, kode inferensi, dan hasil pengujian tersedia di sini. Kamu bisa mulai dari satu file HTML atau membangun aplikasi sendiri di atas API lokal. Keduanya berjalan tanpa akun cloud dan tanpa biaya per permintaan.
+Model bahasa Fadhips AI dilatih dari bobot acak untuk belajar AI dalam bahasa Indonesia. Bobot, data latihan, kode inferensi, dan hasil pengujian tersedia di sini. Kamu bisa mulai dari satu file HTML atau membangun aplikasi sendiri di atas API lokal. Keduanya berjalan tanpa akun cloud dan tanpa biaya per permintaan.
 
 ## Coba dalam satu menit
 
@@ -27,15 +76,14 @@ Gambar segitiga, dengarkan nada 440 Hz, atau ikuti gerak sebuah objek selama del
 
 [![Studio media mengenali nada 440 Hz sebagai nada rentang sedang](docs/studio.png)](docs/studio.png)
 
-> Demo browser memuat model sendiri dan bekerja tanpa server. Studio media hanya ada di demo. API di bawah menyediakan percakapan teks.
+> Demo browser memuat model sendiri dan bekerja tanpa server. Studio media hanya ada di demo. API menyediakan percakapan teks dan pembuatan gambar.
 
 ## Jalankan API lokal
 
 Gunakan Node.js 18 atau lebih baru. Disarankan versi LTS yang masih didukung. Server hanya memakai modul bawaan Node.js.
 
 ```bash
-git clone https://github.com/Fadhips/Fadhips-AI.git
-cd Fadhips-AI
+# Dari direktori utama repositori
 node server.js
 ```
 
@@ -55,21 +103,29 @@ Teks di `choices[0].message.content` akan berisi **“Python adalah bahasa pemro
 | `fadhips` | Memadukan model bahasa, pengenal topik, glosarium 84 topik, kalkulator, dan aturan konteks | Pertanyaan dasar AI, komputer, serta contoh kode Python |
 | `fadhips-raw` | Memprediksi token berikutnya dari pesan terakhir dengan Transformer | Mengamati kemampuan dan kesalahan model secara langsung |
 
-Server mendukung sebagian format Chat Completions OpenAI. Gunakan `GET /v1/models` untuk daftar model dan `POST /v1/chat/completions` untuk chat teks tanpa streaming. Riwayat dikirim oleh klien pada setiap permintaan. Server hanya mendengarkan di `127.0.0.1`.
+Server mendukung sebagian format Chat Completions OpenAI. Gunakan `GET /v1/models` untuk daftar model dan `POST /v1/chat/completions` untuk chat teks dengan JSON atau streaming SSE. Riwayat dikirim oleh klien pada setiap permintaan. Server hanya mendengarkan di `127.0.0.1`.
 
 **Jaga kunci tetap pribadi.** Setiap pengguna membuat kunci di perangkatnya. Jika kunci bocor, jalankan `node server.js rotate` dan perbarui klien. [Panduan autentikasi dan batas permintaan](docs/API.md) · [Contoh Python](contoh.py)
 
 ## Seberapa jauh model ini belajar?
 
-Transformer memiliki **1.057.552 parameter**, tiga lapisan, empat kepala attention, dan konteks 64 token. Pelatihan berlangsung selama 2.000 langkah pada 961 pasangan pertanyaan dan jawaban. Model memakai tokenizer BPE berbasis byte yang dilatih dari data lokal.
+Transformer memiliki **1.057.552 parameter**, tiga lapisan, empat kepala attention, dan konteks 64 token. Setelah 2.000 langkah pada 961 pasangan dasar, versi 1.1 melanjutkan pelatihan selama 1.000 langkah dari bobot versi 1.0 pada kumpulan 9.492 contoh termasuk variasi sintetis. Model memakai tokenizer BPE berbasis byte yang dilatih dari data lokal.
 
-| Uji Transformer murni | Jawaban persis sesuai acuan |
-|---|---:|
-| Contoh latihan | 961 dari 961 |
-| Variasi pertanyaan pada topik yang dikenal | 33 dari 38 |
-| Pertanyaan dengan susunan kata lebih bebas | 3 dari 20 |
+| Pertanyaan | v1.0 | v1.1 |
+|---|---:|---:|
+| Variasi awal | 33/38 | 35/38 |
+| Kalimat bebas awal | 3/20 | 17/20 |
+| Kalimat bebas tambahan | 0/20 | 11/20 |
 
-Selisih ini menunjukkan keterbatasan model saat menghadapi bahasa yang berbeda dari pola latihan. Ketiga skor mengukur kecocokan teks persis pada set kecil. Skor tersebut tidak mengukur kecerdasan umum. Gunakan Fadhips sebagai sarana eksperimen dan periksa kembali jawaban penting.
+Skor menghitung jawaban Transformer murni yang cocok persis dengan teks acuan. Ketiga set kecil dipisahkan dari data pelatihan, tetapi topik dan jawabannya sudah dikenal. Set lama dipakai saat pengembangan, sehingga skor tidak mewakili kemampuan percakapan umum. Periksa [keluaran lengkap kedua versi](training/perbandingan.json) untuk melihat kesalahan.
+
+## Filter gambar dan editorial 18+
+
+Buka **demo/Fadhips.html → Buat gambar → NSFW 18+**. Kategori dewasa terkunci sampai pengguna mengonfirmasi usia 18 tahun atau lebih. Mode ini opsional, tanpa horor, dan aktif hanya di tab saat ini. Pilih satu potret, nuansa, bingkai dan ukuran, lalu tekan **Buat variasi**. Di hasil, gunakan **Matikan & hapus** untuk membuang seluruh entri 18+ di sesi, termasuk di chat lain. PNG yang telah diunduh tetap di perangkat. Riwayat JSON melewatkan entri editorial.
+
+Empat potret realistis tokoh fiktif dewasa berpakaian lengkap disiapkan dengan ImageGen. Fadhips mengatur warna, pencahayaan dan potongan gambar secara lokal. Pose, identitas dan pakaian sudah ditentukan. Mode ini tidak melatih model baru dan tidak memerlukan koneksi ke ImageGen saat dipakai. Model Pixel dan Diffusion tetap tersedia terpisah.
+
+Filter lokal memeriksa kategori dan kata kunci prompt gambar. Filter bisa salah memblokir atau melewatkan kata. Tidak ada analisis visual unggahan, verifikasi identitas, pemeriksaan usia independen atau moderasi semua percakapan. Aset tertanam dalam HTML serta tersedia di folder assets. Penguncian antarmuka tidak mengenkripsi aset. Mode ini tidak ditujukan sebagai kontrol orang tua. Jangan gunakan jika perangkat memerlukan kontrol akses terverifikasi.
 
 ## Telusuri kode
 

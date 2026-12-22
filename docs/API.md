@@ -1,6 +1,6 @@
-# Fadhips AI 1.0
+# Fadhips AI 1.4
 
-Server teks lokal dengan bobot Fadhips 1.0. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
+Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
 ## Mulai di Linux Mint
 
@@ -25,11 +25,12 @@ Untuk uji cepat dengan Python 3, jalankan python3 contoh.py. Contoh membaca kunc
 | Pengaturan | Nilai |
 |---|---|
 | Base URL | http://127.0.0.1:8787/v1 |
+| Gambar | POST /v1/images/generations |
 | Daftar model | GET /v1/models |
 | Chat | POST /v1/chat/completions |
 | Autentikasi | Authorization: Bearer diikuti spasi dan kunci lokal |
 | Model | fadhips atau fadhips-raw |
-| Streaming | Nonaktif |
+| Streaming | Opsional melalui SSE |
 
 Contoh dengan curl di Linux. Buka terminal kedua di folder proyek.
 
@@ -46,7 +47,7 @@ Baca teks dalam choices[0].message.content. Field fadhips_source menjelaskan asa
 
 - fadhips memakai Transformer, kamus, kalkulator, contoh kode, klasifikasi topik dan aturan memori sederhana. Sertakan pesan sebelumnya dalam messages jika perlu. Tidak ada riwayat server antarpermintaan.
 - fadhips-raw menggunakan Transformer 1.057.552 parameter saja dari pesan terakhir. Model edukasi kecil ini bisa menghasilkan jawaban keliru. Batasi pertanyaan hingga 60 token BPE, sebaiknya di bawah 25 token agar tersedia ruang untuk jawaban.
-- Kirim objek JSON hingga 32 KiB berisi model dan messages. Gunakan 1 sampai 25 pesan teks dengan role user atau assistant, maksimal 360 karakter per pesan. Pesan terakhir harus user. Hanya stream bernilai false yang boleh ditambahkan. Parameter lain, peran system, unggahan media, tools dan streaming tidak didukung.
+- Kirim objek JSON hingga 32 KiB berisi model dan messages. Gunakan 1 sampai 25 pesan teks dengan role user atau assistant, maksimal 360 karakter per pesan. Pesan terakhir harus user. Tambahkan `"stream": true` untuk SSE atau hilangkan untuk JSON biasa. Parameter lain, peran system, unggahan media dan tools tidak didukung.
 - Respons 401 menandakan masalah autentikasi, 400 berarti format atau parameter salah, 413 berarti isi terlalu besar, dan 415 berarti tipe konten salah.
 
 ## Pengelolaan kunci
@@ -63,4 +64,52 @@ Alamat 127.0.0.1 hanya dapat diakses dari mesin yang menjalankan server. Orang l
 
 ## Isi paket
 
-server.js menangani HTTP dan kunci. engine.js menghitung jawaban dengan JavaScript CPU. model/weights.json menyimpan tensor Transformer dalam Base64 float32 little-endian, pairs.json menyimpan aturan BPE, topik.json menyimpan pengenal topik, dan db.json berisi pasangan pertanyaan serta jawaban. Paket ini khusus inferensi. Untuk verifikasi di Linux jalankan sha256sum -c SHA256SUMS di folder hasil ekstraksi.
+server.js menangani HTTP dan kunci. engine.js menghitung jawaban dengan JavaScript CPU. model/weights.json menyimpan tensor Transformer dalam Base64 float32 little-endian, pairs.json menyimpan aturan BPE, topik.json menyimpan pengenal topik, dan db.json berisi pasangan pertanyaan serta jawaban. Folder training berisi materi eksperimen terpisah. Untuk verifikasi di Linux jalankan sha256sum -c SHA256SUMS di folder hasil ekstraksi.
+
+## Streaming di v1.1
+
+```bash
+curl -N http://127.0.0.1:8787/v1/chat/completions \
+  -H "Authorization: Bearer $(node server.js key)" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"fadhips-raw","stream":true,"messages":[{"role":"user","content":"Apa itu CPU?"}]}'
+```
+
+Gabungkan teks dari choices[0].delta.content sampai menerima [DONE]. Mode murni mengirim potongan saat token dihasilkan. Mode Asisten memilih jawaban lengkap terlebih dahulu lalu mengirimkannya per kata.
+
+## Gambar di v1.3
+
+Hilangkan field model agar server memilih mesin berdasarkan objek. Untuk memilih secara eksplisit gunakan fadhips-diffusion bagi 12 objek baru atau fadhips-pixel bagi delapan objek lama dan lanskap tanpa objek. Jika model tidak cocok dengan kelas yang dipilih, server mengembalikan HTTP 400. Satu permintaan hanya menghasilkan satu objek utama.
+
+```json
+{"model":"fadhips-diffusion","prompt":"mobil merah di kota senja","size":"512x512","seed":42}
+```
+
+
+Gunakan endpoint POST /v1/images/generations dengan autentikasi Bearer yang sama seperti chat. Contoh dari folder proyek saat server aktif
+
+```bash
+curl -sS http://127.0.0.1:8787/v1/images/generations \
+  -H "Authorization: Bearer $(node server.js key)" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"fadhips-pixel","prompt":"rumah di danau dengan aurora","size":"512x512","seed":14}' \
+  | python3 -c 'import sys,json,base64; sys.stdout.buffer.write(base64.b64decode(json.load(sys.stdin)["data"][0]["b64_json"]))' > rumah.png
+```
+
+prompt wajib diisi dengan maksimal 360 karakter. [Daftar kata kunci](../README.md#buat-gambar-offline) menjelaskan batasan model. Pilih size 128x128, 256x256, 512x512 (bawaan) atau 1024x1024. seed opsional berupa bilangan bulat antara 0 dan 4294967295. Jika kosong, server membuat seed acak. n hanya mendukung 1 dan response_format hanya b64_json. Respons JSON berisi model, seed, size, details dan data[0].b64_json. Decoder PNG memerlukan data Base64 yang sudah diubah menjadi byte. Permintaan yang tidak memiliki objek atau latar yang dikenali mendapat HTTP 400.
+
+## Editorial 18+ di v1.4
+
+Server biasa menolak kategori ini dengan HTTP 403. Untuk mengaktifkannya pada server lokal, hentikan proses sebelumnya dan jalankan `FADHIPS_ADULT=1 node server.js`. Daftar model kini memuat fadhips-editorial. Gunakan endpoint gambar yang sama dengan API key, dan setujui setiap permintaan secara eksplisit.
+
+```json
+{"model":"fadhips-editorial","prompt":"satin merah monokrom dekat","adult":true,"size":"512x512","seed":112}
+```
+
+Pilihan potret meliputi satin merah, neon biru, beludru hijau dan linen senja. Gunakan alami, hangat, dingin atau monokrom, serta dekat bila diinginkan. Gunakan nama tepat agar pilihan tidak ambigu. Jika tidak ada nama yang cocok, sistem memilih salah satu preset berdasarkan kata kunci atau memakai satin merah. Bidang nsfw bernilai true dan details.source bernilai preset untuk variasi editorial. Tampilkan peringatan kepada pengguna sebelum membuka hasil. Jalankan ulang tanpa FADHIPS_ADULT untuk mematikan mode ini. Pengaturan server terpisah dari konfirmasi browser dan berlaku untuk seluruh proses server.
+
+Filter berbasis kata kunci hanya berlaku untuk endpoint gambar. Kategori eksplisit dan horor diblokir dengan HTTP 403. Potret preset bersumber dari assets/editorial.png. Isi aset dan metadata tidak dienkripsi.
+
+## Fadhips Foto
+
+Generator SD-Turbo berjalan terpisah pada port 8790. Lihat [panduan API foto](../foto/README.md#api-lokal) untuk kunci, referensi gambar, ukuran dan contoh Python.

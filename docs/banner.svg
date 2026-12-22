@@ -8,7 +8,7 @@
 <g font-family="Arial, sans-serif" fill="#f8fcf2">
 <rect x="94" y="76" width="56" height="56" rx="17" fill="#c7f59c"/>
 <text x="106" y="118" font-family="Georgia,serif" font-weight="bold" font-style="italic" font-size="44" fill="#123932">F</text>
-<text x="174" y="113" font-size="21" font-family="monospace" letter-spacing="3.5" fill="#c7f59c">FADHIPS  /  1.0</text>
+<text x="174" y="113" font-size="21" font-family="monospace" letter-spacing="3.5" fill="#c7f59c">FADHIPS  /  1.4</text>
 <text x="85" y="277" font-size="138" font-weight="bold" letter-spacing="-7">Fadhips <tspan fill="#c7f59c">AI</tspan></text>
 <text x="95" y="344" font-size="36">AI berbahasa Indonesia di laptopmu.</text>
 <text x="95" y="433" font-family="monospace" font-size="23" fill="#acdbca">TRANSFORMER   /   NODE.JS   /   OFFLINE</text>

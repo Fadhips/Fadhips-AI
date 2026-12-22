@@ -1,0 +1,798 @@
+{
+  "1.0": {
+    "variasi": [
+      {
+        "q": "jelaskan ai",
+        "expected": "AI adalah kecerdasan buatan.",
+        "output": "AI adalah kecerdasan buatan."
+      },
+      {
+        "q": "apa arti python",
+        "expected": "Python adalah bahasa pemrograman.",
+        "output": "Python adalah bahasa pemrograman."
+      },
+      {
+        "q": "tolong jelaskan token",
+        "expected": "Token adalah potongan teks yang diproses model.",
+        "output": "Token adalah potongan teks yang diproses model."
+      },
+      {
+        "q": "apa yang dimaksud dengan parameter",
+        "expected": "Parameter adalah nilai yang disesuaikan saat model belajar.",
+        "output": "Parameter adalah nilai yang disesuaikan saat model belajar."
+      },
+      {
+        "q": "aku mau tahu tentang cpu",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer."
+      },
+      {
+        "q": "jelaskan ram",
+        "expected": "RAM menyimpan data sementara saat program berjalan.",
+        "output": "RAM menyimpan data sementara saat program berjalan."
+      },
+      {
+        "q": "apa arti loss",
+        "expected": "Loss mengukur kesalahan prediksi model.",
+        "output": "Loss mengukur kesalahan prediksi model."
+      },
+      {
+        "q": "tolong jelaskan dataset",
+        "expected": "Dataset adalah kumpulan contoh data.",
+        "output": "Dataset adalah kumpulan contoh data."
+      },
+      {
+        "q": "apa yang dimaksud dengan gpu",
+        "expected": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel.",
+        "output": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel."
+      },
+      {
+        "q": "aku mau tahu tentang model",
+        "expected": "Model adalah sistem yang belajar pola dari data.",
+        "output": "Model adalah sistem yang belajar pola dari data."
+      },
+      {
+        "q": "jelaskan chatbot",
+        "expected": "Chatbot adalah program yang menanggapi percakapan.",
+        "output": "Chatbot adalah program yang menanggapi percakapan."
+      },
+      {
+        "q": "apa arti epoch",
+        "expected": "Satu epoch berarti satu putaran melalui seluruh data latihan.",
+        "output": "Satu epoch berarti satu putaran melalui seluruh data latihan."
+      },
+      {
+        "q": "tolong jelaskan batch",
+        "expected": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "output": "Batch adalah sekumpulan contoh yang diproses bersama."
+      },
+      {
+        "q": "apa yang dimaksud dengan tokenizer",
+        "expected": "Tokenizer memecah teks menjadi token.",
+        "output": "Tokenizer memecah teks menjadi token."
+      },
+      {
+        "q": "aku mau tahu tentang overfitting",
+        "expected": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "output": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru."
+      },
+      {
+        "q": "jelaskan gradien",
+        "expected": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "output": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi."
+      },
+      {
+        "q": "apa arti transformer",
+        "expected": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention.",
+        "output": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention."
+      },
+      {
+        "q": "tolong jelaskan attention",
+        "expected": "Attention membantu model menimbang informasi dari token lain.",
+        "output": "Attention membantu model menimbang informasi dari token lain."
+      },
+      {
+        "q": "apa yang dimaksud dengan variabel",
+        "expected": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "output": "Variabel di Python adalah nama yang merujuk ke suatu nilai."
+      },
+      {
+        "q": "aku mau tahu tentang fungsi",
+        "expected": "Fungsi adalah blok kode yang bisa dipanggil kembali.",
+        "output": "Fungsi adalah blok kode yang bisa dipanggil kembali."
+      },
+      {
+        "q": "jelaskan list",
+        "expected": "List di Python menyimpan urutan elemen yang bisa diubah.",
+        "output": "List di Python menyimpan urutan elemen yang bisa diubah."
+      },
+      {
+        "q": "apa arti string",
+        "expected": "String adalah tipe data untuk teks.",
+        "output": "String adalah tipe data untuk teks."
+      },
+      {
+        "q": "tolong jelaskan integer",
+        "expected": "Integer adalah tipe data untuk bilangan bulat.",
+        "output": "Integer adalah tipe data untuk bilangan bulat."
+      },
+      {
+        "q": "apa yang dimaksud dengan boolean",
+        "expected": "Boolean memiliki dua nilai yaitu True dan False.",
+        "output": "Boolean memiliki dua nilai yaitu True dan False."
+      },
+      {
+        "q": "aku mau tahu tentang loop",
+        "expected": "Loop menjalankan blok kode berulang kali.",
+        "output": "Loop menjalankan blok kode berulang kali."
+      },
+      {
+        "q": "jelaskan bug",
+        "expected": "Bug adalah kesalahan dalam program.",
+        "output": "Bug adalah kesalahan dalam program."
+      },
+      {
+        "q": "apa arti linux",
+        "expected": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "output": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint."
+      },
+      {
+        "q": "tolong jelaskan terminal",
+        "expected": "Terminal adalah antarmuka untuk memasukkan perintah teks.",
+        "output": "Terminal adalah antarmuka untuk memasukkan perintah teks."
+      },
+      {
+        "q": "apa yang dimaksud dengan algoritma",
+        "expected": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "output": "Algoritma adalah urutan langkah untuk menyelesaikan masalah."
+      },
+      {
+        "q": "aku mau tahu tentang kode",
+        "expected": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "output": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman."
+      },
+      {
+        "q": "jelaskan debugging",
+        "expected": "Debugging adalah proses menemukan dan memperbaiki kesalahan program.",
+        "output": "Debugging adalah proses menemukan dan memperbaiki kesalahan program."
+      },
+      {
+        "q": "apa arti inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Inferensi adalah proses menggunakan model untuk membuat prediksi."
+      },
+      {
+        "q": "halo lagi",
+        "expected": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "output": "Git Fadhips. Mau belajar apa hari ini?"
+      },
+      {
+        "q": "kamu ini siapa",
+        "expected": "Aku Fadhips, chatbot kecil untuk belajar AI.",
+        "output": "Hasilnya 12."
+      },
+      {
+        "q": "makasih ya",
+        "expected": "Sama-sama!",
+        "output": "Sama-sama!"
+      },
+      {
+        "q": "bagaimana kabar kamu",
+        "expected": "Aku siap belajar bersama kamu!",
+        "output": "Aku siap belajar bersama kal."
+      },
+      {
+        "q": "siapa namamu fadhips",
+        "expected": "Namaku Fadhips.",
+        "output": "Halo gambar menyatakan siap klus per dan tinggi."
+      },
+      {
+        "q": "cetak halo di python",
+        "expected": "Gunakan print(\"Halo\") di Python.",
+        "output": "Gunakan Python terpisah untuk suatu proyek."
+      }
+    ],
+    "bebas": [
+      {
+        "q": "boleh terangkan arti cpu secara singkat",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "seperti kata dengan deretan angka."
+      },
+      {
+        "q": "apa sih gunanya ram di laptop",
+        "expected": "RAM menyimpan data sementara saat program berjalan.",
+        "output": "Deep"
+      },
+      {
+        "q": "aku mau belajar istilah embedding",
+        "expected": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "output": "Embedding tampil sisa detik web."
+      },
+      {
+        "q": "bisa jelasin apa itu bpe dong",
+        "expected": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "output": "Halo adalah numerik dimendeflasan."
+      },
+      {
+        "q": "tolong terangkan soal algoritma",
+        "expected": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "output": "Sama-sama untuk suatu masukan."
+      },
+      {
+        "q": "jelasin overfitting dong",
+        "expected": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "output": "Sistem operasi mengelola perangkatribut dan perilaku objek."
+      },
+      {
+        "q": "aku penasaran dengan arti machine learning",
+        "expected": "Machine learning adalah cara membuat komputer belajar pola dari data.",
+        "output": "Mau belajar apa hari ini?"
+      },
+      {
+        "q": "apa sih yang disebut jaringan saraf",
+        "expected": "Jaringan saraf menyusun neuron dalam lapisan untuk mempelajari pola.",
+        "output": "Gunakan isi halaman web."
+      },
+      {
+        "q": "aku ingin belajar tentang html nih",
+        "expected": "HTML mengatur struktur isi halaman web.",
+        "output": "HTML isi halaman web."
+      },
+      {
+        "q": "apa maksudnya dataset ya",
+        "expected": "Dataset adalah kumpulan contoh data.",
+        "output": "Hasilnya 12."
+      },
+      {
+        "q": "kalau di python variabel itu apa sih",
+        "expected": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "output": "S pustaka dapat menuju lapisan awal."
+      },
+      {
+        "q": "kasih tahu aku tentang git dong",
+        "expected": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "output": "HTendiri pasangan dan nol pasangan latihan diukur permensional."
+      },
+      {
+        "q": "apa maksud istilah validasi",
+        "expected": "Validasi mengukur hasil pada data terpisah untuk memilih model.",
+        "output": "Validasi mengukur hasil pada data terpisah untuk memilih model."
+      },
+      {
+        "q": "saya baru belajar apa itu rekursi",
+        "expected": "Rekursi terjadi saat fungsi memanggil dirinya sendiri.",
+        "output": "Re gambar menyatakan jumlah piksel pada lebar dan tinggi."
+      },
+      {
+        "q": "halo jelaskan arti learning rate",
+        "expected": "Learning rate mengatur besar langkah pembaruan parameter.",
+        "output": "Hasi benarga."
+      },
+      {
+        "q": "jelasin kepadaku apa itu ssd",
+        "expected": "SSD adalah penyimpanan yang memakai memori flash.",
+        "output": "Machine adalah elemennya berkomunikasi."
+      },
+      {
+        "q": "arti kata piksel apa ya",
+        "expected": "Piksel adalah satu elemen gambar digital.",
+        "output": "Piksel adalah satu elemen gambar digital."
+      },
+      {
+        "q": "tolong terangkan tentang sistem operasi",
+        "expected": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi.",
+        "output": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi."
+      },
+      {
+        "q": "boleh tahu pengertian inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Inferensi adalah pustaka Python untuk menghitung folder lai dari nol list Python."
+      },
+      {
+        "q": "apa yang dimaksud dengan deep learning ya",
+        "expected": "Deep learning memakai jaringan saraf dengan banyak lapisan.",
+        "output": "Deep memakai jaringan saraf dengan banyak lapisan."
+      }
+    ],
+    "baru": [
+      {
+        "q": "kak aku kurang paham soal tensor",
+        "expected": "Tensor adalah susunan angka dengan nol atau lebih dimensi.",
+        "output": "Halo\") dimensi."
+      },
+      {
+        "q": "aku sering dengar kata api apa maksudnya",
+        "expected": "API adalah antarmuka agar program dapat saling berkomunikasi.",
+        "output": "S adalah yang memakai memori dari lokal."
+      },
+      {
+        "q": "definisi gradien menurutmu apa",
+        "expected": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "output": "Gunakan per detik."
+      },
+      {
+        "q": "ceritakan sedikit tentang css",
+        "expected": "CSS mengatur tampilan halaman web.",
+        "output": "CN memori memakai flash."
+      },
+      {
+        "q": "kenapa orang pakai git",
+        "expected": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "output": "Git perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "jelaskan dong yang dimaksud klasifikasi",
+        "expected": "Klasifikasi memilih kategori untuk suatu masukan.",
+        "output": "Halo\") ditampilkan atribut dan perilaku objek."
+      },
+      {
+        "q": "tolong kasih penjelasan singkat soal embedding",
+        "expected": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "output": "Gunakan dalam suatu proyek."
+      },
+      {
+        "q": "arti cpu buat pemula",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "Aku siap siap belajar apa hari."
+      },
+      {
+        "q": "bisa bantu jelasin apa itu python",
+        "expected": "Python adalah bahasa pemrograman.",
+        "output": "De pada pertukaran dibagi dan pembelajaran hertz."
+      },
+      {
+        "q": "apa maksudnya parameter fungsi di python",
+        "expected": "Parameter fungsi adalah nama untuk menerima masukan saat fungsi dipanggil.",
+        "output": "Parameter adalah yang dimulai dari nol pada list Python."
+      },
+      {
+        "q": "kamu ngerti istilah attention gak",
+        "expected": "Attention membantu model menimbang informasi dari token lain.",
+        "output": "CN memakai dan diukur Python hertz."
+      },
+      {
+        "q": "apaan sih yang dimaksud bpe",
+        "expected": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "output": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi."
+      },
+      {
+        "q": "boleh tahu apa itu boolean",
+        "expected": "Boolean memiliki dua nilai yaitu True dan False.",
+        "output": "Boolean memiliki Python adalah urutan elemennya tidak bisa diganti."
+      },
+      {
+        "q": "aku nggak ngerti maksud dari tokenizer",
+        "expected": "Tokenizer memecah teks menjadi token.",
+        "output": "Halo\") di Python."
+      },
+      {
+        "q": "mau nanya apa itu cnn ya",
+        "expected": "CNN memakai filter yang bergeser untuk mengenali pola lokal.",
+        "output": "CN untuk suatu proyek."
+      },
+      {
+        "q": "tolong bahas topik inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "SQL per halaman web."
+      },
+      {
+        "q": "kalau istilah batch maksudnya apa",
+        "expected": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "output": "Mau belajar apa hari."
+      },
+      {
+        "q": "jelasin kode itu apa sih",
+        "expected": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "output": "Sistem operasi mengelola perangkunci dan nilai."
+      },
+      {
+        "q": "aku pengin tahu definisi browser",
+        "expected": "Browser adalah aplikasi untuk membuka halaman web.",
+        "output": "Folder dan numerik."
+      },
+      {
+        "q": "tolong jelaskan secara sederhana soal linux",
+        "expected": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "output": "Script adalah bahasa yang bisa diukur data relasional."
+      }
+    ]
+  },
+  "1.1": {
+    "variasi": [
+      {
+        "q": "jelaskan ai",
+        "expected": "AI adalah kecerdasan buatan.",
+        "output": "AI adalah kecerdasan buatan."
+      },
+      {
+        "q": "apa arti python",
+        "expected": "Python adalah bahasa pemrograman.",
+        "output": "Python adalah bahasa pemrograman."
+      },
+      {
+        "q": "tolong jelaskan token",
+        "expected": "Token adalah potongan teks yang diproses model.",
+        "output": "Token adalah potongan teks yang diproses model."
+      },
+      {
+        "q": "apa yang dimaksud dengan parameter",
+        "expected": "Parameter adalah nilai yang disesuaikan saat model belajar.",
+        "output": "Parameter adalah nilai yang disesuaikan saat model belajar."
+      },
+      {
+        "q": "aku mau tahu tentang cpu",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer."
+      },
+      {
+        "q": "jelaskan ram",
+        "expected": "RAM menyimpan data sementara saat program berjalan.",
+        "output": "RAM menyimpan data sementara saat program berjalan."
+      },
+      {
+        "q": "apa arti loss",
+        "expected": "Loss mengukur kesalahan prediksi model.",
+        "output": "Loss mengukur kesalahan prediksi model."
+      },
+      {
+        "q": "tolong jelaskan dataset",
+        "expected": "Dataset adalah kumpulan contoh data.",
+        "output": "Dataset adalah kumpulan contoh data."
+      },
+      {
+        "q": "apa yang dimaksud dengan gpu",
+        "expected": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel.",
+        "output": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel."
+      },
+      {
+        "q": "aku mau tahu tentang model",
+        "expected": "Model adalah sistem yang belajar pola dari data.",
+        "output": "Model adalah sistem yang belajar pola dari data."
+      },
+      {
+        "q": "jelaskan chatbot",
+        "expected": "Chatbot adalah program yang menanggapi percakapan.",
+        "output": "Chatbot adalah program yang menanggapi percakapan."
+      },
+      {
+        "q": "apa arti epoch",
+        "expected": "Satu epoch berarti satu putaran melalui seluruh data latihan.",
+        "output": "Satu epoch berarti satu putaran melalui seluruh data latihan."
+      },
+      {
+        "q": "tolong jelaskan batch",
+        "expected": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "output": "Batch adalah sekumpulan contoh yang diproses bersama."
+      },
+      {
+        "q": "apa yang dimaksud dengan tokenizer",
+        "expected": "Tokenizer memecah teks menjadi token.",
+        "output": "Tokenizer memecah teks menjadi token."
+      },
+      {
+        "q": "aku mau tahu tentang overfitting",
+        "expected": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "output": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru."
+      },
+      {
+        "q": "jelaskan gradien",
+        "expected": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "output": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi."
+      },
+      {
+        "q": "apa arti transformer",
+        "expected": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention.",
+        "output": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention."
+      },
+      {
+        "q": "tolong jelaskan attention",
+        "expected": "Attention membantu model menimbang informasi dari token lain.",
+        "output": "Attention membantu model menimbang informasi dari token lain."
+      },
+      {
+        "q": "apa yang dimaksud dengan variabel",
+        "expected": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "output": "Variabel di Python adalah nama yang merujuk ke suatu nilai."
+      },
+      {
+        "q": "aku mau tahu tentang fungsi",
+        "expected": "Fungsi adalah blok kode yang bisa dipanggil kembali.",
+        "output": "Fungsi adalah blok kode yang bisa dipanggil kembali."
+      },
+      {
+        "q": "jelaskan list",
+        "expected": "List di Python menyimpan urutan elemen yang bisa diubah.",
+        "output": "List di Python menyimpan urutan elemen yang bisa diubah."
+      },
+      {
+        "q": "apa arti string",
+        "expected": "String adalah tipe data untuk teks.",
+        "output": "String adalah tipe data untuk teks."
+      },
+      {
+        "q": "tolong jelaskan integer",
+        "expected": "Integer adalah tipe data untuk bilangan bulat.",
+        "output": "Integer adalah tipe data untuk bilangan bulat."
+      },
+      {
+        "q": "apa yang dimaksud dengan boolean",
+        "expected": "Boolean memiliki dua nilai yaitu True dan False.",
+        "output": "Boolean memiliki dua nilai yaitu True dan False."
+      },
+      {
+        "q": "aku mau tahu tentang loop",
+        "expected": "Loop menjalankan blok kode berulang kali.",
+        "output": "Loop menjalankan blok kode berulang kali."
+      },
+      {
+        "q": "jelaskan bug",
+        "expected": "Bug adalah kesalahan dalam program.",
+        "output": "Bug adalah kesalahan dalam program."
+      },
+      {
+        "q": "apa arti linux",
+        "expected": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "output": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint."
+      },
+      {
+        "q": "tolong jelaskan terminal",
+        "expected": "Terminal adalah antarmuka untuk memasukkan perintah teks.",
+        "output": "Terminal adalah antarmuka untuk memasukkan perintah teks."
+      },
+      {
+        "q": "apa yang dimaksud dengan algoritma",
+        "expected": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "output": "Algoritma adalah urutan langkah untuk menyelesaikan masalah."
+      },
+      {
+        "q": "aku mau tahu tentang kode",
+        "expected": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "output": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman."
+      },
+      {
+        "q": "jelaskan debugging",
+        "expected": "Debugging adalah proses menemukan dan memperbaiki kesalahan program.",
+        "output": "Debugging adalah proses menemukan dan memperbaiki memperbaiki kesalahan program."
+      },
+      {
+        "q": "apa arti inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Inferensi adalah proses menggunakan model untuk membuat prediksi."
+      },
+      {
+        "q": "halo lagi",
+        "expected": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "output": "Halo! Aku Fadhips. Mau belajar apa hari ini?"
+      },
+      {
+        "q": "kamu ini siapa",
+        "expected": "Aku Fadhips, chatbot kecil untuk belajar AI.",
+        "output": "Aku Fadhips, chatbot kecil untuk belajar AI."
+      },
+      {
+        "q": "makasih ya",
+        "expected": "Sama-sama!",
+        "output": "Halo! Aku Fadhips. Mau belajar apa hari ini?"
+      },
+      {
+        "q": "bagaimana kabar kamu",
+        "expected": "Aku siap belajar bersama kamu!",
+        "output": "Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "siapa namamu fadhips",
+        "expected": "Namaku Fadhips.",
+        "output": "Namaku Fadhips."
+      },
+      {
+        "q": "cetak halo di python",
+        "expected": "Gunakan print(\"Halo\") di Python.",
+        "output": "Python adalah bahasa pemrograman."
+      }
+    ],
+    "bebas": [
+      {
+        "q": "boleh terangkan arti cpu secara singkat",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer."
+      },
+      {
+        "q": "apa sih gunanya ram di laptop",
+        "expected": "RAM menyimpan data sementara saat program berjalan.",
+        "output": "Optimizer memperbarui bobot agar kesalahan prediksi berkurang."
+      },
+      {
+        "q": "aku mau belajar istilah embedding",
+        "expected": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "output": "Float dengan mewakili bilangan dengan presisi terbatas seperti 3.14."
+      },
+      {
+        "q": "bisa jelasin apa itu bpe dong",
+        "expected": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "output": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul."
+      },
+      {
+        "q": "tolong terangkan soal algoritma",
+        "expected": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "output": "Algoritma adalah urutan langkah untuk menyelesaikan masalah."
+      },
+      {
+        "q": "jelasin overfitting dong",
+        "expected": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "output": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru."
+      },
+      {
+        "q": "aku penasaran dengan arti machine learning",
+        "expected": "Machine learning adalah cara membuat komputer belajar pola dari data.",
+        "output": "Machine learning adalah cara membuat komputer belajar pola dari data."
+      },
+      {
+        "q": "apa sih yang disebut jaringan saraf",
+        "expected": "Jaringan saraf menyusun neuron dalam lapisan untuk mempelajari pola.",
+        "output": "Git mencatatat dalam suatu proyek."
+      },
+      {
+        "q": "aku ingin belajar tentang html nih",
+        "expected": "HTML mengatur struktur isi halaman web.",
+        "output": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "apa maksudnya dataset ya",
+        "expected": "Dataset adalah kumpulan contoh data.",
+        "output": "Dataset adalah kumpulan contoh data."
+      },
+      {
+        "q": "kalau di python variabel itu apa sih",
+        "expected": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "output": "Variabel di Python adalah nama yang merujuk ke suatu nilai."
+      },
+      {
+        "q": "kasih tahu aku tentang git dong",
+        "expected": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "apa maksud istilah validasi",
+        "expected": "Validasi mengukur hasil pada data terpisah untuk memilih model.",
+        "output": "Validasi mengukur hasil pada data terpisah untuk memilih model."
+      },
+      {
+        "q": "saya baru belajar apa itu rekursi",
+        "expected": "Rekursi terjadi saat fungsi memanggil dirinya sendiri.",
+        "output": "Rekursi terjadi saat fungsi memanggil dirinya sendiri."
+      },
+      {
+        "q": "halo jelaskan arti learning rate",
+        "expected": "Learning rate mengatur besar langkah pembaruan parameter.",
+        "output": "Learning rate mengatur besar langkah pembaruan parameter."
+      },
+      {
+        "q": "jelasin kepadaku apa itu ssd",
+        "expected": "SSD adalah penyimpanan yang memakai memori flash.",
+        "output": "SSD adalah penyimpanan yang memakai memori flash."
+      },
+      {
+        "q": "arti kata piksel apa ya",
+        "expected": "Piksel adalah satu elemen gambar digital.",
+        "output": "Piksel adalah satu elemen gambar digital."
+      },
+      {
+        "q": "tolong terangkan tentang sistem operasi",
+        "expected": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi.",
+        "output": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi."
+      },
+      {
+        "q": "boleh tahu pengertian inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Inferensi adalah proses menggunakan model untuk membuat prediksi."
+      },
+      {
+        "q": "apa yang dimaksud dengan deep learning ya",
+        "expected": "Deep learning memakai jaringan saraf dengan banyak lapisan.",
+        "output": "Deep learning memakai jaringan saraf dengan banyak lapisan."
+      }
+    ],
+    "baru": [
+      {
+        "q": "kak aku kurang paham soal tensor",
+        "expected": "Tensor adalah susunan angka dengan nol atau lebih dimensi.",
+        "output": "TModulo menghasilkan sisa jawaban."
+      },
+      {
+        "q": "aku sering dengar kata api apa maksudnya",
+        "expected": "API adalah antarmuka agar program dapat saling berkomunikasi.",
+        "output": "API adalah antarmuka agar program dapat saling berkomunikasi."
+      },
+      {
+        "q": "definisi gradien menurutmu apa",
+        "expected": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "ceritakan sedikit tentang css",
+        "expected": "CSS mengatur tampilan halaman web.",
+        "output": "CSS mengatur tampilan halaman web."
+      },
+      {
+        "q": "kenapa orang pakai git",
+        "expected": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "jelaskan dong yang dimaksud klasifikasi",
+        "expected": "Klasifikasi memilih kategori untuk suatu masukan.",
+        "output": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "tolong kasih penjelasan singkat soal embedding",
+        "expected": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "output": "Sama adalah prosesor utama komputer."
+      },
+      {
+        "q": "arti cpu buat pemula",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "Git adalah prosesor yang bisa menjalankan banyak operasi secara paralel."
+      },
+      {
+        "q": "bisa bantu jelasin apa itu python",
+        "expected": "Python adalah bahasa pemrograman.",
+        "output": "Python adalah bahasa pemrograman."
+      },
+      {
+        "q": "apa maksudnya parameter fungsi di python",
+        "expected": "Parameter fungsi adalah nama untuk menerima masukan saat fungsi dipanggil.",
+        "output": "Parameter adalah nilai yang disesuaikan saat model belajar."
+      },
+      {
+        "q": "kamu ngerti istilah attention gak",
+        "expected": "Attention membantu model menimbang informasi dari token lain.",
+        "output": "Validasi mengukur hasil pada data terpisah untuk memilih model."
+      },
+      {
+        "q": "apaan sih yang dimaksud bpe",
+        "expected": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "output": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul."
+      },
+      {
+        "q": "boleh tahu apa itu boolean",
+        "expected": "Boolean memiliki dua nilai yaitu True dan False.",
+        "output": "Boolean memiliki dua nilai yaitu True dan False."
+      },
+      {
+        "q": "aku nggak ngerti maksud dari tokenizer",
+        "expected": "Tokenizer memecah teks menjadi token.",
+        "output": "Tokenizer memecah teks menjadi token."
+      },
+      {
+        "q": "mau nanya apa itu cnn ya",
+        "expected": "CNN memakai filter yang bergeser untuk mengenali pola lokal.",
+        "output": "CNN memakai filter yang bergeser untuk mengenali pola lokal."
+      },
+      {
+        "q": "tolong bahas topik inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "kalau istilah batch maksudnya apa",
+        "expected": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "output": "Checkpoint agar bisa adalah program yang menanggapi percakapan."
+      },
+      {
+        "q": "jelasin kode itu apa sih",
+        "expected": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "output": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman."
+      },
+      {
+        "q": "aku pengin tahu definisi browser",
+        "expected": "Browser adalah aplikasi untuk membuka halaman web.",
+        "output": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "tolong jelaskan secara sederhana soal linux",
+        "expected": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "output": "Linux adalah kernel yang dipakai oleh oleh sistem operasi seperti Linux Mint."
+      }
+    ]
+  }
+}
