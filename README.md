@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.5
+# Fadhips AI 1.6
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -29,7 +29,22 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Asisten lokal 1.5
+## Asisten lokal 1.6
+
+Pengenal maksud baru dilatih dengan 11.514 ucapan bahasa Indonesia dari [MASSIVE 1.1](https://huggingface.co/datasets/AmazonScience/massive) oleh Jack FitzGerald dkk. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Bobot sudah ada di demo HTML dan API. Tidak perlu mengunduh dataset, memasang Python atau mengaktifkan SD-Turbo untuk chat.
+
+| Coba ketik | Lanjutkan dengan |
+|---|---|
+| Bikin aku ketawa | Lagi |
+| Main tebak-tebakan | Sisir |
+| Tambah susu ke daftar belanja | Lihat daftar belanja |
+| Jam berapa di Bali? | Jam berapa di London? |
+| Dua puluh lima persen dari seratus | Tujuh kali sembilan |
+| Rekomendasi film | Yang lain |
+
+Daftar belanja dan tugas mengikuti 12 pesan pengguna terbaru termasuk permintaan saat ini. Waktu berasal dari perangkat yang menjalankan Fadhips. Asisten tidak membuat alarm atau mengambil berita dan cuaca langsung. Model mengenali 60 label maksud dan memperoleh 84,1% pada uji klasifikasi MASSIVE. Hanya sebagian label memiliki fungsi lokal. [Metode, atribusi dan hasil uji](training/MASSIVE.md).
+
+### Fitur yang tetap tersedia dari versi 1.5
 
 - Tanyakan “Apa itu GitHub?” lalu “Kasih contohnya dong”. Coba juga “Apa itu RAM?” lalu “Bedanya sama SSD?”.
 - Hitung “12,5% dari 80”, “2 jam berapa menit” atau “median dari 1 3 5 9”.

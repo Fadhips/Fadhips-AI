@@ -33,7 +33,9 @@ test('Instalasi mandiri, autentikasi, jawaban, rotasi dan validasi',async t=>{
   for (const [start,next,expected] of [
     ['jelasin GitHub dong','kasih contohnya dong',/Issues/],
     ['apa sih fungsi DNS','contohnya',/example.org/],
-    ['hobiku melukis','apa hobiku',/melukis/]
+    ['hobiku melukis','apa hobiku',/melukis/],
+    ['bikin aku ketawa','lagi',/matematika/],
+    ['tambah roti ke daftar belanja','lihat daftar belanja',/1\. roti/]
   ]){
     const request=question(start)
     const first=await (await ask(request)).json()

@@ -90,6 +90,37 @@ function predictTopic(s){
 const clean=s=>s.toLowerCase().replace(/^[ ?!.]+|[ ?!.]+$/g,'').trim().replace(/\s+/g,' ')
 const examples={
  'variabel':'umur = 20','list':'buah = ["apel", "jeruk"]','string':'nama = "Fadhil"','integer':'jumlah = 42','boolean':'aktif = True','loop':'for i in range(3):\n    print(i)','fungsi':'def tambah(a, b):\n    return a + b\n\nprint(tambah(2, 3))','python':'print("Halo, dunia!")','dictionary':'profil = {"nama": "Fadhil"}','tuple':'posisi = (3, 4)','float':'suhu = 27.5','kelas':'class Kucing:\n    def suara(self):\n        return "Meong"','modulo':'print(17 % 5)  # 2','indeks':'print(["apel", "jeruk"][0])','gpu':'Intel UHD Graphics adalah salah satu GPU terintegrasi.','cpu':'Intel Core i3-1215U adalah contoh CPU laptop.','tokenizer':'Buka rincian token di bawah jawabanku untuk melihat hasilnya.','ai':'Pengenalan bentuk di Studio media memakai jaringan saraf kecil.'}
+// MASSIVE 1.1 id-ID, FitzGerald et al., CC BY 4.0. See training/MASSIVE.md.
+const intentModel=require('./model/intent.json')
+const intentIDF=new Float32Array(Uint8Array.from(atob(intentModel.idf),c=>c.charCodeAt(0)).buffer)
+const intentWeights=Int8Array.from(atob(intentModel.weights),c=>c.charCodeAt(0))
+function classifyIntent(text){
+ const tokens=text.toLowerCase().match(/[a-z0-9]+/g)||[]
+ const ids=new Set()
+ function add(term){
+   let h=0
+   for(const c of term)h=(h*31+c.charCodeAt(0))%intentIDF.length
+   ids.add(h)
+ }
+ tokens.forEach((word,i)=>{
+   add('w'+word)
+   if(i)add(tokens[i-1]+' '+word)
+   const padded='^'+word+'$'
+   for(const n of [3,4])for(let j=0;j+n<=padded.length;j++)add(padded.slice(j,j+n))
+ })
+ const {labels,scale,bias}=intentModel
+ const scores=new Float64Array(labels.length)
+ let length=0
+ for(const id of ids){
+   const v=intentIDF[id]
+   length+=v*v
+   for(let k=0;k<scores.length;k++)scores[k]+=v*intentWeights[id*scores.length+k]
+ }
+ for(let i=0;i<scores.length;i++)scores[i]=bias[i]+scores[i]*scale[i]/(Math.sqrt(length)||1)
+ const best=Math.max(...scores),index=scores.indexOf(best)
+ scores[index]=-Infinity
+ return {label:labels[index],score:best,margin:best-Math.max(...scores)}
+}
 const materi=require('./model/materi.json')
 for(const [key,[desc,sample]] of Object.entries(materi)){
  db['apa itu '+key]=desc
@@ -218,6 +249,132 @@ function conversation(q,history){
  }
  return null
 }
+const cityZones={
+ 'Asia/Jakarta':['wib','jakarta','bandung','medan','malang','surabaya','yogyakarta','jogja','semarang','palembang','pontianak','aceh'],
+ 'Asia/Makassar':['wita','bali','makassar','denpasar','mataram','manado','balikpapan','samarinda'],
+ 'Asia/Jayapura':['wit','papua','jayapura','ambon'],
+ 'Asia/Tokyo':['tokyo','jepang'],'Asia/Singapore':['singapura','singapore'],
+ 'Europe/London':['london'],'America/New_York':['new york'],'UTC':['utc','gmt']
+}
+function tellTime(s,now){
+ const zones=Object.entries(cityZones).filter(([,names])=>names.some(n=>(' '+s+' ').includes(' '+n+' ')))
+ if(zones.length>1||/\b(kemarin|besok|lusa|lalu|depan|sampai|selisih|berapa hari|ulang tahun|libur|plus|minus)\b|\d/.test(s))
+   return 'Aku bisa memeriksa waktu saat ini untuk satu zona. Coba “jam berapa di Bali sekarang?”.'
+ if(!zones.length&&/\b(di|untuk|zona|waktu di|waktu bagian)\b/.test(s))return 'Sebutkan zona yang didukung, misalnya WIB, WITA, WIT, UTC, Tokyo, London atau New York.'
+ const zone=zones[0]?.[0]||Intl.DateTimeFormat().resolvedOptions().timeZone
+ const value=new Intl.DateTimeFormat('id-ID',{timeZone:zone,weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now)
+ return value+' ('+zone+'). Berdasarkan jam perangkat yang menjalankan Fadhips.'
+}
+function taskCommand(s){
+ const match=s.match(/^(?:tolong )?(?:buat(?:kan)?|bikin|tambah(?:kan)?|masukkan|catat|hapus|coret|lihat|tampilkan|cek|apa isi|apa saja isi) (.*)$/)
+ if(!match||!/(?:^| )daftar (?:belanja|tugas)\b/.test(match[1]))return null
+ const kind=s.includes('daftar tugas')?'tugas':'belanja'
+ const item=match[1].replace(new RegExp('(?:ke |dari |di )?daftar '+kind+'\\b'),'').trim()
+ const verb=s.replace(/^tolong /,'').split(' ')[0]
+ const op=['hapus','coret'].includes(verb)?'remove':['lihat','tampilkan','cek','apa'].includes(verb)?'read':'add'
+ return {kind,item,op}
+}
+function tasks(s,history){
+ const cmd=taskCommand(s)
+ if(!cmd)return null
+ const items=new Set()
+ for(const turn of [...history].reverse().map(h=>words(h.q)).concat(s)){
+   const c=taskCommand(turn)
+   if(!c||c.kind!==cmd.kind||!c.item)continue
+   if(c.op==='add')items.add(c.item)
+   if(c.op==='remove')items.delete(c.item)
+ }
+ const title='Daftar '+cmd.kind+' dari percakapan terbaru'
+ return title+(items.size?'\n'+[...items].map((v,i)=>(i+1)+'. '+v).join('\n'):' masih kosong.')+
+   '\nCoba “tambah '+(cmd.kind==='belanja'?'telur':'belajar')+' ke daftar '+cmd.kind+'”. Daftar hanya mengikuti 12 pesan pengguna terakhir.'
+}
+function writtenMath(s){
+ const numbers='nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas'.split(' ')
+ function parse(value){
+   if(/^\d{1,6}$/.test(value))return Number(value)
+   if(numbers.includes(value))return numbers.indexOf(value)
+   if(value==='seratus')return 100
+   const parts=value.split(' '), first=numbers.indexOf(parts[0]), last=numbers.indexOf(parts[2])
+   if(first>=2&&first<=9&&parts[1]==='belas'&&parts.length===2)return first+10
+   if(first>=2&&first<=9&&parts[1]==='puluh'&&(parts.length===2||parts.length===3&&last>0&&last<10))return first*10+Math.max(last,0)
+ }
+ const m=s.match(/^(?:(?:tolong|hitung|berapa|hasil|dari) )*(.+?) (tambah|ditambah|dikurangi|kurang|kali|dikali|dibagi|bagi|persen dari) (.+)$/)
+ if(!m)return null
+ const a=parse(m[1]),b=parse(m[3])
+ if(a===undefined||b===undefined)return null
+ const op=m[2],value=op==='persen dari'?a*b/100:op.includes('tambah')?a+b:op.includes('kurang')?a-b:op.includes('kali')?a*b:a/b
+ return Number.isFinite(value)?a+' '+op+' '+b+' = '+Number(value.toPrecision(12)).toString().replace('.',',')+'.':'Pembagian dengan nol tidak terdefinisi.'
+}
+const humor=[
+ 'Kenapa komputer suka udara dingin? Karena kalau kepanasan, dia butuh banyak kipas dan sedikit waktu untuk berpikir.',
+ 'Kenapa buku matematika kelihatan murung? Karena setiap halaman penuh masalah.',
+ 'Kenapa programmer membawa tangga ke kantor? Katanya mau naik level.',
+ 'Kenapa kalender sering gugup? Hari-harinya sudah dihitung.'
+]
+const riddles=[
+ ['Punya gigi tapi tidak bisa mengunyah. Apa itu?', 'sisir'],
+ ['Punya jarum tetapi tidak bisa menjahit. Apa itu?', 'jam'],
+ ['Makin banyak diambil, makin besar jadinya. Apa itu?', 'lubang']
+]
+function everyday(q,history,now=new Date()){
+ const s=words(q), prev=history[0]?.answer||''
+ if(/\b(cara|bikin|membuat|buat|belajar)\b.*\b(website|situs web|halaman web)\b/.test(s))
+   return ['Buat file index.html dengan isi berikut. Buka file itu di browser. Setelah itu, gunakan CSS untuk mengatur warna dan JavaScript untuk interaksi.\n\n<!doctype html>\n<html lang="id"><title>Latihan</title><h1>Halo dunia!</h1></html>','Contoh lokal','html']
+ const list=tasks(s,history.slice(0,11))
+ if(list)return [list,'Daftar sesi']
+ const more=/^(?:lagi|lagi dong|yang lain|satu lagi|lanjut|berikutnya)$/.test(s)
+ const riddle=riddles.find(([question])=>prev.endsWith(question))
+ if(riddle&&s.split(' ').length<=4&&!more){
+   if([riddle[1],'jam tangan','jam dinding'].some(a=>a.startsWith(riddle[1])&&[a,'jawabannya '+a].includes(s)))return ['Benar! Jawabannya '+riddle[1]+'. Mau main lagi?','Tebakan']
+   if(/^(?:nyerah|menyerah|apa|jawabannya apa|tidak tahu|gak tahu|gak tau|aku tidak tahu)$/.test(s))return ['Jawabannya '+riddle[1]+'. Mau main lagi?','Tebakan']
+ }
+ if(more&&humor.includes(prev))return [humor[(humor.indexOf(prev)+1)%humor.length],'Humor']
+ if(more&&/Mau main lagi\?$/.test(prev)){
+   const i=riddles.findIndex(([,a])=>prev.includes(' '+a+'.'))
+   return [riddles[(i+1)%riddles.length][0],'Tebakan']
+ }
+ if(/^[a-z0-9 ]+$/.test(q)){
+   const math=writtenMath(s)
+   if(math)return [math,'Kalkulator']
+ }
+ const {label,score,margin}=classifyIntent(s)
+ const strong=score>-.12&&margin>.24
+ const is=(...labels)=>strong&&labels.includes(label)
+ const reply=(text,...labels)=>[text,is(...labels)?'MASSIVE · '+label:'Asisten lokal']
+ if(is('general_joke')&&/lucu|tawa|lelucon|humor|ketawa|ngakak|jenaka|lawak|menghibur|bercanda/.test(s)||/\b(lelucon|jokes?|lawakan|candaan|ngelawak|melucu)\b/.test(s)){
+   const last=history.find(h=>humor.includes(h.answer))
+   return reply(humor[(humor.indexOf(last?.answer)+1)%humor.length],'general_joke')
+ }
+ if(/\b(tebak tebakan|teka teki|main yuk)\b/.test(s)||is('play_game')&&/main|game|teka|catur|kuis/.test(s)){
+   if(/\b(catur|kartu|monopoli)\b/.test(s))return reply('Aku bisa main tebak-tebakan lewat chat. Ketik “main tebak-tebakan” untuk mulai.','play_game')
+   return reply(riddles[0][0],'play_game')
+ }
+ if(is('datetime_query','datetime_convert')&&/jam|pukul|waktu|hari|tanggal|bulan|tahun/.test(s)||/^(jam berapa|sekarang jam berapa|hari apa sekarang|hari ini hari apa|tanggal berapa|sekarang tanggal berapa)\b/.test(s))
+   return reply(tellTime(s,now),'datetime_query','datetime_convert')
+ if(is('weather_query')&&/hujan|panas|dingin|payung|mendung|cerah|suhu|salju|angin|cuaca/.test(s)||/\b(cuaca|ramalan hujan)\b/.test(s))
+   return reply('Aku tidak punya akses cuaca langsung. Cek prakiraan wilayahmu di https://www.bmkg.go.id/ sebelum berangkat.','weather_query')
+ if(is('news_query','qa_currency','qa_stock')&&/berita|kurs|saham|dolar|mata uang|rupiah|news/.test(s))
+   return reply('Aku tidak menerima berita, kurs atau harga saham terkini. Kalau kamu punya angkanya, aku bisa membantu menghitung persentasenya.','news_query','qa_currency','qa_stock')
+ if(is('alarm_query','alarm_set','alarm_remove','calendar_set','calendar_query','calendar_remove')&&/ingatkan|jadwal|agenda|rapat|kalender|alarm|acara|bangun/.test(s)||/\b(alarm|ingatkan aku|ingatkan saya)\b/.test(s))
+   return reply('Aku tidak terhubung ke alarm atau kalender perangkat. Tidak ada jadwal yang berubah. Gunakan aplikasi Jam atau Kalender untuk mengatur pengingat.','alarm_query','alarm_set','alarm_remove','calendar_set','calendar_query','calendar_remove')
+ const lastMovie=['The Wild Robot (2024)','Ngeri-Ngeri Sedap (2022)','The Martian (2015)'].findIndex(title=>prev.includes(title))
+ if((more&&lastMovie>=0)||/\b(rekomendasi film|saran film|nonton film|nonton apa|film apa)\b/.test(s)||
+    is('recommendation_movies')&&/film|bioskop|tonton|nonton|movie/.test(s)){
+   const picks=['Untuk animasi penuh petualangan, coba The Wild Robot (2024). Ceritanya tentang robot yang belajar hidup bersama hewan di pulau.','Untuk komedi keluarga Indonesia, coba Ngeri-Ngeri Sedap (2022).','Kalau ingin fiksi ilmiah tentang memecahkan masalah, coba The Martian (2015).']
+   return reply(picks[more?(lastMovie+1)%picks.length:/komedi|indonesia/.test(s)?1:/sains|ilmiah|angkasa/.test(s)?2:0],'recommendation_movies')
+ }
+ if(/\b(resep|masak apa|nasi goreng|rebus telur|merebus telur)\b/.test(s)||
+    is('cooking_recipe','cooking_query')&&/\b(makanan|masak|telur|memasak|dapur|bumbu|kue|nasi|ayam|sayur|mie|mi|makan)\b/.test(s)){
+   if(/nasi goreng/.test(s))return reply('Untuk satu porsi, tumis bawang sampai harum. Tambahkan satu telur dan masak sampai matang. Masukkan sepiring nasi matang, sedikit kecap dan garam, lalu aduk sampai panas merata.','cooking_recipe')
+   if(/telur/.test(s))return reply('Untuk telur rebus matang, masukkan telur perlahan ke air mendidih. Rebus sekitar 10–12 menit sesuai ukuran sampai putih dan kuningnya padat, lalu dinginkan.','cooking_recipe')
+   return reply('Aku punya dua resep sederhana. Coba “resep nasi goreng” atau “cara merebus telur”.','cooking_recipe','cooking_query')
+ }
+ if(is('lists_query','lists_createoradd','lists_remove')&&/daftar|belanja|tugas|list/.test(s))
+   return reply('Aku bisa menyusun daftar sementara. Coba “tambah susu ke daftar belanja”, “lihat daftar belanja” atau “hapus susu dari daftar belanja”.',label)
+ if(is('qa_maths')&&/kali|tambah|kurang|bagi|persen|hitung/.test(s))return reply('Coba tulis dua angka dan operasinya, misalnya “tujuh kali delapan” atau “20 persen dari 150”.',label)
+ if(is('general_greet')&&/halo|hai|pagi|siang|malam|kabar/.test(s))return reply('Hai! Mau ngobrol, main tebak-tebakan, atau belajar sesuatu?',label)
+ return null
+}
 function answer(q,history,mode,onChunk){
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
@@ -262,9 +419,11 @@ function answer(q,history,mode,onChunk){
  }
  if(/^(halo|hai|hei|pagi|malam|siang|sore)( fadhips)?$/.test(q))return ['Halo! Mau mencoba Python atau Studio media?','Sapaan']
  if(/^(bantuan|kamu bisa apa|apa yang bisa kamu lakukan)$/.test(q))return ['Aku bisa menjelaskan dasar AI dan Python, menghitung dua angka, dan memberi contoh kode. Coba “apa itu loop?” lalu “contohnya?”.','Panduan']
+ const daily=everyday(q,history)
+ if(daily)return daily
  let predicted=predictTopic(q)
  if(predicted)return [db['apa itu '+predicted],'Prediksi topik · glosarium',predicted]
  return ['Aku belum mengenali pertanyaan itu. Bisa sebutkan topik dan tujuanmu? Misalnya “beda RAM dan SSD” atau “contoh fotosintesis”.','Bantuan']
 }
 
-module.exports = {clean, answer, topics, encode, subjects}
+module.exports = {clean, answer, topics, encode, subjects, classifyIntent}

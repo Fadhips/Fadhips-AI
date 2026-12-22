@@ -1,4 +1,4 @@
-# Fadhips AI 1.5
+# Fadhips AI 1.6
 
 Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
@@ -115,3 +115,7 @@ Filter berbasis kata kunci hanya berlaku untuk endpoint gambar. Kategori eksplis
 Generator SD-Turbo berjalan terpisah pada port 8790. Lihat [panduan API foto](../foto/README.md#api-lokal) untuk kunci, referensi gambar, ukuran dan contoh Python.
 
 Untuk pertanyaan lanjutan dalam mode fadhips, kirim pesan sebelumnya dalam messages. Contoh urutan pesan pengguna adalah “Jelaskan GitHub” lalu “Kasih contohnya dong”. Server tidak menyimpan percakapan antarpermintaan.
+
+## Pengenal maksud 1.6
+
+Model fadhips dapat mengirim fadhips_source seperti `MASSIVE · general_joke` jika hasil klasifikasi mendukung pemilihan respons. Klien tetap memakai endpoint dan kunci yang sama. Untuk mencoba daftar sementara, kirim “tambah apel ke daftar belanja”, lalu sertakan riwayat dan pesan “lihat daftar belanja”. Daftar dihitung dari 12 pesan pengguna terkini tanpa penyimpanan terpisah. Model fadhips-raw tetap memakai Transformer murni.
