@@ -8,7 +8,7 @@ def section(src,a,b):
     return src[src.index(a):src.index(b,src.index(a))]
 for a,b in [('const [terms,...encoded]','const clean='),('const examples=', 'module.exports')]:
     chunk=section(engine,a,b)
-    for name in ('topik','materi','intent','parafrasa'):
+    for name in ('topik','materi','intent','parafrasa','dialog'):
         chunk=chunk.replace("require('./model/"+name+".json')",(root/'model'/(name+'.json')).read_text().strip())
     chunk=chunk.replace(" const body=greetingBody(q)"," if(notes.has(q))return [notes.get(q),'Catatan pribadi']\n const body=greetingBody(q)")
     chunk=chunk.replace('generate(q,onChunk)','generate(q)')

@@ -1,3 +1,7 @@
+# Latihan bahasa Indonesia 1.10
+
+Lihat [panduan pelatihan dan hasil 1.10](LATIHAN-1.10.md) untuk model bahasa yang sekarang dipakai.
+
 # Fadhips Diffusion v1.3
 
 Jalankan dari direktori training dengan Python 3.12, PyTorch 2.8.0 CPU, NumPy dan Pillow. Lakukan eksperimen di salinan proyek karena langkah berikut menimpa bobot dan HTML.

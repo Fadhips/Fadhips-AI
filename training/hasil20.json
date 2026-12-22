@@ -1,0 +1,1344 @@
+{
+  "before": "fb2a13bc7e4ff1e76f5bb24626684b6d0f22236699c0dc0086a720bfe84125e6",
+  "after": "4687d7640594596b905b87c4f77fb88556b6df117783f2f77e5b9dffa5e25c37",
+  "sets": {
+    "variasi": [
+      {
+        "q": "jelaskan ai",
+        "expected": "AI adalah kecerdasan buatan.",
+        "output": "AI adalah kecerdasan buatan.",
+        "before": "AI adalah kecerdasan buatan."
+      },
+      {
+        "q": "apa arti python",
+        "expected": "Python adalah bahasa pemrograman.",
+        "output": "Python adalah bahasa pemrograman.",
+        "before": "Python adalah bahasa pemrograman."
+      },
+      {
+        "q": "tolong jelaskan token",
+        "expected": "Token adalah potongan teks yang diproses model.",
+        "output": "Token adalah potongan teks yang diproses model.",
+        "before": "Token adalah potongan teks yang diproses model."
+      },
+      {
+        "q": "apa yang dimaksud dengan parameter",
+        "expected": "Parameter adalah nilai yang disesuaikan saat model belajar.",
+        "output": "Parameter adalah nilai yang disesuaikan saat model belajar.",
+        "before": "Parameter adalah nilai yang disesuaikan saat model belajar."
+      },
+      {
+        "q": "aku mau tahu tentang cpu",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer.",
+        "before": "CPU adalah prosesor utama komputer."
+      },
+      {
+        "q": "jelaskan ram",
+        "expected": "RAM menyimpan data sementara saat program berjalan.",
+        "output": "RAM menyimpan data sementara saat program berjalan.",
+        "before": "RAM menyimpan data sementara saat program berjalan."
+      },
+      {
+        "q": "apa arti loss",
+        "expected": "Loss mengukur kesalahan prediksi model.",
+        "output": "Loss mengukur kesalahan prediksi model.",
+        "before": "Loss mengukur kesalahan prediksi model."
+      },
+      {
+        "q": "tolong jelaskan dataset",
+        "expected": "Dataset adalah kumpulan contoh data.",
+        "output": "Dataset adalah kumpulan contoh data.",
+        "before": "Dataset adalah kumpulan contoh data."
+      },
+      {
+        "q": "apa yang dimaksud dengan gpu",
+        "expected": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel.",
+        "output": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel.",
+        "before": "GPU adalah prosesor yang bisa menjalankan banyak operasi secara paralel."
+      },
+      {
+        "q": "aku mau tahu tentang model",
+        "expected": "Model adalah sistem yang belajar pola dari data.",
+        "output": "Model adalah sistem yang belajar pola dari data.",
+        "before": "Model adalah sistem yang belajar pola dari data."
+      },
+      {
+        "q": "jelaskan chatbot",
+        "expected": "Chatbot adalah program yang menanggapi percakapan.",
+        "output": "Chatbot adalah program yang menanggapi percakapan.",
+        "before": "Chatbot adalah program yang menanggapi percakapan."
+      },
+      {
+        "q": "apa arti epoch",
+        "expected": "Satu epoch berarti satu putaran melalui seluruh data latihan.",
+        "output": "Satu epoch berarti satu putaran melalui seluruh data latihan.",
+        "before": "Satu epoch berarti satu putaran melalui seluruh data latihan."
+      },
+      {
+        "q": "tolong jelaskan batch",
+        "expected": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "output": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "before": "Batch adalah sekumpulan contoh yang diproses bersama."
+      },
+      {
+        "q": "apa yang dimaksud dengan tokenizer",
+        "expected": "Tokenizer memecah teks menjadi token.",
+        "output": "Tokenizer memecah teks menjadi token.",
+        "before": "Tokenizer memecah teks menjadi token."
+      },
+      {
+        "q": "aku mau tahu tentang overfitting",
+        "expected": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "output": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "before": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru."
+      },
+      {
+        "q": "jelaskan gradien",
+        "expected": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "output": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "before": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi."
+      },
+      {
+        "q": "apa arti transformer",
+        "expected": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention.",
+        "output": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention.",
+        "before": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention."
+      },
+      {
+        "q": "tolong jelaskan attention",
+        "expected": "Attention membantu model menimbang informasi dari token lain.",
+        "output": "Attention membantu model menimbang informasi dari token lain.",
+        "before": "Attention membantu model menimbang informasi dari token lain."
+      },
+      {
+        "q": "apa yang dimaksud dengan variabel",
+        "expected": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "output": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "before": "Variabel di Python adalah nama yang merujuk ke suatu nilai."
+      },
+      {
+        "q": "aku mau tahu tentang fungsi",
+        "expected": "Fungsi adalah blok kode yang bisa dipanggil kembali.",
+        "output": "Fungsi adalah blok kode yang bisa dipanggil kembali.",
+        "before": "Fungsi adalah blok kode yang bisa dipanggil kembali."
+      },
+      {
+        "q": "jelaskan list",
+        "expected": "List di Python menyimpan urutan elemen yang bisa diubah.",
+        "output": "List di Python menyimpan urutan elemen yang bisa diubah.",
+        "before": "List di Python menyimpan urutan elemen yang bisa diubah."
+      },
+      {
+        "q": "apa arti string",
+        "expected": "String adalah tipe data untuk teks.",
+        "output": "String adalah tipe data untuk teks.",
+        "before": "String adalah tipe data untuk teks."
+      },
+      {
+        "q": "tolong jelaskan integer",
+        "expected": "Integer adalah tipe data untuk bilangan bulat.",
+        "output": "Integer adalah tipe data untuk bilangan bulat.",
+        "before": "Integer adalah tipe data untuk bilangan bulat."
+      },
+      {
+        "q": "apa yang dimaksud dengan boolean",
+        "expected": "Boolean memiliki dua nilai yaitu True dan False.",
+        "output": "Boolean memiliki dua nilai yaitu True dan False.",
+        "before": "Boolean memiliki dua nilai yaitu True dan False."
+      },
+      {
+        "q": "aku mau tahu tentang loop",
+        "expected": "Loop menjalankan blok kode berulang kali.",
+        "output": "Loop menjalankan blok kode berulang kali.",
+        "before": "Loop menjalankan blok kode berulang kali."
+      },
+      {
+        "q": "jelaskan bug",
+        "expected": "Bug adalah kesalahan dalam program.",
+        "output": "Bug adalah kesalahan dalam program.",
+        "before": "Bug adalah kesalahan dalam program."
+      },
+      {
+        "q": "apa arti linux",
+        "expected": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "output": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "before": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint."
+      },
+      {
+        "q": "tolong jelaskan terminal",
+        "expected": "Terminal adalah antarmuka untuk memasukkan perintah teks.",
+        "output": "Terminal adalah antarmuka untuk memasukkan perintah teks.",
+        "before": "Terminal adalah antarmuka untuk memasukkan perintah teks."
+      },
+      {
+        "q": "apa yang dimaksud dengan algoritma",
+        "expected": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "output": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "before": "Algoritma adalah urutan langkah untuk menyelesaikan masalah."
+      },
+      {
+        "q": "aku mau tahu tentang kode",
+        "expected": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "output": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "before": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman."
+      },
+      {
+        "q": "jelaskan debugging",
+        "expected": "Debugging adalah proses menemukan dan memperbaiki kesalahan program.",
+        "output": "Debugging adalah proses menemukan dan memperbaiki kesalahan program.",
+        "before": "Debugging adalah proses menemukan dan memperbaiki memperbaiki kesalahan program."
+      },
+      {
+        "q": "apa arti inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "before": "Inferensi adalah proses menggunakan model untuk membuat prediksi."
+      },
+      {
+        "q": "halo lagi",
+        "expected": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "output": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "before": "Halo! Aku Fadhips. Mau belajar apa hari ini?"
+      },
+      {
+        "q": "kamu ini siapa",
+        "expected": "Aku Fadhips, chatbot kecil untuk belajar AI.",
+        "output": "Aku Fadhips, chatbot kecil untuk belajar AI.",
+        "before": "Aku Fadhips, chatbot kecil untuk belajar AI."
+      },
+      {
+        "q": "makasih ya",
+        "expected": "Sama-sama!",
+        "output": "Sama-sama!",
+        "before": "Halo! Aku Fadhips. Mau belajar apa hari ini?"
+      },
+      {
+        "q": "bagaimana kabar kamu",
+        "expected": "Aku siap belajar bersama kamu!",
+        "output": "Aku siap belajar bersama kamu!",
+        "before": "Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "siapa namamu fadhips",
+        "expected": "Namaku Fadhips.",
+        "output": "Namaku Fadhips.",
+        "before": "Namaku Fadhips."
+      },
+      {
+        "q": "cetak halo di python",
+        "expected": "Gunakan print(\"Halo\") di Python.",
+        "output": "Python adalah bahasa pemrograman.",
+        "before": "Python adalah bahasa pemrograman."
+      }
+    ],
+    "uji_bebas": [
+      {
+        "q": "boleh terangkan arti cpu secara singkat",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer.",
+        "before": "CPU adalah prosesor utama komputer."
+      },
+      {
+        "q": "apa sih gunanya ram di laptop",
+        "expected": "RAM menyimpan data sementara saat program berjalan.",
+        "output": "Opunya bobot agar kesalahan prediksi berkurang.",
+        "before": "Optimizer memperbarui bobot agar kesalahan prediksi berkurang."
+      },
+      {
+        "q": "aku mau belajar istilah embedding",
+        "expected": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "output": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "before": "Float dengan mewakili bilangan dengan presisi terbatas seperti 3.14."
+      },
+      {
+        "q": "bisa jelasin apa itu bpe dong",
+        "expected": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "output": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "before": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul."
+      },
+      {
+        "q": "tolong terangkan soal algoritma",
+        "expected": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "output": "Algoritma adalah urutan langkah untuk menyelesaikan masalah.",
+        "before": "Algoritma adalah urutan langkah untuk menyelesaikan masalah."
+      },
+      {
+        "q": "jelasin overfitting dong",
+        "expected": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "output": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru.",
+        "before": "Overfitting terjadi saat model terlalu menyesuaikan diri dengan data latihan sehingga kesulitan pada data baru."
+      },
+      {
+        "q": "aku penasaran dengan arti machine learning",
+        "expected": "Machine learning adalah cara membuat komputer belajar pola dari data.",
+        "output": "Machine learning adalah cara membuat komputer belajar pola dari data.",
+        "before": "Machine learning adalah cara membuat komputer belajar pola dari data."
+      },
+      {
+        "q": "apa sih yang disebut jaringan saraf",
+        "expected": "Jaringan saraf menyusun neuron dalam lapisan untuk mempelajari pola.",
+        "output": "Artinya dalam.",
+        "before": "Git mencatatat dalam suatu proyek."
+      },
+      {
+        "q": "aku ingin belajar tentang html nih",
+        "expected": "HTML mengatur struktur isi halaman web.",
+        "output": "HTML mengatur struktur isi halaman web.",
+        "before": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "apa maksudnya dataset ya",
+        "expected": "Dataset adalah kumpulan contoh data.",
+        "output": "Dataset adalah kumpulan contoh data.",
+        "before": "Dataset adalah kumpulan contoh data."
+      },
+      {
+        "q": "kalau di python variabel itu apa sih",
+        "expected": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "output": "Variabel di Python adalah nama yang merujuk ke suatu nilai.",
+        "before": "Variabel di Python adalah nama yang merujuk ke suatu nilai."
+      },
+      {
+        "q": "kasih tahu aku tentang git dong",
+        "expected": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "before": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "apa maksud istilah validasi",
+        "expected": "Validasi mengukur hasil pada data terpisah untuk memilih model.",
+        "output": "Validasi mengukur hasil pada data terpisah untuk memilih model.",
+        "before": "Validasi mengukur hasil pada data terpisah untuk memilih model."
+      },
+      {
+        "q": "saya baru belajar apa itu rekursi",
+        "expected": "Rekursi terjadi saat fungsi memanggil dirinya sendiri.",
+        "output": "Rekursi terjadi saat fungsi memanggil dirinya sendiri.",
+        "before": "Rekursi terjadi saat fungsi memanggil dirinya sendiri."
+      },
+      {
+        "q": "halo jelaskan arti learning rate",
+        "expected": "Learning rate mengatur besar langkah pembaruan parameter.",
+        "output": "Learning rate mengatur besar langkah pembaruan parameter.",
+        "before": "Learning rate mengatur besar langkah pembaruan parameter."
+      },
+      {
+        "q": "jelasin kepadaku apa itu ssd",
+        "expected": "SSD adalah penyimpanan yang memakai memori flash.",
+        "output": "SSD adalah penyimpanan yang memakai memori flash.",
+        "before": "SSD adalah penyimpanan yang memakai memori flash."
+      },
+      {
+        "q": "arti kata piksel apa ya",
+        "expected": "Piksel adalah satu elemen gambar digital.",
+        "output": "APiksel adalah satu elemen gambar digital.",
+        "before": "Piksel adalah satu elemen gambar digital."
+      },
+      {
+        "q": "tolong terangkan tentang sistem operasi",
+        "expected": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi.",
+        "output": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi.",
+        "before": "Sistem operasi mengelola perangkat keras dan menjalankan aplikasi."
+      },
+      {
+        "q": "boleh tahu pengertian inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "before": "Inferensi adalah proses menggunakan model untuk membuat prediksi."
+      },
+      {
+        "q": "apa yang dimaksud dengan deep learning ya",
+        "expected": "Deep learning memakai jaringan saraf dengan banyak lapisan.",
+        "output": "Deep learning memakai jaringan saraf dengan banyak lapisan.",
+        "before": "Deep learning memakai jaringan saraf dengan banyak lapisan."
+      }
+    ],
+    "uji_baru": [
+      {
+        "q": "kak aku kurang paham soal tensor",
+        "expected": "Tensor adalah susunan angka dengan nol atau lebih dimensi.",
+        "output": "Tensor adalah susunan angka dengan nol atau lebih dimensi.",
+        "before": "TModulo menghasilkan sisa jawaban."
+      },
+      {
+        "q": "aku sering dengar kata api apa maksudnya",
+        "expected": "API adalah antarmuka agar program dapat saling berkomunikasi.",
+        "output": "API adalah antarmuka agar program dapat saling berkomunikasi.",
+        "before": "API adalah antarmuka agar program dapat saling berkomunikasi."
+      },
+      {
+        "q": "definisi gradien menurutmu apa",
+        "expected": "Gradien menunjukkan arah kenaikan tercepat suatu fungsi.",
+        "output": "Artinya ketemu.",
+        "before": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "ceritakan sedikit tentang css",
+        "expected": "CSS mengatur tampilan halaman web.",
+        "output": "CSS mengatur tampilan halaman web.",
+        "before": "CSS mengatur tampilan halaman web."
+      },
+      {
+        "q": "kenapa orang pakai git",
+        "expected": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "output": "Git mencatat perubahan berkas dalam suatu proyek.",
+        "before": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "jelaskan dong yang dimaksud klasifikasi",
+        "expected": "Klasifikasi memilih kategori untuk suatu masukan.",
+        "output": "Klasifikasi memilih kategori untuk suatu masukan.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "tolong kasih penjelasan singkat soal embedding",
+        "expected": "Embedding mewakili sesuatu seperti kata dengan deretan angka.",
+        "output": "Artinya sekat.",
+        "before": "Sama adalah prosesor utama komputer."
+      },
+      {
+        "q": "arti cpu buat pemula",
+        "expected": "CPU adalah prosesor utama komputer.",
+        "output": "CPU adalah prosesor utama komputer.",
+        "before": "Git adalah prosesor yang bisa menjalankan banyak operasi secara paralel."
+      },
+      {
+        "q": "bisa bantu jelasin apa itu python",
+        "expected": "Python adalah bahasa pemrograman.",
+        "output": "Python adalah bahasa pemrograman.",
+        "before": "Python adalah bahasa pemrograman."
+      },
+      {
+        "q": "apa maksudnya parameter fungsi di python",
+        "expected": "Parameter fungsi adalah nama untuk menerima masukan saat fungsi dipanggil.",
+        "output": "Parameter fungsi adalah nama untuk menerima masukan saat fungsi dipanggil.",
+        "before": "Parameter adalah nilai yang disesuaikan saat model belajar."
+      },
+      {
+        "q": "kamu ngerti istilah attention gak",
+        "expected": "Attention membantu model menimbang informasi dari token lain.",
+        "output": "Attention membantu model menimbang informasi dari token lain.",
+        "before": "Validasi mengukur hasil pada data terpisah untuk memilih model."
+      },
+      {
+        "q": "apaan sih yang dimaksud bpe",
+        "expected": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "output": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul.",
+        "before": "BPE membuat kosakata dengan menggabungkan pasangan token yang sering muncul."
+      },
+      {
+        "q": "boleh tahu apa itu boolean",
+        "expected": "Boolean memiliki dua nilai yaitu True dan False.",
+        "output": "Boolean memiliki dua nilai yaitu True dan False.",
+        "before": "Boolean memiliki dua nilai yaitu True dan False."
+      },
+      {
+        "q": "aku nggak ngerti maksud dari tokenizer",
+        "expected": "Tokenizer memecah teks menjadi token.",
+        "output": "Tokenizer memecah teks menjadi token.",
+        "before": "Tokenizer memecah teks menjadi token."
+      },
+      {
+        "q": "mau nanya apa itu cnn ya",
+        "expected": "CNN memakai filter yang bergeser untuk mengenali pola lokal.",
+        "output": "CNN memakai filter yang bergeser untuk mengenali pola lokal.",
+        "before": "CNN memakai filter yang bergeser untuk mengenali pola lokal."
+      },
+      {
+        "q": "tolong bahas topik inferensi",
+        "expected": "Inferensi adalah proses menggunakan model untuk membuat prediksi.",
+        "output": "Artinya sekat.",
+        "before": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "kalau istilah batch maksudnya apa",
+        "expected": "Batch adalah sekumpulan contoh yang diproses bersama.",
+        "output": "Batch tidak bisa membuka adalah menjalankan banyak operasi secara paralel.",
+        "before": "Checkpoint agar bisa adalah program yang menanggapi percakapan."
+      },
+      {
+        "q": "jelasin kode itu apa sih",
+        "expected": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "output": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman.",
+        "before": "Kode adalah instruksi yang ditulis dalam bahasa pemrograman."
+      },
+      {
+        "q": "aku pengin tahu definisi browser",
+        "expected": "Browser adalah aplikasi untuk membuka halaman web.",
+        "output": "Browser adalah aplikasi untuk membuka halaman web.",
+        "before": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "tolong jelaskan secara sederhana soal linux",
+        "expected": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "output": "Linux adalah kernel yang dipakai oleh sistem operasi seperti Linux Mint.",
+        "before": "Linux adalah kernel yang dipakai oleh oleh sistem operasi seperti Linux Mint."
+      }
+    ],
+    "dialog": [
+      {
+        "q": "hallo teman baik",
+        "expected": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "output": "Artinya halo.",
+        "before": "Konteks adalah informasi yang tersedia saat model menghasilkan jawaban."
+      },
+      {
+        "q": "hallo juga kak",
+        "expected": "Halo! Aku Fadhips. Mau belajar apa hari ini?",
+        "output": "Sama-sama!",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "boleh tanya kamu bisa apa aja",
+        "expected": "Aku bisa menjawab pertanyaan dan memberi contoh kode.",
+        "output": "Aku bisa menjawab pertanyaan dan memberi contoh kode.",
+        "before": "Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "apa saja kemampuan kamu",
+        "expected": "Aku bisa menjawab pertanyaan dan memberi contoh kode.",
+        "output": "Aku bisa menjawab pertanyaan dan memberi contoh kode.",
+        "before": "Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "kamu ini siapa sebenarnya",
+        "expected": "Aku Fadhips, chatbot kecil untuk belajar AI.",
+        "output": "Aku Fadhips, chatbot kecil untuk belajar AI.",
+        "before": "Aku Fadhips, chatbot kecil untuk belajar AI."
+      },
+      {
+        "q": "gimana kabar kamu hari ini bro",
+        "expected": "Aku siap belajar bersama kamu!",
+        "output": "Aku siap belajar bersama kamu!",
+        "before": "Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "mksh banyak kak",
+        "expected": "Sama-sama!",
+        "output": "Sama-sama!",
+        "before": "HTM Aku siap belajar bersama kamu!"
+      },
+      {
+        "q": "kamu udah makan belom nih",
+        "expected": "Aku AI, jadi tidak makan. Kamu sudah makan?",
+        "output": "Aku AI, jadi tidak makan. Kamu sudah makan?",
+        "before": "LM adalah model yang belajar pola teks."
+      },
+      {
+        "q": "aku lagi laper banget nih",
+        "expected": "Kamu mau ide makanan sederhana?",
+        "output": "Istirahat sebentar lalu coba pelan-pelan.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "tolong bantu pr mtk aku",
+        "expected": "Kirim soal matematikanya, yuk kita bahas.",
+        "output": "Artinya s.",
+        "before": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "aku belum paham nih kak",
+        "expected": "Bagian mana yang belum kamu pahami?",
+        "output": "Bagian mana yang belum kamu pahami?",
+        "before": "Sampai jumpa lagian."
+      },
+      {
+        "q": "tips buat ulangan besok",
+        "expected": "Coba latihan soal lalu periksa jawabanmu.",
+        "output": "Coba latihan soal lalu periksa jawabanmu.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "cara menyusun presentasi",
+        "expected": "Mulai dari tujuan, isi utama, lalu kesimpulan.",
+        "output": "Mulai dari tujuan, isi utama, lalu kesimpulan.",
+        "before": "Transformer adalah arsitektur jaringan saraf yang menggunakan mekanisme attention."
+      },
+      {
+        "q": "apa saja isi laporan mingguan",
+        "expected": "Tulis hasil kerja, kendala dan rencana berikutnya.",
+        "output": "Tulis hasil kerja, kendala dan rencana berikutnya.",
+        "before": "Dictionary di Python menyimpan pasangan k kunci dan nilai."
+      },
+      {
+        "q": "boleh aku curhat sekarang",
+        "expected": "Coba ceritakan apa yang terjadi.",
+        "output": "Coba ceritakan apa yang terjadi.",
+        "before": "CN memakai filter yang bergeser untuk mengenali pola lokal."
+      },
+      {
+        "q": "kapan berdirinya pssi",
+        "expected": "PSSI berdiri pada 19 April 1930 di Yogyakarta.",
+        "output": "PSSI berdiri pada 19 April 1930 di Yogyakarta.",
+        "before": "SQL adalah sistem yang belajar pola teks."
+      },
+      {
+        "q": "arti prolog dalam drama apa",
+        "expected": "Prolog adalah bagian pembuka cerita.",
+        "output": "Prolog adalah bagian pembuka cerita.",
+        "before": "Machine adalah cara membuat komputer belajar pola dari data."
+      },
+      {
+        "q": "apa arti n_vocab",
+        "expected": "Jumlah token dalam kosakata model.",
+        "output": "Jumlah token dalam kosakata model.",
+        "before": "CNN memakai filter yang bergeser untuk mengenali pola lokal."
+      },
+      {
+        "q": "kasih jokes garing nih",
+        "expected": "Ikan apa yang selalu diam? Ikan paus.",
+        "output": "Ikan apa yang selalu diam? Ikan paus.",
+        "before": "N adalah format teks untuk pertukaran data terstruktur."
+      },
+      {
+        "q": "boleh minta lelucon tentang makanan",
+        "expected": "Kenapa bikin tempe lama? Karena ke-delay.",
+        "output": "Kenapa bikin tempe lama? Karena ke-delay.",
+        "before": "CSSDi adalah format teks untuk pertukaran data terstruktur."
+      },
+      {
+        "q": "aku capek banget belajar",
+        "expected": "Istirahat sebentar lalu coba pelan-pelan.",
+        "output": "Istirahat sebentar lalu coba pelan-pelan.",
+        "before": "Halo\"Halo\") Python."
+      },
+      {
+        "q": "apa arti github sih",
+        "expected": "GitHub adalah layanan untuk menyimpan proyek Git.",
+        "output": "GitHub adalah layanan untuk menyimpan proyek Git.",
+        "before": "Git mencatat perubahan berkas dalam suatu proyek."
+      },
+      {
+        "q": "bisa jelasin fotosintesis singkat",
+        "expected": "Fotosintesis memakai cahaya untuk membuat gula.",
+        "output": "Fotosintesis memakai cahaya untuk membuat gula.",
+        "before": "Halo\") di Python."
+      },
+      {
+        "q": "pengertian gravitasi itu apa",
+        "expected": "Gravitasi adalah gaya tarik antara benda bermassa.",
+        "output": "Gravitasi adalah gaya tarik antara benda bermassa.",
+        "before": "Inferensi mengukur hasil pada data terpisah untuk memilih model."
+      },
+      {
+        "q": "apa maksud median dalam matematika",
+        "expected": "Median adalah nilai tengah data terurut.",
+        "output": "Medi adalah model bahasa besar yang belajar pola dari browser.",
+        "before": "L adalah bahasa besar yang belajar pola teks."
+      }
+    ],
+    "gaul": [
+      {
+        "q": "kak apa arti pgn sih",
+        "expected": "Artinya ingin.",
+        "output": "Artinya ingin.",
+        "before": "PyTorch adalah pustaka untuk komputasi tensor dan pembelajaran mesin."
+      },
+      {
+        "q": "kak apa arti dlm sih",
+        "expected": "Artinya dalam.",
+        "output": "Artinya dalam.",
+        "before": "LLM adalah model bahasa besar yang belajar pola teks."
+      },
+      {
+        "q": "kak apa arti knp sih",
+        "expected": "Artinya kenapa.",
+        "output": "Artinya hidup.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "kak apa arti jd sih",
+        "expected": "Artinya jadi.",
+        "output": "Artinya jadi.",
+        "before": "Folder adalah w dan False."
+      },
+      {
+        "q": "kak apa arti lgi sih",
+        "expected": "Artinya lagi.",
+        "output": "Artinya lagi.",
+        "before": "Samaku Fadhips."
+      },
+      {
+        "q": "kak apa arti pny sih",
+        "expected": "Artinya punya.",
+        "output": "Artinya punya.",
+        "before": "Namaku Fadhips."
+      },
+      {
+        "q": "kak apa arti kmu sih",
+        "expected": "Artinya kamu.",
+        "output": "Artinya kamu.",
+        "before": "Kelas di Python mendefinisikan atribut dan perilaku objek."
+      },
+      {
+        "q": "kak apa arti dlu sih",
+        "expected": "Artinya dulu.",
+        "output": "Artinya dulu.",
+        "before": "Bug adalah kesalahan dalam program."
+      },
+      {
+        "q": "kak apa arti tpi sih",
+        "expected": "Artinya tapi.",
+        "output": "Artinya tapi.",
+        "before": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "kak apa arti ksh sih",
+        "expected": "Artinya kasih.",
+        "output": "Artinya kasih.",
+        "before": "Model adalah sistem yang diberikan kepada model."
+      },
+      {
+        "q": "kak apa arti msh sih",
+        "expected": "Artinya masih.",
+        "output": "Artinya masih.",
+        "before": "Modulo menghasilkan sisa pembagian."
+      },
+      {
+        "q": "kak apa arti brp sih",
+        "expected": "Artinya berapa.",
+        "output": "Artinya hidup.",
+        "before": "Halo! Aku Fadhips. Mau belajar apa hari ini?"
+      },
+      {
+        "q": "kak apa arti wkt sih",
+        "expected": "Artinya waktu.",
+        "output": "Artinya waktu.",
+        "before": "Gunakan print(\"Halo\") di Python."
+      },
+      {
+        "q": "kak apa arti sdh sih",
+        "expected": "Artinya sudah.",
+        "output": "Artinya sudah.",
+        "before": "SQL adalah bahasa untuk mengelola data dalam basis data relasional."
+      },
+      {
+        "q": "kak apa arti udh sih",
+        "expected": "Artinya sudah.",
+        "output": "Artinya sudah.",
+        "before": "Halo! Aku Fadhips. Mau belajar apa hari ini?"
+      },
+      {
+        "q": "kak apa arti dgn sih",
+        "expected": "Artinya dengan.",
+        "output": "Artinya jangan.",
+        "before": "Loss mengukur kesalahan prediksi model."
+      },
+      {
+        "q": "kak apa arti bwt sih",
+        "expected": "Artinya buat.",
+        "output": "Artinya buat.",
+        "before": "Gunakan print(\"Halo\") di Python."
+      },
+      {
+        "q": "kak apa arti gpp sih",
+        "expected": "Artinya tidak apa-apa.",
+        "output": "Artinya tidak apa-apa.",
+        "before": "Bug adalah kesalahan dalam program."
+      },
+      {
+        "q": "kak apa arti smg sih",
+        "expected": "Artinya semoga.",
+        "output": "Artinya semoga.",
+        "before": "Modulo menghasilkan sisa pembagian."
+      },
+      {
+        "q": "kak apa arti gak sih",
+        "expected": "Artinya tidak.",
+        "output": "Browser adalah aplikasi untuk membuka halaman web.",
+        "before": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "kak apa arti dmn sih",
+        "expected": "Artinya di mana.",
+        "output": "Artinya di mana.",
+        "before": "M adalah model bahasa besar yang belajar pola teks."
+      },
+      {
+        "q": "kak apa arti aja sih",
+        "expected": "Artinya saja.",
+        "output": "Artinya saja.",
+        "before": "JavaScript adalah bahasa pemrograman yang dapat berjalan di browser."
+      },
+      {
+        "q": "kak apa arti jln sih",
+        "expected": "Artinya jalan.",
+        "output": "Artinya lihat.",
+        "before": "LLM adalah model bahasa besar yang belajar pola teks."
+      },
+      {
+        "q": "kak apa arti gk sih",
+        "expected": "Artinya tidak.",
+        "output": "Artinya orang.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "kak apa arti lht sih",
+        "expected": "Artinya lihat.",
+        "output": "Artinya lihat.",
+        "before": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "kak apa arti kmrn sih",
+        "expected": "Artinya kemarin.",
+        "output": "Artinya kemarin.",
+        "before": "HTM adalah mengatur struktur isi halaman web."
+      },
+      {
+        "q": "kak apa arti bls sih",
+        "expected": "Artinya balas.",
+        "output": "Artinya balas.",
+        "before": "Frekuensi menyatakan banyaknya siklus per detik dan diukur dalam hertz."
+      },
+      {
+        "q": "kak apa arti cpt sih",
+        "expected": "Artinya cepat.",
+        "output": "Artinya cepat.",
+        "before": "CSS mengatur struktur isi halaman web."
+      },
+      {
+        "q": "kak apa arti gmn sih",
+        "expected": "Artinya bagaimana.",
+        "output": "Artinya semoga.",
+        "before": "Modulo menghasilkan sisa pembagian."
+      },
+      {
+        "q": "kak apa arti jga sih",
+        "expected": "Artinya juga.",
+        "output": "Artinya juga.",
+        "before": "Chatbot adalah program yang menanggapi percakapan."
+      },
+      {
+        "q": "kak apa arti bhs sih",
+        "expected": "Artinya bahasa.",
+        "output": "Artinya bahasa.",
+        "before": "SQL adalah bahasa untuk mengelola data dalam basis data relasional."
+      },
+      {
+        "q": "kak apa arti blm sih",
+        "expected": "Artinya belum.",
+        "output": "Artinya belum.",
+        "before": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "kak apa arti skrg sih",
+        "expected": "Artinya sekarang.",
+        "output": "Artinya sekarang.",
+        "before": "Halo! Aku Fadhips. Mau belajar apa h hari ini inisikan."
+      },
+      {
+        "q": "kak apa arti bsk sih",
+        "expected": "Artinya besok.",
+        "output": "Artinya besok.",
+        "before": "Gunakan print(\"Halo\") di Python."
+      },
+      {
+        "q": "kak apa arti jgn sih",
+        "expected": "Artinya jangan.",
+        "output": "Artinya jangan.",
+        "before": "JavaScript adalah bahasa pemrograman."
+      },
+      {
+        "q": "kak apa arti org sih",
+        "expected": "Artinya orang.",
+        "output": "Artinya orang.",
+        "before": "Tensor adalah susunan angka dengan nol atau lebih dimensi."
+      },
+      {
+        "q": "kak apa arti makasih sih",
+        "expected": "Artinya terima kasih.",
+        "output": "Artinya terima kasih.",
+        "before": "Machine learning adalah cara membuat komputer belajar pola dari data."
+      },
+      {
+        "q": "kak apa arti hallo sih",
+        "expected": "Artinya halo.",
+        "output": "Artinya halo.",
+        "before": "Checkpoint menyimpan keadaan latihan agar bisa dilanjutkan."
+      },
+      {
+        "q": "kak apa arti mksd sih",
+        "expected": "Artinya maksud.",
+        "output": "Artinya terima kasih.",
+        "before": "Modulo menghasilkan sisa pembagian."
+      },
+      {
+        "q": "kak apa arti bntu sih",
+        "expected": "Artinya bantu.",
+        "output": "Artinya bantu.",
+        "before": "Tuple di Python adalah urutan yang elemennya tidak bisa diganti."
+      },
+      {
+        "q": "kak apa arti tnya sih",
+        "expected": "Artinya tanya.",
+        "output": "Artinya tanya.",
+        "before": "Gunakan print(\") di Python."
+      },
+      {
+        "q": "kak apa arti ktmu sih",
+        "expected": "Artinya ketemu.",
+        "output": "Artinya ketemu.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "kak apa arti smua sih",
+        "expected": "Artinya semua.",
+        "output": "Artinya semua.",
+        "before": "SQL adalah bahasa untuk mengelola data dalam basis data relasional."
+      },
+      {
+        "q": "kak apa arti mksh sih",
+        "expected": "Artinya terima kasih.",
+        "output": "Artinya terima kasih.",
+        "before": "Modulo menghasilkan sisa pembagian."
+      },
+      {
+        "q": "kak apa arti temen sih",
+        "expected": "Artinya teman.",
+        "output": "Artinya teman.",
+        "before": "Prompt adalah masukan yang diberikan kepada model."
+      },
+      {
+        "q": "kak apa arti kpan sih",
+        "expected": "Artinya kapan.",
+        "output": "Artinya kapan.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "kak apa arti maap sih",
+        "expected": "Artinya maaf.",
+        "output": "Artinya maaf.",
+        "before": "Machine learning adalah cara membuat komputer belajar pola dari data."
+      },
+      {
+        "q": "kak apa arti slmt sih",
+        "expected": "Artinya selamat.",
+        "output": "Artinya selamat.",
+        "before": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "kak apa arti pgen sih",
+        "expected": "Artinya ingin.",
+        "output": "Artinya ingin.",
+        "before": "PyTorch adalah pustaka untuk komputasi tensor dan pembelajaran mesin."
+      },
+      {
+        "q": "kak apa arti tmpt sih",
+        "expected": "Artinya tempat.",
+        "output": "Artinya tempat.",
+        "before": "Gunakan print(\"Halo\") di Python."
+      },
+      {
+        "q": "kak apa arti emg sih",
+        "expected": "Artinya memang.",
+        "output": "Artinya memang.",
+        "before": "HTM adalah model sistem yang belajar pola dari data."
+      },
+      {
+        "q": "kak apa arti hdp sih",
+        "expected": "Artinya hidup.",
+        "output": "Artinya hidup.",
+        "before": "Bug adalah kesalahan dalam program."
+      },
+      {
+        "q": "kak apa arti wkwk sih",
+        "expected": "Artinya tertawa terbahak-bahak.",
+        "output": "Artinya tertawa terbahak-bahak.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "kak apa arti baper sih",
+        "expected": "Artinya bawa perasaan.",
+        "output": "Artinya bawa perasaan.",
+        "before": "Backpropagation menghitung gradien dari keluaran menuju lapisan awal."
+      },
+      {
+        "q": "kak apa arti gabut sih",
+        "expected": "Artinya tidak ada kegiatan.",
+        "output": "Artinya tidak.",
+        "before": "Gunakan perubahan berkas dan folder lain."
+      },
+      {
+        "q": "kak apa arti kudet sih",
+        "expected": "Artinya kurang update.",
+        "output": "Artinya kurang update.",
+        "before": "Gunakan print(\"Halo\") di Python."
+      },
+      {
+        "q": "kak apa arti mimin sih",
+        "expected": "Artinya admin.",
+        "output": "Artinya admin.",
+        "before": "HTM adalah model bahasa besar yang terbatau dimensi."
+      },
+      {
+        "q": "kak apa arti gws sih",
+        "expected": "Artinya semoga lekas sembuh.",
+        "output": "Artinya semoga lekas sembuh.",
+        "before": "Tuple di Python adalah urutan yang elemennya tidak bisa diganti."
+      },
+      {
+        "q": "kak apa arti btw sih",
+        "expected": "Artinya omong-omong.",
+        "output": "Artinya omong-omong.",
+        "before": "Gunakan print(\"Halo\") di Python."
+      }
+    ],
+    "gaul_baru": [
+      {
+        "q": "permisi pgn itu maksudnya apa ya",
+        "expected": "Artinya ingin.",
+        "output": "Artinya ingin.",
+        "before": "PyTorch adalah pustaka untuk komputasi tensor dan mesin."
+      },
+      {
+        "q": "permisi dlm itu maksudnya apa ya",
+        "expected": "Artinya dalam.",
+        "output": "Artinya dalam.",
+        "before": "LLModulo menghasilkan sisa pembagian."
+      },
+      {
+        "q": "permisi knp itu maksudnya apa ya",
+        "expected": "Artinya kenapa.",
+        "output": "Artinya kenapa.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "permisi jd itu maksudnya apa ya",
+        "expected": "Artinya jadi.",
+        "output": "Artinya admin.",
+        "before": "Prompt adalah masukan yang diberikan kepada model."
+      },
+      {
+        "q": "permisi lgi itu maksudnya apa ya",
+        "expected": "Artinya lagi.",
+        "output": "Artinya lagi.",
+        "before": "PI adalah bahasa pemrograman."
+      },
+      {
+        "q": "permisi pny itu maksudnya apa ya",
+        "expected": "Artinya punya.",
+        "output": "Artinya punya.",
+        "before": "NumPy adalah pustaka Python untuk menghitung dengan larik numerik."
+      },
+      {
+        "q": "permisi kmu itu maksudnya apa ya",
+        "expected": "Artinya kamu.",
+        "output": "Artinya ketemu.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "permisi dlu itu maksudnya apa ya",
+        "expected": "Artinya dulu.",
+        "output": "Artinya admin.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "permisi tpi itu maksudnya apa ya",
+        "expected": "Artinya tapi.",
+        "output": "Artinya ketemu.",
+        "before": "API adalah antarmuka agar program dapat saling berkomunikasi."
+      },
+      {
+        "q": "permisi ksh itu maksudnya apa ya",
+        "expected": "Artinya kasih.",
+        "output": "Artinya terima kasih.",
+        "before": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "permisi msh itu maksudnya apa ya",
+        "expected": "Artinya masih.",
+        "output": "Artinya masih.",
+        "before": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "permisi brp itu maksudnya apa ya",
+        "expected": "Artinya berapa.",
+        "output": "Artinya berapa.",
+        "before": "Deep learning memakai jaringan saraf dengan banyak lapisan."
+      },
+      {
+        "q": "permisi wkt itu maksudnya apa ya",
+        "expected": "Artinya waktu.",
+        "output": "Artinya terima kasih.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "permisi sdh itu maksudnya apa ya",
+        "expected": "Artinya sudah.",
+        "output": "Artinya masih.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi udh itu maksudnya apa ya",
+        "expected": "Artinya sudah.",
+        "output": "Artinya terima kasih.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi dgn itu maksudnya apa ya",
+        "expected": "Artinya dengan.",
+        "output": "Artinya dengan.",
+        "before": "PSQL adalah bahasa untuk pertukaran data terstruktur."
+      },
+      {
+        "q": "permisi bwt itu maksudnya apa ya",
+        "expected": "Artinya buat.",
+        "output": "Artinya terima kasih.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi gpp itu maksudnya apa ya",
+        "expected": "Artinya tidak apa-apa.",
+        "output": "Artinya ingin.",
+        "before": "Py adalah pustaka Python untuk menghitung dengan larik numerik."
+      },
+      {
+        "q": "permisi smg itu maksudnya apa ya",
+        "expected": "Artinya semoga.",
+        "output": "Artinya semoga.",
+        "before": "ada adalah pustaka Python untuk menghitung dengan larik numerik."
+      },
+      {
+        "q": "permisi gak itu maksudnya apa ya",
+        "expected": "Artinya tidak.",
+        "output": "Artinya juga.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "permisi dmn itu maksudnya apa ya",
+        "expected": "Artinya di mana.",
+        "output": "Artinya di mana.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "permisi aja itu maksudnya apa ya",
+        "expected": "Artinya saja.",
+        "output": "Artinya saja.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "permisi jln itu maksudnya apa ya",
+        "expected": "Artinya jalan.",
+        "output": "Artinya lihat.",
+        "before": "PS adalah bahasa pemrograman."
+      },
+      {
+        "q": "permisi gk itu maksudnya apa ya",
+        "expected": "Artinya tidak.",
+        "output": "Artinya terima kasih.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "permisi lht itu maksudnya apa ya",
+        "expected": "Artinya lihat.",
+        "output": "Artinya lihat.",
+        "before": "PSQL adalah bahasa yang tampilkan pertukaran detik."
+      },
+      {
+        "q": "permisi kmrn itu maksudnya apa ya",
+        "expected": "Artinya kemarin.",
+        "output": "Artinya kemarin.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "permisi bls itu maksudnya apa ya",
+        "expected": "Artinya balas.",
+        "output": "Artinya balas.",
+        "before": "FPiksel adalah satu elemen gambar yang tampil bergantian."
+      },
+      {
+        "q": "permisi cpt itu maksudnya apa ya",
+        "expected": "Artinya cepat.",
+        "output": "Artinya cepat.",
+        "before": "CSS mengatur struktur isi halaman web."
+      },
+      {
+        "q": "permisi gmn itu maksudnya apa ya",
+        "expected": "Artinya bagaimana.",
+        "output": "Artinya bagaimana.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "permisi jga itu maksudnya apa ya",
+        "expected": "Artinya juga.",
+        "output": "Artinya juga.",
+        "before": "Prompt adalah masukan yang diberikan kepada model."
+      },
+      {
+        "q": "permisi bhs itu maksudnya apa ya",
+        "expected": "Artinya bahasa.",
+        "output": "Artinya masih.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi blm itu maksudnya apa ya",
+        "expected": "Artinya belum.",
+        "output": "Artinya belum.",
+        "before": "APiksel adalah satu elemen gambar yang tampil bergantian."
+      },
+      {
+        "q": "permisi skrg itu maksudnya apa ya",
+        "expected": "Artinya sekarang.",
+        "output": "Artinya sekarang.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi bsk itu maksudnya apa ya",
+        "expected": "Artinya besok.",
+        "output": "Artinya terima kasih.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi jgn itu maksudnya apa ya",
+        "expected": "Artinya jangan.",
+        "output": "Artinya admin.",
+        "before": "Prompt adalah masukan yang diberikan kepada model."
+      },
+      {
+        "q": "permisi org itu maksudnya apa ya",
+        "expected": "Artinya orang.",
+        "output": "Artinya orang.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "permisi makasih itu maksudnya apa ya",
+        "expected": "Artinya terima kasih.",
+        "output": "Artinya terima kasih.",
+        "before": "Machine learning adalah cara membuat komputer belajar pola dari data."
+      },
+      {
+        "q": "permisi hallo itu maksudnya apa ya",
+        "expected": "Artinya halo.",
+        "output": "Artinya halo.",
+        "before": "Deep learning memakai jaringan saraf dengan banyak lapisan."
+      },
+      {
+        "q": "permisi mksd itu maksudnya apa ya",
+        "expected": "Artinya maksud.",
+        "output": "Artinya terima kasih.",
+        "before": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "permisi bntu itu maksudnya apa ya",
+        "expected": "Artinya bantu.",
+        "output": "Artinya bantu.",
+        "before": "Tuple Python adalah urutan yang elemennya tidak bisa diganti."
+      },
+      {
+        "q": "permisi tnya itu maksudnya apa ya",
+        "expected": "Artinya tanya.",
+        "output": "Artinya tanya.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi ktmu itu maksudnya apa ya",
+        "expected": "Artinya ketemu.",
+        "output": "Artinya ketemu.",
+        "before": "Konteks adalah informasi yang tersedia saat model menghasilkan jawaban."
+      },
+      {
+        "q": "permisi smua itu maksudnya apa ya",
+        "expected": "Artinya semua.",
+        "output": "Artinya semua.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "permisi mksh itu maksudnya apa ya",
+        "expected": "Artinya terima kasih.",
+        "output": "Artinya terima kasih.",
+        "before": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "permisi temen itu maksudnya apa ya",
+        "expected": "Artinya teman.",
+        "output": "Artinya tertawa terbahak-bahak.",
+        "before": "Audio digital berupa deretan sampel suara."
+      },
+      {
+        "q": "permisi kpan itu maksudnya apa ya",
+        "expected": "Artinya kapan.",
+        "output": "Artinya kamu.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "permisi maap itu maksudnya apa ya",
+        "expected": "Artinya maaf.",
+        "output": "Artinya masih.",
+        "before": "Machine learning adalah cara membuat komputer belajar pola dari data."
+      },
+      {
+        "q": "permisi slmt itu maksudnya apa ya",
+        "expected": "Artinya selamat.",
+        "output": "Artinya selamat.",
+        "before": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "permisi pgen itu maksudnya apa ya",
+        "expected": "Artinya ingin.",
+        "output": "Artinya ingin.",
+        "before": "mbaruan Python adalah bahasa yang dapat berjalan di browser."
+      },
+      {
+        "q": "permisi tmpt itu maksudnya apa ya",
+        "expected": "Artinya tempat.",
+        "output": "Artinya tempat.",
+        "before": "Prompt adalah antarmuka agar program dapat saling berkomunikasi."
+      },
+      {
+        "q": "permisi emg itu maksudnya apa ya",
+        "expected": "Artinya memang.",
+        "output": "Artinya memang.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi hdp itu maksudnya apa ya",
+        "expected": "Artinya hidup.",
+        "output": "Artinya berapa.",
+        "before": "mbaruan Python adalah bahasa yang dapat berjalan di browser."
+      },
+      {
+        "q": "permisi wkwk itu maksudnya apa ya",
+        "expected": "Artinya tertawa terbahak-bahak.",
+        "output": "Artinya terima kasih.",
+        "before": "Klasifikasi memilih kategori untuk suatu masukan."
+      },
+      {
+        "q": "permisi baper itu maksudnya apa ya",
+        "expected": "Artinya bawa perasaan.",
+        "output": "Artinya bawa perasaan.",
+        "before": "Browser adalah aplikasi untuk membuka halaman web."
+      },
+      {
+        "q": "permisi gabut itu maksudnya apa ya",
+        "expected": "Artinya tidak ada kegiatan.",
+        "output": "Artinya tidak ada kegiatan.",
+        "before": "Embedding mewakili sesuatu seperti kata dengan deretan angka."
+      },
+      {
+        "q": "permisi kudet itu maksudnya apa ya",
+        "expected": "Artinya kurang update.",
+        "output": "Artinya kurang update.",
+        "before": "Deep jaringan saraf dengan banyak lapisan."
+      },
+      {
+        "q": "permisi mimin itu maksudnya apa ya",
+        "expected": "Artinya admin.",
+        "output": "Artinya admin.",
+        "before": "Attention model menimbang informasi dari token lain."
+      },
+      {
+        "q": "permisi gws itu maksudnya apa ya",
+        "expected": "Artinya semoga lekas sembuh.",
+        "output": "Artinya semoga.",
+        "before": "PS adalah informasi dari yang ditampil per detik."
+      },
+      {
+        "q": "permisi btw itu maksudnya apa ya",
+        "expected": "Artinya omong-omong.",
+        "output": "Artinya omong.",
+        "before": "Git mencatat perubahan berkas dalam suatu proyek."
+      }
+    ]
+  }
+}

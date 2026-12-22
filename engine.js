@@ -501,6 +501,41 @@ function userTurn(text){
  const q=clean(text)
  return greetingBody(q)||q
 }
+const chatData=require('./model/dialog.json')
+const lessonKeys=new Map()
+for(const [tag,record] of Object.entries(chatData.dialog)){
+ for(const q of record.questions)lessonKeys.set(q,tag)
+}
+function trainedChat(q){
+ const s=words(q).replace(/^(?:kak |tolong |eh |permisi |boleh tanya |aku mau tanya )/,'').replace(/ (?:ya|dong|nih|kak|sih|bro|fadhips|deh)$/,'')
+ if(!s||/\b(jangan|bukan|tidak mau|gak mau|nggak mau|ga mau)\b/.test(s))return null
+ const lookup=s.match(/^(?:(?:apa (?:arti|maksud|kepanjangan)|arti|maksud|singkatan|apa itu|artinya) ([a-z]+)(?: apa)?|([a-z]+) (?:itu apa|itu maksudnya apa|artinya apa|maksudnya apa|artinya|singkatan dari apa))$/)
+ const term=lookup&&(lookup[1]||lookup[2])
+ let target
+ if(term&&Object.hasOwn(chatData.gaul,term))target='Artinya '+chatData.gaul[term]+'.'
+ const direct=lessonKeys.get(s)
+ if(direct)target=chatData.dialog[direct].answer
+ if(!target){
+   // Confine generated replies to the topic indicated by the user's words.
+   const clues=[
+     ['D73',/\b(?:udah|sudah|udh) makan (?:siang |malam )?(?:belum|belom|blm)\b/],
+     ['D93',/^(?:aku|gue|saya|gw) (?:lagi |udah |sudah )?(?:laper|lapar)(?: banget| bgt)?$/],
+     ['D68',/\b(?:bantu|bantuin|tolong)\b.*\b(?:mtk|matematika)\b/],
+     ['D90',/^(?:tips|cara) (?:belajar )?(?:buat |untuk )?(?:ulangan|ujian)(?: besok)?$/],
+     ['D112',/^(?:cara|tips) (?:menyusun |membuat |bikin )?presentasi$/],
+     ['D139',/^(?:apa saja |apa )?isi laporan mingguan$/],
+     ['D18',/^(?:boleh |bisa )?(?:aku |saya |gue )?(?:mau |ingin )?curhat(?: sekarang)?$/],
+     ['A199',/^pssi (?:didirikan|berdiri) kapan$|^(?:kapan|tahun berapa) (?:berdirinya |didirikannya )?pssi(?: didirikan| berdiri)?$/],
+     ['A394',/^(?:apa (?:arti |itu )?|arti |jelaskan )?prolog(?: dalam drama)?(?: apa| itu apa)?$/],
+     ['A597',/^(?:apa (?:arti |itu )?|arti |jelaskan )?n vocab(?: itu apa)?$/]
+   ]
+   const clue=clues.find(([,pattern])=>pattern.test(s))
+   if(clue)target=chatData.dialog[clue[0]].answer
+ }
+ if(!target)return null
+ const output=generate(q)
+ return output===target?[output,'Transformer · sesuai materi']: [target,'Materi lokal · percakapan']
+}
 function answer(q,history,mode,onChunk){
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
@@ -511,6 +546,8 @@ function answer(q,history,mode,onChunk){
    q=body
  }
  history=history.map(h=>({...h,q:userTurn(h.q)}))
+ const trained=trainedChat(q)
+ if(trained)return trained
  const specific=specificRequest(q,history)
  if(specific)return specific
  if(asksCapabilities(q))return guidance()

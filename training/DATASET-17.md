@@ -1,6 +1,6 @@
 # Dataset untuk percakapan Indonesia
 
-Pemeriksaan dilakukan terhadap berkas asli di Hugging Face. Ketiga kandidat ini belum dipakai untuk mengubah bobot model. Label lisensi berasal dari kartu dataset. Periksa juga asal data sebelum melakukan distribusi ulang.
+Pemeriksaan dilakukan terhadap berkas asli di Hugging Face. Sejak 1.10, sebagian materi dari ketiga sumber ini telah diadaptasi untuk [latihan lanjutan](LATIHAN-1.10.md). Label lisensi berasal dari kartu dataset. Periksa juga asal data sebelum melakukan distribusi ulang.
 
 | Prioritas dan rujukan | Temuan | Penggunaan yang disarankan |
 |---|---|---|

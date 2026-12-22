@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.9
+# Fadhips AI 1.10
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -29,7 +29,15 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Pencarian otomatis · 1.9
+## Model bahasa 1.10
+
+Coba “Apa arti gws?”, “Aku mau curhat”, “Kapan PSSI didirikan?” atau “Apa itu prolog?”. Di bawah respons, gunakan **Bandingkan dengan Transformer** untuk melihat jawaban yang dihasilkan hanya dari bobot. Mode **Lokal saja** tetap bisa menjawab materi ini tanpa internet.
+
+Otak bahasa menerima 2.000 langkah pelatihan lanjutan dari v1.9 dengan 59 istilah gaul dan adaptasi dialog serta instruksi berbahasa Indonesia. Jumlah parameter tetap 1.057.552. Versi ini memperluas variasi pertanyaan, tanpa memperbesar arsitektur atau meminta pengguna memasang paket baru. [Metode, data, lisensi dan hasil pengujian](training/LATIHAN-1.10.md).
+
+Pada soal internal, kecocokan persis tanpa bantuan naik dari 63/78 menjadi 70/78 pada tiga set lama dan 2/25 menjadi 20/25 pada dialog. Untuk 59 istilah, dua susunan pertanyaan memberi hasil 50/59 dan 35/59. Pengujian ini memakai materi yang sudah dikenal dan belum mengukur percakapan umum.
+
+## Pencarian otomatis
 
 Ketik langsung di chat. Mode **Asisten otomatis** memilih cara menjawab setiap pesan. “Apa itu CPU?” memakai glosarium lokal. “Harga CPU terbaru” atau “Apa itu Gunung Bromo?” dapat memicu pencarian dan menampilkan kutipan beserta tautan sumber. Pertanyaan selanjutnya dinilai lagi secara terpisah. Hanya teks pertanyaan saat ini yang dipakai untuk mencari.
 
@@ -55,7 +63,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 1.9** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 1.10** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
@@ -70,7 +78,7 @@ Pengenal maksud baru dilatih dengan 11.514 ucapan bahasa Indonesia dari [MASSIVE
 | Dua puluh lima persen dari seratus | Tujuh kali sembilan |
 | Rekomendasi film | Yang lain |
 
-Daftar belanja dan tugas mengikuti 12 pesan pengguna terbaru termasuk permintaan saat ini. Waktu berasal dari perangkat yang menjalankan Fadhips. Asisten tidak membuat alarm atau mengambil berita dan cuaca langsung. Model mengenali 60 label maksud dan memperoleh 84,1% pada uji klasifikasi MASSIVE. Hanya sebagian label memiliki fungsi lokal. [Metode, atribusi dan hasil uji](training/MASSIVE.md).
+Daftar belanja dan tugas mengikuti 12 pesan pengguna terbaru termasuk permintaan saat ini. Waktu berasal dari perangkat yang menjalankan Fadhips. Asisten tidak membuat alarm. Mode otomatis bisa mencari cuplikan berita dan cuaca, tanpa jaminan bahwa datanya terkini. Model mengenali 60 label maksud dan memperoleh 84,1% pada uji klasifikasi MASSIVE. Hanya sebagian label memiliki fungsi lokal. [Metode, atribusi dan hasil uji](training/MASSIVE.md).
 
 ### Fitur yang tetap tersedia dari versi 1.5
 

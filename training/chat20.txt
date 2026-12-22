@@ -1,0 +1,33 @@
+D73|Aku AI, jadi tidak makan. Kamu sudah makan?|udah makan belum|lo udah makan belom|kamu sudah makan|sudah makan siang belum|udah makan apa
+D93|Kamu mau ide makanan sederhana?|aku lapar|aku laper banget|gue laper nih|aku belum makan|saya lapar sekali
+D68|Kirim soal matematikanya, yuk kita bahas.|bantu pr matematika|aku ada pr mtk|bantu tugas matematika|bantuin pr mtk dong|aku butuh bantuan matematika
+D141|Bagian mana yang belum kamu pahami?|aku belum ngerti|aku masih bingung|aku gak paham|aku pusing belajar|saya belum paham
+D90|Coba latihan soal lalu periksa jawabanmu.|besok ulangan|tips belajar buat ujian|cara belajar untuk ulangan|aku mau ujian|tips belajar fisika
+D112|Mulai dari tujuan, isi utama, lalu kesimpulan.|cara membuat presentasi|tips presentasi|bikin presentasi|susunan presentasi
+D139|Tulis hasil kerja, kendala dan rencana berikutnya.|cara bikin laporan mingguan|isi laporan mingguan|apa isi laporan kerja|cara membuat laporan
+D81|Aku tidak bisa membuka emailmu.|sudah baca emailku|cek email saya|bisa buka emailku|lihat email saya
+D18|Coba ceritakan apa yang terjadi.|hari ini berat|aku lagi kesal|aku mau curhat|boleh curhat|aku ingin cerita
+A199|PSSI berdiri pada 19 April 1930 di Yogyakarta.|kapan pssi berdiri|kapan pssi didirikan|sejarah singkat pssi|tahun berdiri pssi
+A261|Komplikasi adalah bagian saat konflik mulai muncul.|apa itu komplikasi dalam drama|apa arti komplikasi drama|komplikasi dalam drama
+A394|Prolog adalah bagian pembuka cerita.|apa itu prolog|prolog dalam drama|arti prolog|prolog
+A597|Jumlah token dalam kosakata model.|apa itu n_vocab|arti n_vocab|n_vocab|apa itu ukuran kosakata
+A510|Nanas biasanya lebih besar daripada anggur.|mana lebih besar nanas atau anggur|nanas atau anggur lebih besar
+A588|Hewan apa yang bersaudara? Katak beradik.|kasih jokes bapak bapak|cerita lucu tentang hewan|jokes hewan
+A726|Burung apa yang suka menolak? Burung gakgak.|tebak tebakan burung|teka teki burung|tulis tebak tebakan lucu
+A750|Kenapa bikin tempe lama? Karena ke-delay.|lawakan tentang makanan|jokes makanan|lelucon tempe
+A770|Ikan apa yang selalu diam? Ikan paus.|jokes garing|teka teki ikan|tebak tebakan ikan
+L|Halo! Aku Fadhips. Mau belajar apa hari ini?|hallo|haloo|halloo|hallooo|hello|helo|haii|hlo|halo kak|hey|hay|halo bro
+L|Aku bisa menjawab pertanyaan dan memberi contoh kode.|kamu bisa apa|bisa apa saja|bisa apa aja|apa kemampuanmu|bisa ngapain|fitur kamu apa|apa yang bisa kamu lakukan|kamu bisa bantu apa
+L|Aku Fadhips, chatbot kecil untuk belajar AI.|kamu ini siapa|lo siapa|kamu siapa ya|kamu itu siapa|siapa kamu sih|kenalkan diri kamu|aku ngobrol sama siapa
+L|Aku siap belajar bersama kamu!|gmn kbr kamu|gimana kabar kamu|apa kabarmu hari ini|kabar kamu gimana|apa kbr|gmn kabarmu
+L|Sama-sama!|makasih ya kak|makasiii|thanks|terimakasih|terima kasih ya|makasih banyak ya|makasih bro|mksh|thx
+L|Aku tidak punya akses ke data pribadimu.|apa password saya|apa nomor hp saya|alamat saya di mana|apa isi file saya
+L|Aku belum tahu. Bisa beri konteks tambahan?|aku bingung maksudnya|apa maksudnya|itu artinya apa|maksudnya gimana
+L|Mulai dari variabel, kondisi dan perulangan.|belajar python mulai dari mana|cara belajar python|aku ingin belajar coding|aku mau belajar pemrograman|belajar coding mulai dari mana
+L|Istirahat sebentar lalu coba pelan-pelan.|aku capek belajar|aku lagi lelah|capek banget|aku lelah|saya capek
+L|GitHub adalah layanan untuk menyimpan proyek Git.|apa itu github|jelaskan github|github itu apa|github
+L|HTML mengatur struktur. CSS mengatur tampilan.|apa beda html dan css|bedanya html dan css|html vs css
+L|RAM menyimpan data sementara. SSD menyimpan berkas.|ram dan ssd apa bedanya|apa beda ram dan ssd|ram vs ssd
+L|Fotosintesis memakai cahaya untuk membuat gula.|apa itu fotosintesis|arti fotosintesis|fotosintesis|jelaskan fotosintesis
+L|Gravitasi adalah gaya tarik antara benda bermassa.|apa itu gravitasi|arti gravitasi|gravitasi|jelaskan gravitasi
+L|Median adalah nilai tengah data terurut.|apa itu median|median|arti median|jelaskan median

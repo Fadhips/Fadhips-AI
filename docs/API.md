@@ -1,4 +1,4 @@
-# Fadhips AI 1.9
+# Fadhips AI 1.10
 
 Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
@@ -142,3 +142,7 @@ curl -sS http://127.0.0.1:8787/v1/search \
 Jawaban berisi answer (kutipan dari sumber pertama), sources (title, url, snippet, provider), note dan retrieved_at dalam UTC. Perintah `/cari Gunung Bromo` pada pesan pengguna terakhir di `/v1/chat/completions` untuk model fadhips juga didukung. Hanya query yang dikirim keluar. Streaming mengirim satu blok jawaban setelah hasil tersedia.
 
 Server membatasi tiga pencarian bersamaan. HTTP 400 menunjukkan masukan tidak valid, 429 berarti sibuk, dan 502 menunjukkan tidak ada sumber yang dapat digunakan. Jika satu penyedia gagal, sumber lain tetap dapat tampil. Perintah /cari tidak aktif pada fadhips-raw.
+
+### Materi percakapan 1.10
+
+Coba pesan “Apa arti gws?” dengan model fadhips dan web bernilai false. Sumber Transformer · sesuai materi menandai jawaban yang dihasilkan dan diperiksa terhadap materi. Materi lokal · percakapan berarti jawaban diambil dari acuan. Gunakan fadhips-raw untuk menilai keluaran murni tanpa pemeriksaan.
