@@ -28,7 +28,7 @@ article .compare{margin:6px 0 4px;border:1px solid #c2d9cf;color:#135543}
 #onlineState.active{color:#955214;font-weight:bold}
 </style>
 <aside><b class="brand"><span class="logo">F</span>Fadhips AI</b><button id="add">＋　Chat baru</button><button id="image">✧　Buat gambar</button><button hidden id="privacy">Kunci &amp; hapus 18+</button><button id="lab">◈　Studio media</button><button id="teach">✎　Catatan pribadi</button><button id="help">ⓘ　Panduan belajar</button><small>RIWAYAT SESI</small><div id="list"></div><button id="export">↓　Unduh riwayat</button><button id="clear">Hapus sesi</button></aside>
-<main><header><button id="menu" aria-label="Menu">☰</button><select id="mode" aria-label="Mode"><option value="auto">Asisten lokal</option><option value="web">Cari internet</option><option value="raw">Transformer murni</option></select><small id="onlineState">● Offline · 1.8</small></header>
+<main><header><button id="menu" aria-label="Menu">☰</button><select id="mode" aria-label="Mode"><option value="auto">Asisten otomatis</option><option value="local">Lokal saja</option><option value="web">Cari internet</option><option value="raw">Transformer murni</option></select><small id="onlineState">● Otomatis · 1.9</small></header>
 <div id="stream"><section id="messages" aria-live="polite"></section></div>
 <footer><form><textarea aria-label="Pertanyaan" rows="2" maxlength="360" placeholder="Tulis pertanyaanmu…"></textarea><button class="go" id="send" aria-label="Kirim">↑</button></form><small id="hint"></small></footer></main>
 <dialog id="modal"><button id="close" aria-label="Tutup">✕</button><h2 id="heading"></h2><div id="body"></div></dialog>
@@ -36,11 +36,34 @@ article .compare{margin:6px 0 4px;border:1px solid #c2d9cf;color:#135543}
 // BEGIN WEB
 // Shared by the standalone page and Node. Only fixed search providers are contacted.
 const fadWeb=(()=>{
- const agent='FadhipsAI/1.8 (https://github.com/Fadhips/Fadhips-AI)'
+ const agent='FadhipsAI/1.9 (https://github.com/Fadhips/Fadhips-AI)'
  function query(text){
    const q=typeof text==='string'?text.trim().replace(/\s+/g,' '):''
    if(!q||q.length>250)throw Error('Tulis kata pencarian sepanjang 1–250 karakter.')
    if(/(?:fdh_|foto_|sk-|ghp_|github_pat_)[\w-]{12,}|(?:password|kata sandi|api[_ ]?key)\s*[:=]/i.test(q))throw Error('Hapus kredensial sebelum mencari.')
+   return q
+ }
+ // Route only the current message. No chat history is passed to a provider.
+ function automatic(text,local){
+   const source=local?.[1]||''
+   if(source==='Catatan pribadi'||source==='Memori sesi'||source==='Daftar sesi')return null
+   let q=text.trim()
+   if(!q||q.length>250||/[\n@{}<>]|https?:|www\.|\d{7}|(?:\d[ .-]*){9}/i.test(q))return null
+   try{query(q)}catch{return null}
+   if(/\b(offline|lokal saja|tanpa internet|jangan|nggak usah|tidak usah|rahasia|pribadi|password|sandi|pin|token akses|api[ _-]?key|otp|nik|ktp|rekening|email|alamat rumah|nomor hp|nomor telepon|telepon saya|kartu kredit|akun|diagnosis|gejala|namaku|rumahku|keluargaku|temanku|lokasiku|pacarku|nomorku|ibuku|ayahku)\b/i.test(q))return null
+   q=q.replace(/^(?:h+(?:a+|e+)l+o+|hai|hi|hey)[, !.]+/i,'')
+      .replace(/^(?:tolong |coba |mohon |boleh |bisa |bantu |kamu |dong )+/i,'')
+   const explicit=/^(?:cari(?:kan|in)?|telusuri|cek di internet|search|googling)\s+/i.test(q)
+   q=q.replace(/^(?:cari(?:kan|in)?|telusuri|cek di internet|search|googling)\s+(?:(?:di internet|di web|info(?:rmasi)?|tentang|untuk saya|untuk aku)\s+)*/i,'')
+      .replace(/(?:\s+(?:dong|ya|sih|nih|deh|kak|di internet|di web))*[?!.]*$/i,'').trim()
+   if(!q||/\b(aku|saya|kami|gue|gw|gua|kamu|anda|lu|lo|kmu|kita|curhat|namamu|diriku|kabar(mu)?|hobi|kenalan)\b/i.test(q))return null
+   if(/^(?:jam berapa|sekarang jam|tanggal berapa|hari ini hari apa|hari apa sekarang|pukul berapa)\b/i.test(q)||/Kalkulator|Konversi|datetime_|Sapaan|Profil lokal|Tebakan|Humor|Panduan|Parafrasa/.test(source)&&!explicit)return null
+   const live=/\b(terbaru|terkini|berita|hari ini|besok|kemarin|saat ini|sekarang|harga|cuaca|prakiraan|kurs|skor|klasemen|jadwal pertandingan|update terbaru|ramalan|tren|rilis terbaru)\b/i.test(q)
+   const fact=/^(?:(?:apa|siapa|kapan|dimana|mengapa|berapa|bagaimana|kenapa)(?:kah)?|di mana|jelas(?:kan|in)|informasi|info|sejarah|lokasi|profil|spesifikasi|rekomendasi|pengertian|cara|gimana|ibukota|ibu kota|gunung|danau|negara|presiden|hasil pertandingan)\s+/i.test(q)
+   const specific=/\b(spesifikasi|tahun berapa|siapakah|kapan|siapa|di mana|dimana|berapa tinggi|berapa luas|jumlah penduduk|sejarah|pendiri|penemu|rilis)\b/i.test(q)
+   const noLocal=source==='Bantuan'||/belum punya informasi|tidak menerima berita|tidak punya akses cuaca/i.test(local?.[0]||'')
+   if(!(explicit||live||fact&&(noLocal||specific&&/Glosarium|glosarium|Materi lokal/.test(source))))return null
+   if(!explicit&&/^(?:apa|berapa|siapa|kenapa|bagaimana) (?:itu|ini|tadi|lagi|ya|saja|maksudnya|contohnya)$/i.test(q))return null
    return q
  }
  function safeLink(raw){
@@ -138,7 +161,7 @@ const fadWeb=(()=>{
    const note=[wide&&!web.length?'Hasil web umum tidak tersedia. Hanya Wikipedia yang berhasil dimuat.':'',fresh?'Periksa tanggal pada sumber. Cuplikan ini belum tentu terbaru.':''].filter(Boolean).join(' ')
    return {answer:quote(q,sources),sources,note,retrieved_at:new Date().toISOString()}
  }
- return {query,search,parseResults,safeLink,ranked,quote}
+ return {automatic,query,search,parseResults,safeLink,ranked,quote}
 })()
 if(typeof module!=='undefined'&&module.exports)module.exports=fadWeb
 // END WEB
@@ -858,7 +881,7 @@ function specificRequest(q,history){
    if(keys.length)return say('Aku belum punya informasi pembuat yang cukup untuk menjawab pertanyaan itu.')
  }
  if(/\b(cara|bagaimana|gimana)\b.*\b(pakai|gunakan|menggunakan|memakai|jalankan|menjalankan)\b.*\bfadhips\b/.test(s))
-   return say('Pilih Asisten lokal lalu tulis pertanyaan seperti “apa itu CPU?”. Ketik “contohnya?” untuk melanjutkan. Chat HTML bisa berjalan offline. Untuk API, jalankan bash Mulai.sh dari folder ZIP yang sudah diekstrak.')
+   return say('Pilih Asisten otomatis lalu tulis pertanyaan seperti “apa itu CPU?”. Ketik “contohnya?” untuk melanjutkan. Chat HTML bisa berjalan offline. Untuk API, jalankan bash Mulai.sh dari folder ZIP yang sudah diekstrak.')
  if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:bantu )?(?:(?:buat|bikin|membuat|generate) )?(?:gambar|foto|image)(?: tidak| ya)?$/.test(s))
    return say('Bisa. Di demo pilih Buat gambar untuk Pixel dan Diffusion. Foto realistis perlu studio SD-Turbo terpisah. Pilih mode lengkap saat menjalankan bash Mulai.sh dari folder ZIP.')
  if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:bantu )?(?:coding|ngoding|pemrograman|buat kode)(?: tidak| ya)?$/.test(s))
@@ -958,7 +981,7 @@ function render(){
  for(let c of chats)button($('#list'),c[0]?.q||'Chat baru',()=>select(c),c===current?'active':'')
  area.replaceChildren()
  if(!current.length){
- area.innerHTML='<div id="intro"><span class="tag">Fadhips AI 1.8 / ruang belajar</span><h1>Mau belajar apa hari ini?</h1><p>Mulai dengan satu pertanyaan, lalu coba sendiri.</p><div id="ideas"></div></div>'
+ area.innerHTML='<div id="intro"><span class="tag">Fadhips AI 1.9 / ruang belajar</span><h1>Mau belajar apa hari ini?</h1><p>Mulai dengan satu pertanyaan, lalu coba sendiri.</p><div id="ideas"></div></div>'
  for(let [title,q] of [['01　Dasar AI','Apa itu GitHub?'],['02　Python','Contoh fungsi'],['03　Santai','Bikin aku ketawa']]){
  let n=button($('#ideas'),'',()=>{box.value=q;$('form').requestSubmit()});el(n,'b',title);el(n,'span',q)
  }
@@ -1014,15 +1037,17 @@ $('#clear').onclick=()=>{if(confirm('Hapus riwayat dan penilaian sesi ini?')){ch
 $('#export').onclick=()=>download(new Blob([JSON.stringify(chats.map(c=>c.filter(m=>!m.nsfw)),null,2)],{type:'application/json'}),'riwayat-fadhips.json')
 const localWeb=document.documentElement.dataset.local==='yes'
 $('#mode').onchange=()=>{
- const web=$('#mode').value==='web'
- $('#onlineState').textContent=web?'● Internet · 1.8':'● Offline · 1.8'
+ const mode=$('#mode').value,web=mode==='web',auto=mode==='auto'
+ const providers=localWeb?'Wikipedia dan DuckDuckGo':'Wikipedia Indonesia'
+ $('#onlineState').textContent=(web?'● Internet':auto?'● Otomatis':'● Offline')+' · 1.9'
  $('#onlineState').classList.toggle('active',web)
- $('#hint').textContent=web?'Kata pencarian dikirim ke '+(localWeb?'Wikipedia dan DuckDuckGo.':'Wikipedia Indonesia. Untuk web umum buka aplikasi lewat Mulai.sh.')+' Jangan masukkan data pribadi.':
-   $('#mode').value==='auto'?'Chat lokal. Pilih Cari internet atau ketik /cari diikuti topik untuk mencari online.':'Jawaban langsung dari Transformer, tanpa pencarian internet.'
+ $('#hint').textContent=auto?'Pertanyaan yang perlu internet dapat dikirim ke '+providers+'. Untuk pesan pribadi pilih Lokal saja.':
+   web?'Pencarian dikirim ke '+providers+'. Jangan masukkan data pribadi.':
+   mode==='local'?'Tanpa internet. Semua jawaban diproses di perangkat.':'Transformer murni berjalan offline.'
  box.placeholder=web?'Cari topik, misalnya Gunung Bromo…':'Tulis pertanyaanmu…'
 }
-async function searchMessage(m){
- const input=m.q.replace(/^\/cari(?:\s+|$)/i,'')
+async function searchMessage(m,searchText){
+ const input=searchText??m.q.replace(/^\/cari(?:\s+|$)/i,'')
  m.web={sources:[]};m.source='Internet · kutipan sumber'
  try{
    const query=fadWeb.query(input)
@@ -1039,7 +1064,7 @@ $('#mode').onchange()
 box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}}
 $('form').onsubmit=async e=>{
  e.preventDefault();let q=box.value.trim();if(!q||busy)return
- const useWeb=$('#mode').value==='web'||($('#mode').value==='auto'&&/^\/cari(?:\s|$)/i.test(q))
+ let useWeb=$('#mode').value==='web'||($('#mode').value==='auto'&&/^\/cari(?:\s|$)/i.test(q))
  if(!useWeb&&/^(?:\/gambar(?:\s|$)|(?:tolong )?(?:buat(?:kan)?|generate|bikin) (?:gambar|image|ilustrasi)(?:\s|$)|gambarkan )/i.test(q)){
   let prompt=q.replace(/^(?:\/gambar|(?:tolong )?(?:buat(?:kan)?|generate|bikin) (?:gambar|image|ilustrasi)|gambarkan)\s*/i,'')
   box.value=''
@@ -1048,26 +1073,39 @@ $('form').onsubmit=async e=>{
  }
  busy=true;$('#send').disabled=true
  let history=current.filter(t=>!t.image&&!t.web).slice(-12).reverse(),m={q,ids:encode(clean(q)),mode:$('#mode').value}
- if(useWeb){
-   m.source='Mencari di internet…';m.web={sources:[]}
-   $('#onlineState').textContent='● Mencari…'
-   $('#mode').disabled=true
- }
  current.push(m);box.value='';render()
  await new Promise(resolve=>setTimeout(resolve,35))
- if(useWeb){await searchMessage(m);$('#mode').disabled=false;$('#mode').onchange()}
- else try{[m.answer,m.source,m.topic]=answer(clean(q),history,m.mode)}catch(err){m.answer='Terjadi kesalahan. Buka ulang file di browser terbaru.';m.source='Sistem'}
+ try{
+   let searchText,local
+   if(!useWeb){
+     local=answer(clean(q),history,m.mode)
+     if(m.mode==='auto')searchText=fadWeb.automatic(q,local)
+     useWeb=Boolean(searchText)
+   }
+   if(useWeb){
+     m.source='Mencari di internet…';m.web={sources:[]}
+     $('#onlineState').textContent='● Mencari…'
+     $('#mode').disabled=true
+     render()
+     await searchMessage(m,searchText)
+     if(!m.web.sources.length){
+       m.source='Internet · tanpa hasil'
+       if(local&&local[1]!=='Bantuan')m.answer+='\nJawaban lokal yang belum diperbarui: '+local[0]
+     }
+   }else [m.answer,m.source,m.topic]=local
+ }catch(err){m.answer='Terjadi kesalahan. Buka ulang file di browser terbaru.';m.source='Sistem'}
+ finally{$('#mode').disabled=false;$('#mode').onchange()}
  busy=false;$('#send').disabled=false;render();box.focus()
 }
 function teach(q='',a=''){
- show('Catatan pribadi','<p>Jawaban untuk pertanyaan yang sama di Asisten lokal. Unduh catatan sebelum menutup tab. Koreksi tidak mengubah bobot.</p><input id="q" placeholder="Pertanyaan"><textarea id="a" rows="3" placeholder="Jawaban"></textarea><button class="go" id="save">Simpan</button><button id="backup">Unduh</button><label>Impor JSON<input id="load" type="file" accept=".json"></label><output></output>')
+ show('Catatan pribadi','<p>Jawaban untuk pertanyaan yang sama di Asisten otomatis atau Lokal saja. Unduh catatan sebelum menutup tab. Koreksi tidak mengubah bobot.</p><input id="q" placeholder="Pertanyaan"><textarea id="a" rows="3" placeholder="Jawaban"></textarea><button class="go" id="save">Simpan</button><button id="backup">Unduh</button><label>Impor JSON<input id="load" type="file" accept=".json"></label><output></output>')
  $('#q').value=q;$('#a').value=a
  $('#save').onclick=()=>{let k=clean($('#q').value),v=$('#a').value.trim();if(k&&v){notes.set(k,v);panel.close()}else $('output').textContent='Isi kedua kolom.'}
  $('#backup').onclick=()=>download(new Blob([JSON.stringify([...notes],null,2)],{type:'application/json'}),'catatan-fadhips.json')
  $('#load').onchange=async e=>{try{let file=e.target.files[0];if(file.size>2000000)throw Error();let entries=JSON.parse(await file.text());if(!entries.every(v=>Array.isArray(v)&&v.length===2&&v.every(t=>typeof t==='string')))throw Error();notes=new Map([...notes,...entries]);$('output').textContent=notes.size+' catatan tersedia.'}catch{$('output').textContent='Gunakan file catatan Fadhips yang valid.'}}
 }
 $('#teach').onclick=()=>teach()
-$('#help').onclick=()=>{show('Panduan belajar','<p>Coba “Jam berapa di Bali?”, “Bikin aku ketawa” atau “tambah apel ke daftar belanja”. Pengenal maksud dilatih dari <a href="https://huggingface.co/datasets/AmazonScience/massive" target="_blank" rel="noopener noreferrer">MASSIVE 1.1 id-ID</a>, FitzGerald dkk. (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Coba “Namaku Fadhil”, lalu “siapa namaku?”. Asisten mengenali 144 topik dan memeriksa hingga 12 pertanyaan terakhir di chat aktif. Coba “apa itu list?” lalu “contohnya?”.</p><p>Klik Bandingkan di bawah jawaban untuk melihat hasil mode lainnya. Model kecil ini belajar dari 9.492 contoh termasuk variasi sintetis dan bisa mengulang kata. Semua perhitungan pasti di mode Asisten memakai kalkulator terpisah.</p><p>Penilaian disertakan ketika riwayat diunduh. Simpan catatan secara terpisah. Chat lokal tidak mengirim pesan ke internet. Mode Cari internet dan /cari mengirim kata pencarian ke penyedia.</p><b>Pilih topik</b><div id="keys"></div>');for(let k of topics)button($('#keys'),k,()=>{panel.close();box.value='Apa itu '+k+'?';$('form').requestSubmit()})}
+$('#help').onclick=()=>{show('Panduan belajar','<p>Coba “Jam berapa di Bali?”, “Bikin aku ketawa” atau “tambah apel ke daftar belanja”. Pengenal maksud dilatih dari <a href="https://huggingface.co/datasets/AmazonScience/massive" target="_blank" rel="noopener noreferrer">MASSIVE 1.1 id-ID</a>, FitzGerald dkk. (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Coba “Namaku Fadhil”, lalu “siapa namaku?”. Asisten mengenali 144 topik dan memeriksa hingga 12 pertanyaan terakhir di chat aktif. Coba “apa itu list?” lalu “contohnya?”.</p><p>Klik Bandingkan di bawah jawaban untuk melihat hasil mode lainnya. Model kecil ini belajar dari 9.492 contoh termasuk variasi sintetis dan bisa mengulang kata. Semua perhitungan pasti di mode Asisten memakai kalkulator terpisah.</p><p>Penilaian disertakan ketika riwayat diunduh. Simpan catatan secara terpisah. Asisten otomatis bisa mencari informasi di internet. Pilih Lokal saja untuk mematikan pencarian.</p><b>Pilih topik</b><div id="keys"></div>');for(let k of topics)button($('#keys'),k,()=>{panel.close();box.value='Apa itu '+k+'?';$('form').requestSubmit()})}
 render()
 let session=0
 panel.onclose=()=>session++

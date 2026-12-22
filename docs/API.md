@@ -1,4 +1,4 @@
-# Fadhips AI 1.8
+# Fadhips AI 1.9
 
 Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
@@ -121,6 +121,14 @@ Untuk pertanyaan lanjutan dalam mode fadhips, kirim pesan sebelumnya dalam messa
 Model fadhips dapat mengirim fadhips_source seperti `MASSIVE · general_joke` jika hasil klasifikasi mendukung pemilihan respons. Klien tetap memakai endpoint dan kunci yang sama. Untuk mencoba daftar sementara, kirim “tambah apel ke daftar belanja”, lalu sertakan riwayat dan pesan “lihat daftar belanja”. Daftar dihitung dari 12 pesan pengguna terkini tanpa penyimpanan terpisah. Model fadhips-raw tetap memakai Transformer murni.
 
 ## Pencarian internet
+
+Sejak 1.9, POST `/v1/chat/completions` dengan model `fadhips` memeriksa pertanyaan terakhir secara otomatis. Contoh isi JSON untuk mencoba pencarian tanpa perintah khusus.
+
+```json
+{"model":"fadhips","messages":[{"role":"user","content":"Apa itu Gunung Bromo?"}]}
+```
+
+Gunakan `"web":false` pada objek utama untuk mencegah akses internet, termasuk saat pesan diawali /cari. Hal ini dianjurkan untuk aplikasi dengan data pribadi. Filter otomatis bisa salah mengenali maksud dan tidak menjamin deteksi semua informasi pribadi. Pada hasil web, periksa sources, note dan retrieved_at. Mode fadhips-raw tetap offline.
 
 Kirim POST ke `/v1/search` menggunakan kunci API lokal dan query 1–250 karakter. Contoh dari direktori proyek saat server berjalan di port bawaan.
 

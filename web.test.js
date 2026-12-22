@@ -27,3 +27,14 @@ test('Kutipan terkait, batas penyedia, dan cadangan Wikipedia',async t=>{
  assert.equal(calls.at(-1),'html.duckduckgo.com')
  await assert.rejects(web.search('xyz987654'),/Tidak ada hasil/)
 })
+test('Asisten otomatis memilih internet per pesan, termasuk pengecualian privasi',()=>{
+ const {answer,clean}=require('./engine')
+ function decide(q){return web.automatic(q,answer(clean(q),[],'auto'))}
+ for(const q of ['Apa itu Gunung Bromo?','harga GPU terbaru','kapan Indonesia merdeka','cuaca Jakarta hari ini','berita teknologi terbaru','siapa presiden indonesia sekarang','carikan informasi tentang Saturnus']){
+   assert.ok(decide(q),q)
+ }
+ for(const q of ['hallo','apa kabar hari ini','apa itu RAM','jam berapa sekarang','apa hobiku','berapa 7 kali 8','siapa kamu','apa itu API key','berapa harga rumah saya','jangan cari berita hari ini','apa itu test@example.org','nomor telepon aku 08123456789','kenapa aku sedih','harga terbaru password=contoh']){
+   assert.equal(decide(q),null,q)
+ }
+ assert.equal(web.automatic('berita terbaru',['catatan','Catatan pribadi']),null)
+})

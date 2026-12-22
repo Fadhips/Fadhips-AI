@@ -1,10 +1,33 @@
 // Shared by the standalone page and Node. Only fixed search providers are contacted.
 const fadWeb=(()=>{
- const agent='FadhipsAI/1.8 (https://github.com/Fadhips/Fadhips-AI)'
+ const agent='FadhipsAI/1.9 (https://github.com/Fadhips/Fadhips-AI)'
  function query(text){
    const q=typeof text==='string'?text.trim().replace(/\s+/g,' '):''
    if(!q||q.length>250)throw Error('Tulis kata pencarian sepanjang 1–250 karakter.')
    if(/(?:fdh_|foto_|sk-|ghp_|github_pat_)[\w-]{12,}|(?:password|kata sandi|api[_ ]?key)\s*[:=]/i.test(q))throw Error('Hapus kredensial sebelum mencari.')
+   return q
+ }
+ // Route only the current message. No chat history is passed to a provider.
+ function automatic(text,local){
+   const source=local?.[1]||''
+   if(source==='Catatan pribadi'||source==='Memori sesi'||source==='Daftar sesi')return null
+   let q=text.trim()
+   if(!q||q.length>250||/[\n@{}<>]|https?:|www\.|\d{7}|(?:\d[ .-]*){9}/i.test(q))return null
+   try{query(q)}catch{return null}
+   if(/\b(offline|lokal saja|tanpa internet|jangan|nggak usah|tidak usah|rahasia|pribadi|password|sandi|pin|token akses|api[ _-]?key|otp|nik|ktp|rekening|email|alamat rumah|nomor hp|nomor telepon|telepon saya|kartu kredit|akun|diagnosis|gejala|namaku|rumahku|keluargaku|temanku|lokasiku|pacarku|nomorku|ibuku|ayahku)\b/i.test(q))return null
+   q=q.replace(/^(?:h+(?:a+|e+)l+o+|hai|hi|hey)[, !.]+/i,'')
+      .replace(/^(?:tolong |coba |mohon |boleh |bisa |bantu |kamu |dong )+/i,'')
+   const explicit=/^(?:cari(?:kan|in)?|telusuri|cek di internet|search|googling)\s+/i.test(q)
+   q=q.replace(/^(?:cari(?:kan|in)?|telusuri|cek di internet|search|googling)\s+(?:(?:di internet|di web|info(?:rmasi)?|tentang|untuk saya|untuk aku)\s+)*/i,'')
+      .replace(/(?:\s+(?:dong|ya|sih|nih|deh|kak|di internet|di web))*[?!.]*$/i,'').trim()
+   if(!q||/\b(aku|saya|kami|gue|gw|gua|kamu|anda|lu|lo|kmu|kita|curhat|namamu|diriku|kabar(mu)?|hobi|kenalan)\b/i.test(q))return null
+   if(/^(?:jam berapa|sekarang jam|tanggal berapa|hari ini hari apa|hari apa sekarang|pukul berapa)\b/i.test(q)||/Kalkulator|Konversi|datetime_|Sapaan|Profil lokal|Tebakan|Humor|Panduan|Parafrasa/.test(source)&&!explicit)return null
+   const live=/\b(terbaru|terkini|berita|hari ini|besok|kemarin|saat ini|sekarang|harga|cuaca|prakiraan|kurs|skor|klasemen|jadwal pertandingan|update terbaru|ramalan|tren|rilis terbaru)\b/i.test(q)
+   const fact=/^(?:(?:apa|siapa|kapan|dimana|mengapa|berapa|bagaimana|kenapa)(?:kah)?|di mana|jelas(?:kan|in)|informasi|info|sejarah|lokasi|profil|spesifikasi|rekomendasi|pengertian|cara|gimana|ibukota|ibu kota|gunung|danau|negara|presiden|hasil pertandingan)\s+/i.test(q)
+   const specific=/\b(spesifikasi|tahun berapa|siapakah|kapan|siapa|di mana|dimana|berapa tinggi|berapa luas|jumlah penduduk|sejarah|pendiri|penemu|rilis)\b/i.test(q)
+   const noLocal=source==='Bantuan'||/belum punya informasi|tidak menerima berita|tidak punya akses cuaca/i.test(local?.[0]||'')
+   if(!(explicit||live||fact&&(noLocal||specific&&/Glosarium|glosarium|Materi lokal/.test(source))))return null
+   if(!explicit&&/^(?:apa|berapa|siapa|kenapa|bagaimana) (?:itu|ini|tadi|lagi|ya|saja|maksudnya|contohnya)$/i.test(q))return null
    return q
  }
  function safeLink(raw){
@@ -102,6 +125,6 @@ const fadWeb=(()=>{
    const note=[wide&&!web.length?'Hasil web umum tidak tersedia. Hanya Wikipedia yang berhasil dimuat.':'',fresh?'Periksa tanggal pada sumber. Cuplikan ini belum tentu terbaru.':''].filter(Boolean).join(' ')
    return {answer:quote(q,sources),sources,note,retrieved_at:new Date().toISOString()}
  }
- return {query,search,parseResults,safeLink,ranked,quote}
+ return {automatic,query,search,parseResults,safeLink,ranked,quote}
 })()
 if(typeof module!=='undefined'&&module.exports)module.exports=fadWeb

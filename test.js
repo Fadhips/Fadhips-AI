@@ -55,6 +55,10 @@ test('Instalasi mandiri, autentikasi, jawaban, rotasi dan validasi',async t=>{
   const isolated=await (await ask(question('apa hobiku'))).json()
   assert.doesNotMatch(isolated.choices[0].message.content,/melukis/)
   assert.equal((await ask({})).status,400)
+  assert.equal((await ask({...question('hallo'),web:'yes'})).status,400)
+  const offline=await (await ask({...question('Apa itu Gunung Bromo?'),web:false})).json()
+  assert.equal(offline.fadhips_source,'Bantuan')
+  assert.equal(offline.sources,undefined)
   assert.equal((await ask({...question('halo'),stream:1})).status,400)
   for(const model of ['fadhips','fadhips-raw']){
     const data=question('apa itu python',model)

@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.8
+# Fadhips AI 1.9
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -29,15 +29,17 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Cari internet · 1.8
+## Pencarian otomatis · 1.9
 
-Chat biasa tetap lokal. Ketik `/cari Gunung Bromo` untuk satu pencarian atau pilih **Cari internet** dari menu mode. Jika asisten belum tahu, tombol **Siapkan pencarian internet** hanya mengisi kolom. Periksa teks lalu tekan Kirim. Kembali ke **Asisten lokal** untuk berhenti mencari.
+Ketik langsung di chat. Mode **Asisten otomatis** memilih cara menjawab setiap pesan. “Apa itu CPU?” memakai glosarium lokal. “Harga CPU terbaru” atau “Apa itu Gunung Bromo?” dapat memicu pencarian dan menampilkan kutipan beserta tautan sumber. Pertanyaan selanjutnya dinilai lagi secara terpisah. Hanya teks pertanyaan saat ini yang dipakai untuk mencari.
+
+Pilih **Lokal saja** untuk mencegah pencarian, terutama sebelum memasukkan informasi pribadi. Pengenalan informasi sensitif terbatas. Mode **Cari internet** tetap tersedia untuk memaksa pencarian. Mode **Transformer murni** selalu offline. Pengguna API dapat menonaktifkan pencarian dengan `"web":false`.
 
 | Cara membuka | Pencarian yang tersedia |
 |---|---|
 | demo/Fadhips.html langsung | Wikipedia Indonesia melalui API publik, tergantung izin jaringan browser |
 | `bash Mulai.sh --ringan` lalu http://127.0.0.1:8787/ | Wikipedia Indonesia dan cuplikan web umum dari halaman hasil DuckDuckGo |
-| API lokal | [POST /v1/search atau perintah /cari](docs/API.md#pencarian-internet) |
+| API lokal | [Pencarian otomatis dan POST /v1/search](docs/API.md#pencarian-internet) |
 
 Fitur ini memilih satu kutipan dari sumber pertama dan menampilkan hingga empat tautan beserta waktu pengambilan. Periksa sumber, khususnya tanggal terbit. Kutipan dapat keliru atau kedaluwarsa. Waktu pengambilan bukan tanggal publikasi. Halaman tujuan tidak diunduh secara otomatis. Pencarian umum dapat dibatasi oleh penyedia atau berhenti berfungsi jika struktur halaman berubah.
 
@@ -53,7 +55,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Offline · 1.8** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 1.9** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
@@ -132,7 +134,7 @@ Model bahasa Fadhips AI dilatih dari bobot acak untuk belajar AI dalam bahasa In
 ## Coba dalam satu menit
 
 1. [Unduh Fadhips.html](demo/Fadhips.html) dan buka file yang sudah tersimpan di Firefox atau Chrome. Tidak perlu memasang Python atau Node.js.
-2. Di **Asisten lokal**, ketik `Apa itu fungsi?` kemudian `Contohnya?`. Perhatikan sumber jawaban yang muncul di sebelah nama Fadhips.
+2. Di **Asisten otomatis**, ketik `Apa itu fungsi?` kemudian `Contohnya?`. Perhatikan sumber jawaban yang muncul di sebelah nama Fadhips.
 3. Pilih **Transformer murni**, ulangi pertanyaan pertama, lalu buka rincian token. Coba ubah susunan katanya dan amati hasilnya.
 
 [![Percakapan tentang fungsi Python dengan contoh kode penjumlahan](docs/percakapan.png)](docs/percakapan.png)

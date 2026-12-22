@@ -59,9 +59,9 @@ async function complete(data,res){
   if(!data||typeof data!=='object'||Array.isArray(data))return fail(res,400,'Kirim objek JSON.')
   const {model,messages}=data
   if(!models.includes(model))return fail(res,400,'Gunakan model fadhips atau fadhips-raw.')
-  if(Object.keys(data).some(k=>!['model','messages','stream'].includes(k)) ||
-      (data.stream!==undefined && typeof data.stream!=='boolean'))
-    return fail(res,400,'Hanya model, messages, dan stream berupa boolean yang didukung.')
+  if(Object.keys(data).some(k=>!['model','messages','stream','web'].includes(k)) ||
+      (data.web!==undefined && typeof data.web!=='boolean') || (data.stream!==undefined && typeof data.stream!=='boolean'))
+    return fail(res,400,'Hanya model, messages, serta web dan stream berupa boolean yang didukung.')
   if(!Array.isArray(messages)||messages.length<1||messages.length>25||messages.at(-1)?.role!=='user'||
       messages.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||
         !clean(m.content)||m.content.length>360))
@@ -77,8 +77,11 @@ async function complete(data,res){
   const q=clean(messages.at(-1).content)
   const raw=model==='fadhips-raw'
   const command=messages.at(-1).content.trim().match(/^\/cari(?:\s+|$)([\s\S]*)/i)
-  if(!raw&&command){
-    const sources=await lookup(command[1],res)
+  const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,12)
+  const local=!raw?answer(q,context,'auto'):null
+  const automatic=!raw&&data.web!==false&&!command?web.automatic(messages.at(-1).content,local):null
+  if(!raw&&data.web!==false&&(command||automatic)){
+    const sources=await lookup(command?command[1]:automatic,res)
     if(!sources)return
     const content=['“'+sources.answer+'” [1]',sources.note,...sources.sources.map((s,i)=>'['+(i+1)+'] '+s.title+'\n'+s.url)].filter(Boolean).join('\n\n')
     const meta={id:'chatcmpl-'+crypto.randomUUID(),created:Math.floor(Date.now()/1000),model,fadhips_source:'Internet',...sources}
@@ -91,7 +94,6 @@ async function complete(data,res){
     }
     return send(res,200,{...meta,object:'chat.completion',choices:[{index:0,message:{role:'assistant',content},finish_reason:'stop'}]})
   }
-  const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,12)
   const meta={id:'chatcmpl-'+crypto.randomUUID(),created:Math.floor(Date.now()/1000),model}
   if(data.stream){
     res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-store','X-Accel-Buffering':'no'})
@@ -102,12 +104,12 @@ async function complete(data,res){
     chunk({role:'assistant'})
     let emitted=false
     function push(text){emitted=true;chunk({content:text})}
-    const [text,source]=answer(q,context,raw?'raw':'auto',push)
+    const [text,source]=local||answer(q,context,'raw',push)
     if(!emitted)for(const part of text.match(/\S+\s*|\s+/gu)||[])push(part)
     chunk({},'stop',source)
     return res.end('data: [DONE]\n\n')
   }
-  const [content,source]=answer(q,context,raw?'raw':'auto')
+  const [content,source]=local||answer(q,context,'raw')
   send(res,200,{...meta,object:'chat.completion',
     choices:[{index:0,message:{role:'assistant',content},finish_reason:'stop'}],fadhips_source:source})
 }

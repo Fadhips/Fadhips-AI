@@ -472,7 +472,7 @@ function specificRequest(q,history){
    if(keys.length)return say('Aku belum punya informasi pembuat yang cukup untuk menjawab pertanyaan itu.')
  }
  if(/\b(cara|bagaimana|gimana)\b.*\b(pakai|gunakan|menggunakan|memakai|jalankan|menjalankan)\b.*\bfadhips\b/.test(s))
-   return say('Pilih Asisten lokal lalu tulis pertanyaan seperti “apa itu CPU?”. Ketik “contohnya?” untuk melanjutkan. Chat HTML bisa berjalan offline. Untuk API, jalankan bash Mulai.sh dari folder ZIP yang sudah diekstrak.')
+   return say('Pilih Asisten otomatis lalu tulis pertanyaan seperti “apa itu CPU?”. Ketik “contohnya?” untuk melanjutkan. Chat HTML bisa berjalan offline. Untuk API, jalankan bash Mulai.sh dari folder ZIP yang sudah diekstrak.')
  if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:bantu )?(?:(?:buat|bikin|membuat|generate) )?(?:gambar|foto|image)(?: tidak| ya)?$/.test(s))
    return say('Bisa. Di demo pilih Buat gambar untuk Pixel dan Diffusion. Foto realistis perlu studio SD-Turbo terpisah. Pilih mode lengkap saat menjalankan bash Mulai.sh dari folder ZIP.')
  if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:bantu )?(?:coding|ngoding|pemrograman|buat kode)(?: tidak| ya)?$/.test(s))
