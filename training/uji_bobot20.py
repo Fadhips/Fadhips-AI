@@ -7,7 +7,7 @@ from latih_chat20 import new_data
 from variasi20 import augment
 
 @torch.inference_mode()
-def run(folder):
+def run(folder,extend=None):
     model,bpe=load(folder)
     model.eval()
     base=read('data.txt')
@@ -22,6 +22,7 @@ def run(folder):
     def question(ids):
         return tuple(ids[1:ids.index(2)])
     all_rows=old+new+sum(augment(bpe),[])
+    if extend:extend(sets,all_rows,bpe)
     train={question(x) for x,y,a in all_rows}
     print('Pertanyaan latihan unik',len(train),'gabungan',len(all_rows),flush=True)
     result={'sha256':hashlib.sha256((folder/'weights.json').read_bytes()).hexdigest(),'sets':{}}

@@ -47,10 +47,10 @@ function generate(s,onChunk){
  let ids=encode(s)
  if(!ids.length||ids.length>60)return 'Gunakan pertanyaan pendek, maksimal 60 token.'
  if(!W['token.weight'])for(let [k,v] of Object.entries(packed))W[k]=new Float32Array(Uint8Array.from(atob(v),c=>c.charCodeAt(0)).buffer)
- let seq=[1,...ids,2],out=[],cache=[[],[],[]]
+ let seq=[1,...ids,2],out=[],cache=Object.keys(packed).filter(k=>k.endsWith('norm1.weight')).map(()=>[])
  for(let pos=0;pos<63;pos++){
   let x=vec(D,i=>W['token.weight'][D*seq[pos]+i]+W['position.weight'][D*pos+i])
-  for(let l=0;l<3;l++){
+  for(let l=0;l<cache.length;l++){
    let k='blocks.'+l+'.',q=dense(norm(x,k+'norm1'),k+'self_attn.in_proj',true),bank=cache[l],z=new Float32Array(D)
    bank.push(q)
    for(let h=0;h<D;h+=H){
@@ -230,7 +230,7 @@ function conversation(q,history){
  if(found.length===2 && found.includes('python') && !/beda|banding|vs/.test(s))
    found.splice(found.indexOf('python'),1)
  if(/faktorial|ganjil|genap|luas persegi|rata-rata|penjumlahan|input/.test(q)&&/kode|program|python/.test(q))return null
- const previous=()=>history.map(h=>h.topic||subjects(h.q)[0]).find(t=>topics.includes(t))
+ const previous=()=>history.map(h=>h.topic||subjects(h.q).at(-1)).find(t=>topics.includes(t))
  if(/\b(beda|bedanya|perbedaan|bandingkan|vs|dibanding|dibandingkan)\b/.test(s)){
    if(found.length===1&&/dengan|sama|dibanding/.test(s)){
      const other=previous()
@@ -546,6 +546,14 @@ function answer(q,history,mode,onChunk){
    q=body
  }
  history=history.map(h=>({...h,q:userTurn(h.q)}))
+ if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
+   return ['Transformer Fadhips 1.11 punya 1.558.960 parameter dalam lima lapisan. Model gambar dihitung terpisah.','Profil lokal']
+ if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){
+   const key=history.map(h=>h.topic||subjects(h.q).at(-1)).find(t=>topics.includes(t))
+   if(!key)return ['Topik apa yang mau disederhanakan?','Percakapan']
+   const simple={cpu:'CPU mengatur dan menjalankan perintah komputer satu per satu atau dalam beberapa kelompok.',gpu:'GPU mengerjakan banyak hitungan serupa sekaligus, misalnya untuk mewarnai piksel gambar.',ram:'RAM seperti meja kerja. Makin luas mejanya, makin banyak hal yang bisa dibuka bersamaan.',ssd:'SSD seperti lemari. Isinya tetap disimpan saat laptop mati.',transformer:'Transformer membaca hubungan antarkata lalu menebak potongan kata berikutnya.',parameter:'Parameter itu angka yang berubah saat AI berlatih. Angka ini memengaruhi jawaban yang dipilih AI.'}
+   return [simple[key]||examples[key]||db['apa itu '+key].split('. ')[0],'Konteks percakapan',key]
+ }
  const trained=trainedChat(q)
  if(trained)return trained
  const specific=specificRequest(q,history)

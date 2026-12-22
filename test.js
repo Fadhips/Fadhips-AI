@@ -36,6 +36,7 @@ test('Instalasi mandiri, autentikasi, jawaban, rotasi dan validasi',async t=>{
       assert.match((await response.json()).choices[0].message.content,match)
   }
   for (const [start,next,expected] of [
+    ['apa itu ram','jelasin lebih sederhana',/meja kerja/],
     ['jelasin GitHub dong','kasih contohnya dong',/Issues/],
     ['apa sih fungsi DNS','contohnya',/example.org/],
     ['hobiku melukis','apa hobiku',/melukis/],

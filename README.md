@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.10
+# Fadhips AI 1.11
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -29,7 +29,17 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Model bahasa 1.10
+## Baru di 1.11
+
+Transformer Fadhips bertambah dari 3 menjadi 5 lapisan dan dari 1.057.552 menjadi **1.558.960 parameter**. Model mendapat 2.300 langkah latihan tambahan dengan variasi panjang kalimat dan materi seperti GitHub, DNS dan gravitasi. [Lihat pelatihan, batasan dan skor per kelompok](training/LATIHAN-1.11.md).
+
+Coba urutan berikut dengan mode bawaan **Asisten otomatis**.
+
+1. Tulis “Apa itu RAM?” lalu “Jelasin lebih sederhana” untuk mencoba konteks lokal.
+2. Ketik “Galaksi Andromeda”. Jika jawaban lokal tidak tersedia, Fadhips mencari kutipan dan tautan sumber. Saat perangkat offline, sambungkan ke internet lalu tekan **Coba lagi**.
+3. Tulis “6 kali 7”. Fadhips kembali menghitung di perangkat tanpa mencari di internet.
+
+## Riwayat model bahasa 1.10
 
 Coba “Apa arti gws?”, “Aku mau curhat”, “Kapan PSSI didirikan?” atau “Apa itu prolog?”. Di bawah respons, gunakan **Bandingkan dengan Transformer** untuk melihat jawaban yang dihasilkan hanya dari bobot. Mode **Lokal saja** tetap bisa menjawab materi ini tanpa internet.
 
@@ -63,7 +73,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 1.10** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 1.11** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
@@ -186,7 +196,7 @@ Server mendukung sebagian format Chat Completions OpenAI. Gunakan `GET /v1/model
 
 ## Seberapa jauh model ini belajar?
 
-Transformer memiliki **1.057.552 parameter**, tiga lapisan, empat kepala attention, dan konteks 64 token. Setelah 2.000 langkah pada 961 pasangan dasar, versi 1.1 melanjutkan pelatihan selama 1.000 langkah dari bobot versi 1.0 pada kumpulan 9.492 contoh termasuk variasi sintetis. Model memakai tokenizer BPE berbasis byte yang dilatih dari data lokal.
+Transformer memiliki **1.558.960 parameter**, lima lapisan, empat kepala attention, dan konteks 64 token. Setelah 2.000 langkah pada 961 pasangan dasar, versi 1.1 melanjutkan pelatihan selama 1.000 langkah dari bobot versi 1.0 pada kumpulan 9.492 contoh termasuk variasi sintetis. Model memakai tokenizer BPE berbasis byte yang dilatih dari data lokal.
 
 | Pertanyaan | v1.0 | v1.1 |
 |---|---:|---:|

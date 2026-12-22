@@ -1,6 +1,6 @@
-# Latihan bahasa Indonesia 1.10
+# Latihan bahasa Indonesia 1.11
 
-Lihat [panduan pelatihan dan hasil 1.10](LATIHAN-1.10.md) untuk model bahasa yang sekarang dipakai.
+Lihat [panduan pelatihan dan hasil 1.11](LATIHAN-1.11.md) dan [riwayat 1.10](LATIHAN-1.10.md).
 
 # Fadhips Diffusion v1.3
 

@@ -1,6 +1,6 @@
 {
   "name": "fadhips-ai",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "private": true,
   "description": "Server teks lokal Fadhips dengan autentikasi Bearer",
   "engines": {"node": ">=18"},

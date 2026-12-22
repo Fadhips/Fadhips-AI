@@ -1,6 +1,6 @@
 // Shared by the standalone page and Node. Only fixed search providers are contacted.
 const fadWeb=(()=>{
- const agent='FadhipsAI/1.10 (https://github.com/Fadhips/Fadhips-AI)'
+ const agent='FadhipsAI/1.11 (https://github.com/Fadhips/Fadhips-AI)'
  function query(text){
    const q=typeof text==='string'?text.trim().replace(/\s+/g,' '):''
    if(!q||q.length>250)throw Error('Tulis kata pencarian sepanjang 1–250 karakter.')
@@ -17,16 +17,23 @@ const fadWeb=(()=>{
    if(/\b(offline|lokal saja|tanpa internet|jangan|nggak usah|tidak usah|rahasia|pribadi|password|sandi|pin|token akses|api[ _-]?key|otp|nik|ktp|rekening|email|alamat rumah|nomor hp|nomor telepon|telepon saya|kartu kredit|akun|diagnosis|gejala|namaku|rumahku|keluargaku|temanku|lokasiku|pacarku|nomorku|ibuku|ayahku)\b/i.test(q))return null
    q=q.replace(/^(?:h+(?:a+|e+)l+o+|hai|hi|hey)[, !.]+/i,'')
       .replace(/^(?:tolong |coba |mohon |boleh |bisa |bantu |kamu |dong )+/i,'')
+   q=q.replace(/^(?:(?:aku|saya|gue|gw) (?:mau|ingin|pengen) (?:tahu|tau|belajar|tanya)|(?:kasih|beri) (?:tahu|tau) (?:aku|saya)|(?:bisa )?jelas(?:kan|in) (?:ke |buat )?(?:aku|saya)) (?:tentang )?/i,'')
    const explicit=/^(?:cari(?:kan|in)?|telusuri|cek di internet|search|googling)\s+/i.test(q)
    q=q.replace(/^(?:cari(?:kan|in)?|telusuri|cek di internet|search|googling)\s+(?:(?:di internet|di web|info(?:rmasi)?|tentang|untuk saya|untuk aku)\s+)*/i,'')
       .replace(/(?:\s+(?:dong|ya|sih|nih|deh|kak|di internet|di web))*[?!.]*$/i,'').trim()
    if(!q||/\b(aku|saya|kami|gue|gw|gua|kamu|anda|lu|lo|kmu|kita|curhat|namamu|diriku|kabar(mu)?|hobi|kenalan)\b/i.test(q))return null
    if(/^(?:jam berapa|sekarang jam|tanggal berapa|hari ini hari apa|hari apa sekarang|pukul berapa)\b/i.test(q)||/Kalkulator|Konversi|datetime_|Sapaan|Profil lokal|Tebakan|Humor|Panduan|Parafrasa/.test(source)&&!explicit)return null
+   if(!explicit&&(/^(?:kamu|anda|lu|lo)\b/i.test(text.trim())||/\b(?:nomorku|alamatku|sekolahku|gajiku|pekerjaanku|identitasku|kondisiku|catatanku|mimpiku|tinggalku|dataku|sandi|kredensial|kode verifikasi|paspor|no ktp|no rekening|whatsapp|kunci pribadi)\b/i.test(q)))return null
    const live=/\b(terbaru|terkini|berita|hari ini|besok|kemarin|saat ini|sekarang|harga|cuaca|prakiraan|kurs|skor|klasemen|jadwal pertandingan|update terbaru|ramalan|tren|rilis terbaru)\b/i.test(q)
+   // A bare topic is searchable too. Keep short conversational replies and sensitive strings local.
+   if(!explicit&&(/^(?:ok(?:e+y?)?|sip|ya+|iya+|tidak|gak|ga|gk|nggak|gak tau|h+m+|wkwk\w*|haha\w*|tes(?:t)?|lanjut(?:kan)?|lagi|kenapa|apa|siapa|bagaimana|gimana|gimana caranya|bagaimana caranya|kok bisa|terus|contohnya|jelasin lagi|makasih|bingung|maaf|mantap|oh+|ah+|hai|halo|bro|sudah|udah|belum)(?: (?:deh|dong|ya|kak|bro|sih|aja|bang|lagi|makasih))*$/i.test(q)||!/[a-z\p{L}]{2}/iu.test(q)))return null
+   if(/\b(?:bearer|secret|token rahasia|private key|alamat|nomor|surel|hpku|kartu identitas|nama lengkap|nama asli|lahirku|catatan|punyaku|milikku|domisili|nikahku|ibu saya|no hp|no wa|wa saya|no telp|sakitku)\b|(?:[\w-]{25,})|(?:\d{1,3}\.){3}\d{1,3}|[\\=\x60]/i.test(q))return null
    const fact=/^(?:(?:apa|siapa|kapan|dimana|mengapa|berapa|bagaimana|kenapa)(?:kah)?|di mana|jelas(?:kan|in)|informasi|info|sejarah|lokasi|profil|spesifikasi|rekomendasi|pengertian|cara|gimana|ibukota|ibu kota|gunung|danau|negara|presiden|hasil pertandingan)\s+/i.test(q)
    const specific=/\b(spesifikasi|tahun berapa|siapakah|kapan|siapa|di mana|dimana|berapa tinggi|berapa luas|jumlah penduduk|sejarah|pendiri|penemu|rilis)\b/i.test(q)
    const noLocal=source==='Bantuan'||/belum punya informasi|tidak menerima berita|tidak punya akses cuaca/i.test(local?.[0]||'')
-   if(!(explicit||live||fact&&(noLocal||specific&&/Glosarium|glosarium|Materi lokal/.test(source))))return null
+   const weak=/glosarium|materi lokal|prediksi topik/i.test(source)
+   const detail=/\b(?:cara|tutorial|instal\w*|pasang|mengatasi|penyebab|manfaat|kelebihan|kekurangan|dampak|alasan|sebutkan|mengapa|kenapa|gimana|langkah|berapa|rekomendasi|contoh penerapan)\b/i.test(q)
+   if(!(explicit||live||noLocal||weak&&(detail||specific&&fact)))return null
    if(!explicit&&/^(?:apa|berapa|siapa|kenapa|bagaimana) (?:itu|ini|tadi|lagi|ya|saja|maksudnya|contohnya)$/i.test(q))return null
    return q
  }
@@ -121,7 +128,10 @@ const fadWeb=(()=>{
    const fresh=/\b(terbaru|terkini|hari ini|sekarang|berita|harga|cuaca|skor|kemarin|besok)\b/i.test(q)
    const matches=web.filter(x=>!encyclopedia.length||!new URL(x.url).hostname.endsWith('.wikipedia.org'))
    const sources=(fresh?matches.concat(encyclopedia):encyclopedia.slice(0,1).concat(matches,encyclopedia.slice(1))).slice(0,4)
-   if(!sources.length)throw Error(replies.some(r=>r.status==='rejected')?'Pencarian gagal. Periksa koneksi lalu coba lagi.':'Tidak ada hasil. Coba kata kunci yang lebih singkat.')
+   if(!sources.length&&replies.every(r=>r.status==='rejected'&&
+     ['ENETUNREACH','EAI_AGAIN','ENOTFOUND','EHOSTUNREACH','ENETDOWN'].includes(r.reason?.cause?.code)))
+     throw Error('Internet tidak terjangkau. Periksa koneksi internet atau DNS lalu coba lagi. Chat lokal tetap tersedia.')
+   if(!sources.length)throw Error(replies.some(r=>r.status==='rejected')?'Pencarian gagal. Periksa koneksi internet atau coba lagi saat penyedia tersedia. Chat lokal tetap bisa digunakan.':'Tidak ada hasil. Coba kata kunci yang lebih singkat.')
    const note=[wide&&!web.length?'Hasil web umum tidak tersedia. Hanya Wikipedia yang berhasil dimuat.':'',fresh?'Periksa tanggal pada sumber. Cuplikan ini belum tentu terbaru.':''].filter(Boolean).join(' ')
    return {answer:quote(q,sources),sources,note,retrieved_at:new Date().toISOString()}
  }

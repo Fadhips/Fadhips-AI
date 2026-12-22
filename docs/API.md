@@ -1,4 +1,4 @@
-# Fadhips AI 1.10
+# Fadhips AI 1.11
 
 Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
@@ -46,7 +46,7 @@ unset KEY
 Baca teks dalam choices[0].message.content. Field fadhips_source menjelaskan asal jawaban. Bentuk permintaan mengikuti sebagian format Chat Completions OpenAI. Tidak ada koneksi ke OpenAI. Gunakan klien backend atau desktop yang mengizinkan konfigurasi URL dan payload. Server tidak mengaktifkan CORS.
 
 - fadhips memakai Transformer, kamus, kalkulator, contoh kode, klasifikasi topik dan aturan memori sederhana. Sertakan pesan sebelumnya dalam messages jika perlu. Tidak ada riwayat server antarpermintaan.
-- fadhips-raw menggunakan Transformer 1.057.552 parameter saja dari pesan terakhir. Model edukasi kecil ini bisa menghasilkan jawaban keliru. Batasi pertanyaan hingga 60 token BPE, sebaiknya di bawah 25 token agar tersedia ruang untuk jawaban.
+- fadhips-raw menggunakan Transformer 1.558.960 parameter saja dari pesan terakhir. Model edukasi kecil ini bisa menghasilkan jawaban keliru. Batasi pertanyaan hingga 60 token BPE, sebaiknya di bawah 25 token agar tersedia ruang untuk jawaban.
 - Kirim objek JSON hingga 32 KiB berisi model dan messages. Gunakan 1 sampai 25 pesan teks dengan role user atau assistant, maksimal 360 karakter per pesan. Pesan terakhir harus user. Tambahkan `"stream": true` untuk SSE atau hilangkan untuk JSON biasa. Parameter lain, peran system, unggahan media dan tools tidak didukung.
 - Respons 401 menandakan masalah autentikasi, 400 berarti format atau parameter salah, 413 berarti isi terlalu besar, dan 415 berarti tipe konten salah.
 
@@ -121,6 +121,8 @@ Untuk pertanyaan lanjutan dalam mode fadhips, kirim pesan sebelumnya dalam messa
 Model fadhips dapat mengirim fadhips_source seperti `MASSIVE · general_joke` jika hasil klasifikasi mendukung pemilihan respons. Klien tetap memakai endpoint dan kunci yang sama. Untuk mencoba daftar sementara, kirim “tambah apel ke daftar belanja”, lalu sertakan riwayat dan pesan “lihat daftar belanja”. Daftar dihitung dari 12 pesan pengguna terkini tanpa penyimpanan terpisah. Model fadhips-raw tetap memakai Transformer murni.
 
 ## Pencarian internet
+
+Versi 1.11 juga mencari topik singkat seperti “Galaksi Andromeda” saat jawaban lokal tidak tersedia. Kegagalan koneksi atau pencarian dilaporkan dalam error.message dengan status 502.
 
 Sejak 1.9, POST `/v1/chat/completions` dengan model `fadhips` memeriksa pertanyaan terakhir secara otomatis. Contoh isi JSON untuk mencoba pencarian tanpa perintah khusus.
 

@@ -38,3 +38,29 @@ test('Asisten otomatis memilih internet per pesan, termasuk pengecualian privasi
  }
  assert.equal(web.automatic('berita terbaru',['catatan','Catatan pribadi']),null)
 })
+test('Topik singkat, pertanyaan rinci dan data pribadi di mode otomatis',()=>{
+ const {answer,clean}=require('./engine')
+ function route(q){return web.automatic(q,answer(clean(q),[],'auto'))}
+ for(const q of ['Galaksi Andromeda','lubang hitam','asal usul batik','cara instal Python di Linux Mint','sebutkan manfaat fotosintesis','hukum Archimedes','ChatGPT'])assert.equal(route(q),q)
+ assert.equal(route('tolong kasih tahu aku tentang danau toba'),'danau toba')
+ assert.equal(route('aku ingin tahu tentang aurora'),'aurora')
+ for(const q of ['iya','oke','hmm','123','nama lengkap Budi','catatan belanja','token rahasia xyz','alamat rumah Fadhil','aku ingin cerita','berapa parameter kamu','API key=abc','tes','gimana caranya','tanpa internet galaksi andromeda','nomor rekening 112233','chat lokal saja'])assert.equal(route(q),null,q)
+})
+test('Koneksi terputus, layanan gagal, dan hasil kosong dibedakan',async t=>{
+ const fetch=t.mock.method(globalThis,'fetch',async()=>{throw new TypeError('fetch failed',{cause:{code:'ENETUNREACH'}})})
+ await assert.rejects(web.search('Borobudur',true),/Internet tidak terjangkau/)
+ fetch.mock.mockImplementation(async()=>new Response('',{status:503}))
+ await assert.rejects(web.search('Borobudur',true),/penyedia/)
+ fetch.mock.mockImplementation(async()=>new Response('{}'))
+ await assert.rejects(web.search('Borobudur',true),/Tidak ada hasil/)
+})
+test('Konteks lokal mengikuti topik terakhir',()=>{
+ const {answer}=require('./engine')
+ const history=[]
+ for(const [q,re] of [['apa itu ram',/RAM/],['jelasin lebih sederhana',/meja/],['apa itu cpu',/CPU/],['bedanya sama gpu',/GPU/],['versi singkat',/GPU/],['berapa parameter fadhips',/1\.558\.960/]]){
+   const result=answer(q,history,'auto')
+   assert.match(result[0],re)
+   assert.equal(web.automatic(q,result),null)
+   history.unshift({q,answer:result[0],topic:result[2]})
+ }
+})
