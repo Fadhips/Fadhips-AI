@@ -209,7 +209,6 @@ function conversation(q,history){
  if(/^(?:aku|saya) (?:lagi )?(?:senang|bahagia|gembira)\b/.test(s))return say('Ikut senang mendengarnya! Apa yang membuat harimu menyenangkan?')
  if(/^(?:tolong |kasih |beri |minta )?(?:aku |saya )?(?:motivasi|semangat)\b/.test(s))return say('Pilih satu tugas kecil yang bisa selesai dalam 10 menit. Setelah itu, tulis satu hal yang sudah kamu pahami. Mau mulai dari tugas apa?')
  if(/^(siapa (?:yang )?(?:membuat|bikin|menciptakan) (?:kamu|fadhips)|siapa (?:pembuat|pencipta)mu)$/.test(s))return say('Fadhips AI dikembangkan oleh Fadhips sebagai proyek belajar AI lokal.')
- if(/^(?:kamu bisa apa|apa saja yang bisa kamu lakukan|bantuan|help|menu)$/.test(s))return say('Coba “bedanya RAM dan SSD”, “berapa 15% dari 200”, “aku mau belajar Python”, atau “apa itu GitHub” lalu “contohnya?”.')
  if(/(?:cara |gimana |bagaimana |mau |ingin |pengen |mulai |tips |bantu |ajari |ajarin ).*belajar (?:bahasa )?(?:python|coding|pemrograman)|^belajar python/.test(s))
    return ['Mulai dari variabel, kondisi lalu perulangan. Coba program ini di Python.\n\nnama = input("Nama: ")\nprint("Halo", nama)\n\nLatihan berikutnya, ubah sapaan sesuai nama yang diketik.','Panduan belajar','python']
  if(/belajar (ai|kecerdasan buatan|machine learning)/.test(s))return ['Mulai dari dasar Python dan rata-rata. Lalu kumpulkan contoh berlabel, pisahkan data uji dan latih model kecil. Di Fadhips kamu bisa membandingkan Asisten lokal dengan Transformer murni.','Panduan belajar','ai']
@@ -375,9 +374,16 @@ function everyday(q,history,now=new Date()){
  if(is('general_greet')&&/halo|hai|pagi|siang|malam|kabar/.test(s))return reply('Hai! Mau ngobrol, main tebak-tebakan, atau belajar sesuatu?',label)
  return null
 }
+function asksCapabilities(q){
+ const s=words(q).replace(/^(?:hai |halo |terus |jadi |kalau )/,'')
+   .replace(/\b(?:km|kmu|lu|lo|anda|kalian|fadhips|kamu|kau|mu|sih|dong|nih|ya|deh|tuh|aja|saja|yang|yg|itu)\b/g,' ')
+   .replace(/\s+/g,' ').trim()
+ return /^(?:menu|help|bantuan|bisa apa|bisa ngapain|bisa melakukan apa|bisa bantu apa|apa bisa (?:lakukan|bantu|kerjakan|dilakukan)|apa (?:fitur|kemampuan|keahlian|kegunaan)(?:mu)?|(?:fitur|kemampuan|keahlian|kegunaan)(?:mu)? apa|daftar fitur|what can you do)$/.test(s)
+}
 function answer(q,history,mode,onChunk){
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
+ if(asksCapabilities(q))return ['Aku bisa menjelaskan 144 topik, memberi contoh kode Python, berhitung, membuat daftar sementara, dan main tebak-tebakan.\n\nCoba ketik “Apa bedanya RAM dan SSD?”, “Berapa 15% dari 200?” atau “Bikin aku ketawa”. Untuk gambar, Fadhips punya fitur Pixel dan Diffusion.','Panduan']
  let name=/^(?:namaku|nama saya|nama aku|panggil aku) ([a-z -]{1,40})$/
  for(let t of [q,...history.map(m=>clean(m.q))]){
   let r=t.match(name)
@@ -418,7 +424,6 @@ function answer(q,history,mode,onChunk){
  for(let [k,v] of Object.entries(snippets))if(q.includes(k))return [v,'Contoh Python']
  }
  if(/^(halo|hai|hei|pagi|malam|siang|sore)( fadhips)?$/.test(q))return ['Halo! Mau mencoba Python atau Studio media?','Sapaan']
- if(/^(bantuan|kamu bisa apa|apa yang bisa kamu lakukan)$/.test(q))return ['Aku bisa menjelaskan dasar AI dan Python, menghitung dua angka, dan memberi contoh kode. Coba “apa itu loop?” lalu “contohnya?”.','Panduan']
  const daily=everyday(q,history)
  if(daily)return daily
  let predicted=predictTopic(q)

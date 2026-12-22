@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.6
+# Fadhips AI 1.6.1
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -29,7 +29,9 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Asisten lokal 1.6
+## Asisten lokal 1.6.1
+
+Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
 Pengenal maksud baru dilatih dengan 11.514 ucapan bahasa Indonesia dari [MASSIVE 1.1](https://huggingface.co/datasets/AmazonScience/massive) oleh Jack FitzGerald dkk. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Bobot sudah ada di demo HTML dan API. Tidak perlu mengunduh dataset, memasang Python atau mengaktifkan SD-Turbo untuk chat.
 

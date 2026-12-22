@@ -34,6 +34,7 @@ test('Instalasi mandiri, autentikasi, jawaban, rotasi dan validasi',async t=>{
     ['jelasin GitHub dong','kasih contohnya dong',/Issues/],
     ['apa sih fungsi DNS','contohnya',/example.org/],
     ['hobiku melukis','apa hobiku',/melukis/],
+    ['kamu ini siapa','bisa apa saja',/144 topik/],
     ['bikin aku ketawa','lagi',/matematika/],
     ['tambah roti ke daftar belanja','lihat daftar belanja',/1\. roti/]
   ]){

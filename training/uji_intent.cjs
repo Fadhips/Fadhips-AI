@@ -10,6 +10,12 @@ function chat(...messages){
   }
   return history[0].answer
 }
+test('Pertanyaan kemampuan setelah perkenalan',()=>{
+  for(const q of ['bisa apa saja','bisa apa aja?','Kamu bisa apa saja sih?', 'apa saja yang bisa kamu lakukan','bisa ngapain aja','apa kemampuanmu','fitur kamu apa','kamu bisa bantu apa','kamu bisa apa','help']){
+    assert.match(chat('hi','kamu ini siapa',q),/Aku bisa menjelaskan 144 topik/)
+  }
+  assert.doesNotMatch(chat('apa itu CPU'),/144 topik/)
+})
 test('Maksud, konteks dan batas layanan lokal',()=>{
   assert.equal(classifyIntent('bikin aku ketawa').label,'general_joke')
   assert.match(chat('bikin aku ketawa'),/komputer/)
