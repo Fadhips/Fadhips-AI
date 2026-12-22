@@ -1,0 +1,107 @@
+// Shared by the standalone page and Node. Only fixed search providers are contacted.
+const fadWeb=(()=>{
+ const agent='FadhipsAI/1.8 (https://github.com/Fadhips/Fadhips-AI)'
+ function query(text){
+   const q=typeof text==='string'?text.trim().replace(/\s+/g,' '):''
+   if(!q||q.length>250)throw Error('Tulis kata pencarian sepanjang 1–250 karakter.')
+   if(/(?:fdh_|foto_|sk-|ghp_|github_pat_)[\w-]{12,}|(?:password|kata sandi|api[_ ]?key)\s*[:=]/i.test(q))throw Error('Hapus kredensial sebelum mencari.')
+   return q
+ }
+ function safeLink(raw){
+   try{
+     let u=new URL(raw,'https://duckduckgo.com/')
+     if(u.hostname==='duckduckgo.com'&&u.pathname==='/l/')u=new URL(u.searchParams.get('uddg'))
+     if(!/^https?:$/.test(u.protocol)||u.username||u.password||u.hostname==='duckduckgo.com'||u.href.length>2048)return null
+     return u.href
+   }catch{return null}
+ }
+ function plain(html){
+   const entities={amp:'&',quot:'"',apos:"'",lt:'<',gt:'>',nbsp:' '}
+   return html.replace(/<[^>]*>/g,'').replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi,(_,k)=>{
+     if(k[0]!=='#')return entities[k.toLowerCase()]
+     const n=k[1]==='x'?parseInt(k.slice(2),16):Number(k.slice(1))
+     return n>0&&n<=0x10ffff?String.fromCodePoint(n):''
+   }).replace(/\s+/g,' ').trim()
+ }
+ function parseResults(html){
+   const items=[]
+   for(const part of html.split('class="result__a"').slice(1,12)){
+     const href=part.match(/^[^>]*href="([^"]+)"/)?.[1]
+     if(!href)continue
+     const url=safeLink(plain(href))
+     const title=plain(part.match(/^[^>]*>([\s\S]*?)<\/a>/)?.[1]||'')
+     const snippet=plain(part.match(/class="result__snippet"[^>]*>([\s\S]*?)<\/a>/)?.[1]||'')
+     if(url&&title&&snippet&&!items.some(x=>x.url===url))items.push({title:title.slice(0,150),url,snippet:snippet.slice(0,380),provider:'DuckDuckGo'})
+   }
+   return items
+ }
+ async function read(url){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9500)
+   try{
+     const headers=typeof window==='undefined'?{'User-Agent':agent}:{}
+     const response=await fetch(url,{headers,signal:controller.signal,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'})
+     if(response.status!==200)throw Error('Penyedia tidak tersedia')
+     const decoder=new TextDecoder()
+     let bytes=0,html=''
+     const reader=response.body.getReader()
+     while(true){
+       const {done,value}=await reader.read()
+       if(done)break
+       bytes+=value.length
+       if(bytes>1500000){controller.abort();throw Error('Respons terlalu besar')}
+       html+=decoder.decode(value,{stream:true})
+     }
+     return html+decoder.decode()
+   }finally{clearTimeout(timer)}
+ }
+ async function wiki(q){
+   const url=new URL('https://id.wikipedia.org/w/api.php')
+   const topic=q.replace(/^(?:tolong )?(?:cari(?:kan)? (?:info(?:rmasi)? (?:tentang )?)?|apa itu |siapa itu |siapakah |jelaskan (?:tentang )?)/i,'').replace(/\?+$/,'')||q
+   url.search=new URLSearchParams({origin:'*',format:'json',action:'query',generator:'search',gsrsearch:topic,gsrlimit:'3',prop:'extracts',exintro:'1',explaintext:'1',exlimit:'3',formatversion:'2'})
+   const json=JSON.parse(await read(url))
+   if(json.error)throw Error('Wikipedia tidak tersedia')
+   return (json.query?.pages||[]).sort((a,b)=>a.index-b.index).filter(p=>p.extract?.trim()&&p.pageid>0).map(p=>({
+     title:p.title,url:'https://id.wikipedia.org/?curid='+Number(p.pageid),provider:'Wikipedia Indonesia · CC BY-SA',
+     snippet:p.extract.trim().replace(/\s+/g,' ').slice(0,450)+(p.extract.length>450?'…':'')
+   }))
+ }
+ function ranked(q,entries){
+   const tokens=s=>s.toLowerCase().match(/[a-z0-9]+/g)||[]
+   const skip=new Set('apa itu yang adalah siapa kapan berapa di ke dari dengan dan bagaimana mengapa kenapa dimana mana tolong jelaskan carikan cari informasi tentang ini terbaru saat hari sekarang berita dong ya apakah berapakah siapakah'.split(' '))
+   const keys=[...new Set(tokens(q).filter(k=>!skip.has(k)))]
+   function relevance(text){
+     const set=new Set(tokens(text))
+     return keys.filter(k=>set.has(k)).length
+   }
+   const sorted=entries.map(e=>({...e,match:relevance(e.title+' '+e.snippet),direct:relevance(e.title)}))
+     .filter(e=>!keys.length||e.match>0)
+     .sort((a,b)=>b.match-a.match||b.direct-a.direct)
+   if(!sorted.length)return []
+   return sorted.filter(e=>e.match>=Math.max(0,sorted[0].match-1)&&
+     (sorted[0].direct<2||e.direct>0||e.match===keys.length))
+     .map(({title,url,snippet,provider})=>({title,url,snippet,provider}))
+ }
+ function quote(q,sources){
+   const first=sources[0]
+   const chunks=first.snippet.split(/(?<=[.!?])\s+/)
+   const terms=q.toLowerCase().split(/[^a-z0-9]+/).filter(k=>k.length>3)
+   const grade=t=>terms.reduce((n,k)=>n+(t.toLowerCase().includes(k)?(first.title.toLowerCase().includes(k)?1:3):0),0)
+   const sentence=chunks.filter(t=>t.length>=24&&!t.endsWith('…')).sort((a,b)=>grade(b)-grade(a))[0]||first.snippet
+   return sentence.length>300?sentence.slice(0,297)+'…':sentence
+ }
+ async function search(text,wide=false){
+   const q=query(text)
+   const jobs=[wiki(q)]
+   if(wide)jobs.push(read('https://html.duckduckgo.com/html/?q='+encodeURIComponent(q)).then(parseResults))
+   const replies=await Promise.allSettled(jobs)
+   const [encyclopedia=[],web=[]]=replies.map(r=>ranked(q,r.value||[]))
+   const fresh=/\b(terbaru|terkini|hari ini|sekarang|berita|harga|cuaca|skor|kemarin|besok)\b/i.test(q)
+   const matches=web.filter(x=>!encyclopedia.length||!new URL(x.url).hostname.endsWith('.wikipedia.org'))
+   const sources=(fresh?matches.concat(encyclopedia):encyclopedia.slice(0,1).concat(matches,encyclopedia.slice(1))).slice(0,4)
+   if(!sources.length)throw Error(replies.some(r=>r.status==='rejected')?'Pencarian gagal. Periksa koneksi lalu coba lagi.':'Tidak ada hasil. Coba kata kunci yang lebih singkat.')
+   const note=[wide&&!web.length?'Hasil web umum tidak tersedia. Hanya Wikipedia yang berhasil dimuat.':'',fresh?'Periksa tanggal pada sumber. Cuplikan ini belum tentu terbaru.':''].filter(Boolean).join(' ')
+   return {answer:quote(q,sources),sources,note,retrieved_at:new Date().toISOString()}
+ }
+ return {query,search,parseResults,safeLink,ranked,quote}
+})()
+if(typeof module!=='undefined'&&module.exports)module.exports=fadWeb

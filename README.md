@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.7.1
+# Fadhips AI 1.8
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -29,7 +29,23 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Asisten lokal 1.7.1
+## Cari internet · 1.8
+
+Chat biasa tetap lokal. Ketik `/cari Gunung Bromo` untuk satu pencarian atau pilih **Cari internet** dari menu mode. Jika asisten belum tahu, tombol **Siapkan pencarian internet** hanya mengisi kolom. Periksa teks lalu tekan Kirim. Kembali ke **Asisten lokal** untuk berhenti mencari.
+
+| Cara membuka | Pencarian yang tersedia |
+|---|---|
+| demo/Fadhips.html langsung | Wikipedia Indonesia melalui API publik, tergantung izin jaringan browser |
+| `bash Mulai.sh --ringan` lalu http://127.0.0.1:8787/ | Wikipedia Indonesia dan cuplikan web umum dari halaman hasil DuckDuckGo |
+| API lokal | [POST /v1/search atau perintah /cari](docs/API.md#pencarian-internet) |
+
+Fitur ini memilih satu kutipan dari sumber pertama dan menampilkan hingga empat tautan beserta waktu pengambilan. Periksa sumber, khususnya tanggal terbit. Kutipan dapat keliru atau kedaluwarsa. Waktu pengambilan bukan tanggal publikasi. Halaman tujuan tidak diunduh secara otomatis. Pencarian umum dapat dibatasi oleh penyedia atau berhenti berfungsi jika struktur halaman berubah.
+
+Hanya teks pencarian yang dikirim ke penyedia, tanpa riwayat atau API key lokal. Penyedia dapat melihat alamat IP dan metadata permintaan. Hindari memasukkan data pribadi. Cuplikan Wikipedia ditampilkan dengan atribusi dan [lisensi CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Pencarian tidak melatih ulang model. SD-Turbo tidak diperlukan.
+
+## Asisten lokal dan sapaan
+
+Lihat [tinjauan tiga dataset Indonesia](training/DATASET-17.md) untuk rencana pelatihan selanjutnya.
 
 Sapaan seperti “hallo”, “hallooo 👋” dan “hai kak” dikenali di awal pesan. Coba “hallo, kamu bisa apa?” untuk langsung menanyakan kemampuan asisten.
 
@@ -37,7 +53,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Offline · 1.7.1** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Offline · 1.8** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
@@ -184,6 +200,6 @@ Filter lokal memeriksa kategori dan kata kunci prompt gambar. Filter bisa salah 
 - [server.js](server.js) menangani HTTP, autentikasi Bearer, dan validasi pesan.
 - [model/](model/) berisi bobot serta kosakata untuk inferensi lokal.
 - [training/](training/) berisi data, kode latihan PyTorch, dan contoh jawaban yang salah.
-- [test.js](test.js) menguji dua profil terpisah, rotasi kunci, dan respons API. Jalankan dengan `node --test test.js`.
+- [test.js](test.js) menguji dua profil terpisah, rotasi kunci, dan respons API. Jalankan dengan `node --test test.js web.test.js`.
 
 Dikembangkan oleh [Fadhips](https://github.com/Fadhips) untuk belajar cara kerja AI lewat eksperimen yang bisa diulang di laptop.

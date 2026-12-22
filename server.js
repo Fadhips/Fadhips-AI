@@ -1,4 +1,5 @@
 'use strict'
+const web = require('./web')
 const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -54,7 +55,7 @@ function send(res,status,value){
 function fail(res,status,message){
   send(res,status,{error:{message,type:status===401?'authentication_error':status>=500?'server_error':'invalid_request_error',code:status}})
 }
-function complete(data,res){
+async function complete(data,res){
   if(!data||typeof data!=='object'||Array.isArray(data))return fail(res,400,'Kirim objek JSON.')
   const {model,messages}=data
   if(!models.includes(model))return fail(res,400,'Gunakan model fadhips atau fadhips-raw.')
@@ -75,6 +76,21 @@ function complete(data,res){
   }
   const q=clean(messages.at(-1).content)
   const raw=model==='fadhips-raw'
+  const command=messages.at(-1).content.trim().match(/^\/cari(?:\s+|$)([\s\S]*)/i)
+  if(!raw&&command){
+    const sources=await lookup(command[1],res)
+    if(!sources)return
+    const content=['“'+sources.answer+'” [1]',sources.note,...sources.sources.map((s,i)=>'['+(i+1)+'] '+s.title+'\n'+s.url)].filter(Boolean).join('\n\n')
+    const meta={id:'chatcmpl-'+crypto.randomUUID(),created:Math.floor(Date.now()/1000),model,fadhips_source:'Internet',...sources}
+    if(data.stream){
+      res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-store'})
+      const chunk={...meta,object:'chat.completion.chunk',choices:[{index:0,delta:{role:'assistant',content},finish_reason:null}]}
+      res.write('data: '+JSON.stringify(chunk)+'\n\n')
+      chunk.choices=[{index:0,delta:{},finish_reason:'stop'}]
+      return res.end('data: '+JSON.stringify(chunk)+'\n\ndata: [DONE]\n\n')
+    }
+    return send(res,200,{...meta,object:'chat.completion',choices:[{index:0,message:{role:'assistant',content},finish_reason:'stop'}]})
+  }
   const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,12)
   const meta={id:'chatcmpl-'+crypto.randomUUID(),created:Math.floor(Date.now()/1000),model}
   if(data.stream){
@@ -95,11 +111,29 @@ function complete(data,res){
   send(res,200,{...meta,object:'chat.completion',
     choices:[{index:0,message:{role:'assistant',content},finish_reason:'stop'}],fadhips_source:source})
 }
+let activeSearches=0
+async function lookup(input,res){
+  let query
+  try{query=web.query(input)}catch(e){fail(res,400,e.message);return}
+  if(activeSearches>=3){fail(res,429,'Tunggu pencarian sebelumnya selesai.');return}
+  activeSearches++
+  try{return await web.search(query,true)}
+  catch(e){fail(res,502,e.message)}
+  finally{activeSearches--}
+}
 async function handle(req,res){
-  if(!auth(req.headers.authorization))return fail(res,401,'API key tidak ada atau tidak valid.')
+  const address=host+':'+req.socket.localPort
+  const local=req.headers.host===address
+  if(local&&req.method==='GET'&&req.url==='/'){
+    const page=fs.readFileSync(path.join(__dirname,'demo/Fadhips.html'),'utf8')
+    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'})
+    return res.end(page.replace('data-local="no"','data-local="yes"'))
+  }
+  const browser=local&&req.url==='/v1/search'&&req.headers.origin==='http://'+address&&req.headers['x-fadhips']==='search'
+  if(!browser&&!auth(req.headers.authorization))return fail(res,401,'API key tidak ada atau tidak valid.')
   if(req.url==='/v1/models' && req.method==='GET')
     return send(res,200,{object:'list',data:[...models,"fadhips-pixel","fadhips-diffusion",...(adultEnabled?["fadhips-editorial"]:[])].map(id=>({id,object:'model',created:0,owned_by:'fadhips'}))})
-  if(req.url!==route&&req.url!==imageRoute)return fail(res,404,'Endpoint tidak ditemukan.')
+  if(req.url!==route&&req.url!==imageRoute&&req.url!=='/v1/search')return fail(res,404,'Endpoint tidak ditemukan.')
   if(req.method!=='POST')return fail(res,405,'Gunakan POST.')
   if(req.headers['content-type']?.split(';')[0].trim().toLowerCase()!=='application/json')
     return fail(res,415,'Gunakan Content-Type application/json.')
@@ -112,6 +146,11 @@ async function handle(req,res){
   let data
   try{ data=JSON.parse(Buffer.concat(parts).toString('utf8')) }
   catch{return fail(res,400,'JSON tidak valid.')}
+  if(req.url==='/v1/search'){
+    const hits=await lookup(data?.query,res)
+    if(hits)send(res,200,hits)
+    return
+  }
   if(req.url===imageRoute){
     if(!data || typeof data.prompt!=='string' || !data.prompt.trim() || data.prompt.length>360 ||
        (data.model!==undefined&&!['fadhips-pixel','fadhips-diffusion','fadhips-editorial'].includes(data.model)) ||
@@ -142,7 +181,7 @@ async function handle(req,res){
     return send(res,200,{created:Math.floor(Date.now()/1000),model:frame.info.engine,nsfw:false,seed,size,
       data:[{b64_json:png(frame.pixels,parseInt(size,10)).toString('base64')}],details:frame.info})
   }
-  complete(data,res)
+  await complete(data,res)
 }
 function main(){
   const cmd=process.argv[2]||'start'
@@ -158,6 +197,12 @@ function main(){
   server.listen(port,host,()=>{
     const base='http://'+host+':'+server.address().port
     console.log('Fadhips AI aktif\nBase URL  '+base+'/v1\nEndpoint  '+base+route+'\nGambar    '+base+imageRoute)
+    console.log('Chat + pencarian web  '+base+'/')
+    if(process.env.FADHIPS_BROWSER==='1'){
+      const open=require('node:child_process').spawn('xdg-open',[base+'/'],{stdio:'ignore',detached:true})
+      open.on('error',()=>console.log('Buka '+base+'/ di browser.'))
+      open.unref()
+    }
     if(first && process.stdout.isTTY) console.log('Kunci baru (rahasia)  '+key)
     console.log('Lokasi kunci  '+file+'\nLihat kunci dengan node server.js key di terminal kedua. Ctrl+C untuk berhenti.')
   })

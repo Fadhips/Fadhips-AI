@@ -23,6 +23,11 @@ test('Instalasi mandiri, autentikasi, jawaban, rotasi dan validasi',async t=>{
   const question=(content,model='fadhips')=>({model,messages:[{role:'user',content}]})
   assert.equal((await fetch(base+'/models')).status,401)
   assert.equal((await list(other)).status,401)
+  const search=h=>fetch(base+'/search',{method:'POST',headers:h,body:JSON.stringify({query:''})})
+  assert.equal((await search(headers(other))).status,401)
+  assert.equal((await search(headers(key))).status,400)
+  assert.equal((await search({'Content-Type':'application/json','X-Fadhips':'search',Origin:'https://example.org'})).status,401)
+  assert.equal((await ask(question('/cari'))).status,400)
   assert.equal((await (await list(key)).json()).data.length,4)
   for(const [data,match] of [[question('siapa kamu','fadhips-raw'),/Fadhips/],[question('berapa 11 kali 9'),/99/],
     [{model:'fadhips',messages:[{role:'user',content:'namaku Fadhil'},{role:'assistant',content:'Halo'},{role:'user',content:'siapa namaku?'}]},/Fadhil/]]){

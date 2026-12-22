@@ -14,4 +14,6 @@ for a,b in [('const [terms,...encoded]','const clean='),('const examples=', 'mod
     chunk=chunk.replace('generate(q,onChunk)','generate(q)')
     end='const $=s=>document.querySelector(s),side' if b=='const clean=' else 'function select(c)'
     s=s.replace(section(s,a,end),chunk)
+start=s.index('// BEGIN WEB\n')+len('// BEGIN WEB\n')
+s=s[:start]+(root/'web.js').read_text()+s[s.index('// END WEB',start):]
 p.write_text(s)

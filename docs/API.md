@@ -1,4 +1,4 @@
-# Fadhips AI 1.7.1
+# Fadhips AI 1.8
 
 Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
@@ -18,7 +18,7 @@ Saat pertama kali berjalan secara interaktif, server menampilkan alamat lokal da
 node server.js key
 ```
 
-Untuk uji cepat dengan Python 3, jalankan python3 contoh.py. Contoh membaca kunci dari file lokal dan hanya mengirim pertanyaan ke alamat loopback. Untuk menjalankan pengujian otomatis gunakan node --test test.js. Proses tes memakai direktori dan port sementara sendiri.
+Untuk uji cepat dengan Python 3, jalankan python3 contoh.py. Contoh membaca kunci dari file lokal dan hanya mengirim pertanyaan ke alamat loopback. Untuk menjalankan pengujian otomatis gunakan node --test test.js web.test.js. Proses tes memakai direktori dan port sementara sendiri.
 
 ## Konfigurasi aplikasi klien
 
@@ -119,3 +119,18 @@ Untuk pertanyaan lanjutan dalam mode fadhips, kirim pesan sebelumnya dalam messa
 ## Pengenal maksud 1.6
 
 Model fadhips dapat mengirim fadhips_source seperti `MASSIVE · general_joke` jika hasil klasifikasi mendukung pemilihan respons. Klien tetap memakai endpoint dan kunci yang sama. Untuk mencoba daftar sementara, kirim “tambah apel ke daftar belanja”, lalu sertakan riwayat dan pesan “lihat daftar belanja”. Daftar dihitung dari 12 pesan pengguna terkini tanpa penyimpanan terpisah. Model fadhips-raw tetap memakai Transformer murni.
+
+## Pencarian internet
+
+Kirim POST ke `/v1/search` menggunakan kunci API lokal dan query 1–250 karakter. Contoh dari direktori proyek saat server berjalan di port bawaan.
+
+```bash
+curl -sS http://127.0.0.1:8787/v1/search \
+  -H "Authorization: Bearer $(node server.js key)" \
+  -H "Content-Type: application/json" \
+  -d '{"query":"Gunung Bromo"}'
+```
+
+Jawaban berisi answer (kutipan dari sumber pertama), sources (title, url, snippet, provider), note dan retrieved_at dalam UTC. Perintah `/cari Gunung Bromo` pada pesan pengguna terakhir di `/v1/chat/completions` untuk model fadhips juga didukung. Hanya query yang dikirim keluar. Streaming mengirim satu blok jawaban setelah hasil tersedia.
+
+Server membatasi tiga pencarian bersamaan. HTTP 400 menunjukkan masukan tidak valid, 429 berarti sibuk, dan 502 menunjukkan tidak ada sumber yang dapat digunakan. Jika satu penyedia gagal, sumber lain tetap dapat tampil. Perintah /cari tidak aktif pada fadhips-raw.
