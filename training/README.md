@@ -90,3 +90,7 @@ npm test
 Data parafrasa.txt memuat contoh lokal untuk 11 maksud serta kelas lain. Latihan memakai 1.119 variasi unik termasuk kombinasi sapaan dan partikel, dengan LinearSVC dan fitur TF-IDF dari latih_intent.py. Skrip tidak mengunduh dataset, tidak memakai riwayat pengguna dan tidak mengubah Transformer. Bobot kelas dipadatkan ke int8. Pencocokan mempertimbangkan skor, jarak ke kelas berikutnya, kata pendukung dan konteks. Salah ketik dicocokkan hanya ketika ada satu kandidat dekat di glosarium.
 
 Pada 43 kalimat pengembangan yang sama, versi 1.6.1 cocok dengan 13 pola keluaran dan versi 1.7 cocok dengan 43. Pengujian ini mencakup aturan, normalisasi dan klasifikasi sekaligus. Contoh dipakai selama perbaikan, jadi angka tersebut tidak mewakili akurasi umum. Uji tambahan membedakan nama pengguna dan asisten, pembuat teknologi dan penolakan humor.
+
+## UltraTerminal opsional
+
+[Instalasi dan uji Docker](ultraterminal/PETUNJUK.md) untuk memeriksa katalog secara lokal dan menjalankan contoh terisolasi.
