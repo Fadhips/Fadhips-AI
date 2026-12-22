@@ -13,4 +13,5 @@ if [ ! -e .venv/.lengkap ]; then
  touch .venv/.lengkap
 fi
 python unduh.py
+if [[ ${1:-} == --siapkan ]]; then exit 0; fi
 exec python server.py

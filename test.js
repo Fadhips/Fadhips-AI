@@ -30,6 +30,19 @@ test('Instalasi mandiri, autentikasi, jawaban, rotasi dan validasi',async t=>{
       assert.equal(response.status,200)
       assert.match((await response.json()).choices[0].message.content,match)
   }
+  for (const [start,next,expected] of [
+    ['jelasin GitHub dong','kasih contohnya dong',/Issues/],
+    ['apa sih fungsi DNS','contohnya',/example.org/],
+    ['hobiku melukis','apa hobiku',/melukis/]
+  ]){
+    const request=question(start)
+    const first=await (await ask(request)).json()
+    request.messages.push(first.choices[0].message,{role:'user',content:next})
+    const follow=await (await ask(request)).json()
+    assert.match(follow.choices[0].message.content,expected)
+  }
+  const isolated=await (await ask(question('apa hobiku'))).json()
+  assert.doesNotMatch(isolated.choices[0].message.content,/melukis/)
   assert.equal((await ask({})).status,400)
   assert.equal((await ask({...question('halo'),stream:1})).status,400)
   for(const model of ['fadhips','fadhips-raw']){

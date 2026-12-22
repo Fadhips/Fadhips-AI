@@ -1,15 +1,41 @@
 ![Fadhips AI — AI berbahasa Indonesia di laptopmu](docs/banner.png)
 
 <p align="center">
-  <a href="https://github.com/Fadhips/Fadhips-AI/raw/refs/heads/main/demo/Fadhips.html"><strong>Unduh demo offline</strong></a> ·
+  <a href="demo/Fadhips.html"><strong>Unduh demo offline</strong></a> ·
   <a href="#jalankan-api-lokal">Jalankan API</a> ·
   <a href="docs/API.md">Referensi API</a> ·
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.4
+# Fadhips AI 1.5
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
+
+## Pilih instalasi di Linux Mint
+
+Ekstrak paket. Dari direktori utama yang berisi server.js, jalankan perintah berikut.
+
+```bash
+bash Mulai.sh
+```
+
+| Pilihan | Fitur | Kebutuhan |
+|---|---|---|
+| **1 · Ringan** atau Enter | Chat, API, Pixel, Diffusion | Node.js 18+ untuk API. Tidak mengunduh model foto atau memasang Python. |
+| **2 · Lengkap** | Semua fitur ringan dan studio SD-Turbo | Node.js 18+, Python 3.12, venv dan internet saat pemasangan awal. Siapkan sekitar 7 GB ruang kosong. |
+| **0 · Keluar** | Membatalkan sebelum pemasangan | Tidak ada perubahan |
+
+Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan` atau `bash Mulai.sh --lengkap`. Setelah mencoba mode lengkap, memilih mode ringan tidak menjalankan studio foto. Bobot tetap tersimpan di disk. Jika persiapan foto gagal, peluncur mencoba mode ringan. Tekan Ctrl+C untuk berhenti. Gunakan `FADHIPS_BROWSER=0 bash Mulai.sh` jika tidak ingin membuka browser otomatis.
+
+Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
+
+## Asisten lokal 1.5
+
+- Tanyakan “Apa itu GitHub?” lalu “Kasih contohnya dong”. Coba juga “Apa itu RAM?” lalu “Bedanya sama SSD?”.
+- Hitung “12,5% dari 80”, “2 jam berapa menit” atau “median dari 1 3 5 9”.
+- Coba “Hobiku melukis” lalu “Apa hobiku?”. Memori memeriksa hingga 12 pertanyaan terbaru di chat aktif. Klien API perlu menyertakan riwayatnya. Hindari menuliskan data sensitif.
+- Pengenal topik baru dilatih dari nol pada 6.862 contoh klasifikasi, termasuk variasi sintetis. Glosarium bertambah dari 84 menjadi 144 topik. Jawaban memadukan pengenal topik, materi lokal, contoh dan aturan percakapan. Bobot Transformer murni tetap sama.
+- Uji Asisten lokal mencakup [25 skenario fitur](training/uji_chat.cjs) dan 78 pertanyaan lama. Semua lolos setelah penyesuaian. Kasus ini digunakan selama pengembangan, sehingga hasilnya tidak mengukur akurasi pada pertanyaan bebas. Pertanyaan kompleks atau di luar materi masih bisa salah dipahami.
 
 ## Fadhips Foto
 
@@ -17,7 +43,7 @@ Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [D
 
 Tulis deskripsi atau pilih hingga lima gambar. Foto utama memandu komposisi. Foto lain memengaruhi warna dan kontras. Lihat [contoh asli](foto/contoh/mobil.png) dan [variasinya](foto/contoh/variasi.png) untuk membandingkan hasil.
 
-Dari direktori utama repositori di Linux Mint 22.2, jalankan perintah berikut dengan Python 3.12 dan venv tersedia.
+Pilihan 2 menjalankan studio bersama API chat. Untuk membuka studio saja, gunakan perintah berikut dari direktori utama.
 
 ```bash
 bash foto/Mulai.sh
@@ -64,7 +90,7 @@ Model bahasa Fadhips AI dilatih dari bobot acak untuk belajar AI dalam bahasa In
 
 ## Coba dalam satu menit
 
-1. [Unduh Fadhips.html](https://github.com/Fadhips/Fadhips-AI/raw/refs/heads/main/demo/Fadhips.html) dan buka file yang sudah tersimpan di Firefox atau Chrome. Tidak perlu memasang Python atau Node.js.
+1. [Unduh Fadhips.html](demo/Fadhips.html) dan buka file yang sudah tersimpan di Firefox atau Chrome. Tidak perlu memasang Python atau Node.js.
 2. Di **Asisten lokal**, ketik `Apa itu fungsi?` kemudian `Contohnya?`. Perhatikan sumber jawaban yang muncul di sebelah nama Fadhips.
 3. Pilih **Transformer murni**, ulangi pertanyaan pertama, lalu buka rincian token. Coba ubah susunan katanya dan amati hasilnya.
 
@@ -100,7 +126,7 @@ Teks di `choices[0].message.content` akan berisi **“Python adalah bahasa pemro
 
 | Pilihan | Cara menjawab | Cocok untuk |
 |---|---|---|
-| `fadhips` | Memadukan model bahasa, pengenal topik, glosarium 84 topik, kalkulator, dan aturan konteks | Pertanyaan dasar AI, komputer, serta contoh kode Python |
+| `fadhips` | Memadukan model bahasa, pengenal topik, glosarium 144 topik, kalkulator, dan aturan konteks | Pertanyaan dasar AI, komputer, serta contoh kode Python |
 | `fadhips-raw` | Memprediksi token berikutnya dari pesan terakhir dengan Transformer | Mengamati kemampuan dan kesalahan model secara langsung |
 
 Server mendukung sebagian format Chat Completions OpenAI. Gunakan `GET /v1/models` untuk daftar model dan `POST /v1/chat/completions` untuk chat teks dengan JSON atau streaming SSE. Riwayat dikirim oleh klien pada setiap permintaan. Server hanya mendengarkan di `127.0.0.1`.

@@ -5,7 +5,13 @@ from pathlib import Path
 torch.set_num_threads(1)
 torch.manual_seed(17)
 rng=random.Random(17)
-data=dict(s.split('|',1) for s in Path('data.txt').read_text().splitlines())
+root=Path(__file__).resolve().parent
+data=dict(s.split('|',1) for s in (root/'data.txt').read_text().splitlines())
+materi={}
+for line in (root/'materi.txt').read_text().splitlines():
+    key,desc,example=line.split('|')
+    materi[key]=[desc,example.replace(r'\n','\n')]
+    data['apa itu '+key]=desc
 keys=sorted(q[8:] for q in data if q.startswith('apa itu '))
 labels={data['apa itu '+k]:i for i,k in enumerate(keys)}
 
@@ -20,8 +26,8 @@ def features(s):
 train=[(q,labels[a]) for q,a in data.items() if a in labels]
 for i,k in enumerate(keys):
     train.append((k,i))
-    for _ in range(28):
-        before=rng.choice(['maksud dari','tolong bahas','saya bingung soal','berikan definisi','definisi','ceritakan','sederhananya','apakah','kasih penjelasan','sebenarnya','pengertian dari','penjelasan singkat',''])
+    for _ in range(45):
+        before=rng.choice(['jelasin dong','aku pengen ngerti','gimana sih','maksud dari','tolong bahas','saya bingung soal','berikan definisi','definisi','ceritakan','sederhananya','apakah','kasih penjelasan','sebenarnya','pengertian dari','penjelasan singkat',''])
         after=rng.choice(['itu maksudnya apa','itu bagaimana','di komputer','itu untuk apa','itu artinya apa','dalam bahasa sederhana','untuk pemula','secara sederhana','dalam pemrograman','itu gimana','apa artinya'])
         train.append((' '.join([before,k,after]).strip(),i))
 train=sorted(set(train))
@@ -39,7 +45,9 @@ for epoch in range(20):
         opt.step()
 print(len(keys),len(train),sum(p.numel() for p in net.parameters()),int((net(x).argmax(1)==y).sum()))
 for file in ('uji.txt','uji_bebas.txt'):
-    assert not set(q for q,_ in train)&{l.split('|')[0] for l in Path(file).read_text().splitlines()}
+    assert not set(q for q,_ in train)&{l.split('|')[0] for l in (root/file).read_text().splitlines()}
 def pack(p):
     return base64.b64encode(p.detach().numpy().astype('<f4').tobytes()).decode()
-Path('topik.json').write_text(json.dumps([keys,*map(pack,net.parameters())]))
+(root.parent/'model/topik.json').write_text(json.dumps([keys,*map(pack,net.parameters())]))
+
+(root.parent/'model/materi.json').write_text(json.dumps(materi,ensure_ascii=False,indent=2))

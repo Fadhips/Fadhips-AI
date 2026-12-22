@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const os = require('node:os')
 const crypto = require('node:crypto')
-const {clean, answer, topics} = require('./engine')
+const {clean, answer, subjects} = require('./engine')
 
 const dir = path.resolve(process.env.FADHIPS_HOME || path.join(os.homedir(), '.config', 'fadhips-ai'))
 const port = Number(process.env.FADHIPS_PORT || 8787)
@@ -69,7 +69,7 @@ function complete(data,res){
   for(const m of messages.slice(0,-1)){
     if(m.role==='user'){
       const q=clean(m.content)
-      const topic=topics.find(t=>q===t||q.endsWith(' '+t))
+      const topic=subjects(q).at(-1)
       history.unshift({q,topic})
     } else if(history.length) history[0].answer=m.content
   }

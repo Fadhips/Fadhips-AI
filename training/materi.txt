@@ -1,0 +1,60 @@
+github|GitHub adalah layanan untuk menyimpan proyek Git dan meninjau perubahan bersama.|Di GitHub, buka tab Issues untuk melaporkan bug beserta langkah mengulanginya.
+repositori|Repositori menyimpan berkas proyek beserta riwayat perubahannya.|git init proyek-belajar
+commit|Commit merekam satu perubahan atau sekumpulan perubahan dalam riwayat Git.|git commit -m "Tambah panduan"
+branch|Branch adalah penunjuk ke satu jalur riwayat Git. Kamu bisa mencoba fitur tanpa mengubah cabang utama.|git switch -c fitur-chat
+docker|Docker menjalankan aplikasi dalam kontainer dengan dependensi yang ditentukan proyek.|docker run --rm hello-world
+localhost|Localhost adalah nama yang menunjuk kembali ke komputer yang sedang kamu gunakan.|Buka http://127.0.0.1:8790/ saat server Fadhips Foto aktif.
+server|Server adalah program atau perangkat yang melayani permintaan klien.|Server Fadhips menerima pesan dari aplikasi dan mengembalikan jawaban JSON.
+endpoint|Endpoint adalah alamat layanan API untuk operasi tertentu.|POST http://127.0.0.1:8787/v1/chat/completions
+api key|API key adalah kunci untuk mengakses layanan. Simpan secara pribadi dan jangan tempelkan di chat.|Untuk Fadhips, jalankan node server.js key di terminal pribadi.
+http|HTTP adalah aturan pertukaran permintaan dan respons antara klien dan server.|Browser mengirim GET / untuk meminta halaman utama.
+https|HTTPS melindungi lalu lintas HTTP dengan TLS sehingga orang di jaringan lebih sulit membaca atau mengubah isinya.|Alamat https://github.com menggunakan HTTPS.
+dns|DNS membantu menerjemahkan nama domain ke informasi seperti alamat IP.|Saat membuka example.org, perangkat dapat meminta alamat IP lewat DNS.
+ip address|Alamat IP mengidentifikasi antarmuka perangkat dalam jaringan IP.|127.0.0.1 adalah alamat loopback IPv4.
+wifi|Wi-Fi menghubungkan perangkat ke jaringan lokal lewat gelombang radio.|Laptop bisa tersambung ke Wi-Fi walau koneksi internet router terputus.
+internet|Internet adalah jaringan global yang menghubungkan banyak jaringan komputer.|Mengunduh bobot SD-Turbo dari Hugging Face memerlukan koneksi internet.
+hdd|HDD menyimpan data pada piringan magnetik yang berputar.|HDD eksternal bisa dipakai untuk mencadangkan koleksi foto.
+vram|VRAM adalah memori untuk data grafis atau perhitungan GPU. GPU terintegrasi biasanya berbagi RAM sistem.|Tekstur game dan bobot model yang dijalankan di GPU memakai memori grafis.
+linux mint|Linux Mint adalah distribusi Linux untuk komputer desktop.|Di terminal Mint, gunakan cat /etc/os-release untuk melihat versi sistem.
+bash|Bash membaca perintah terminal dan menjalankan skrip shell.|bash Mulai.sh --ringan
+node.js|Node.js menjalankan JavaScript di luar browser, misalnya untuk membuat server.|node --version
+npm|npm mengelola paket JavaScript dan menjalankan skrip proyek.|npm test
+typescript|TypeScript menambahkan pemeriksaan tipe pada JavaScript sebelum program dijalankan.|let umur: number = 20
+array|Array menyimpan elemen yang bisa diakses berdasarkan indeks.|const buah = ["apel", "pir"]; console.log(buah[0])
+if else|If memilih blok kode saat kondisi benar. Else dijalankan saat kondisi salah.|nilai = 80\nprint("lulus" if nilai >= 75 else "latihan lagi")
+regex|Regex adalah pola untuk mencari bagian teks tertentu.|Pola [0-9]+ cocok dengan 42 dalam teks “umur 42”.
+framework|Framework menyediakan struktur dan komponen dasar untuk membuat aplikasi.|Django membantu membuat aplikasi web dengan Python.
+library|Library adalah kumpulan kode siap pakai yang bisa dipanggil program.|import math\nprint(math.sqrt(81))
+frontend|Frontend adalah bagian aplikasi yang dilihat dan digunakan langsung oleh pengguna.|Kolom pesan dan tombol kirim Fadhips adalah bagian frontend.
+backend|Backend menerima permintaan, memproses data dan mengirim hasil ke klien.|Server Python Fadhips Foto menjalankan model lalu mengirim gambar.
+ui|UI adalah tampilan dan kontrol yang dipakai untuk berinteraksi dengan aplikasi.|Tombol Unduh PNG merupakan bagian dari UI.
+ux|UX adalah pengalaman pengguna saat menyelesaikan tugas dengan produk.|Menampilkan ukuran unduhan sebelum instalasi membantu pengguna memutuskan pilihan.
+sd turbo|SD-Turbo adalah model pralatih dari Stability AI untuk membuat gambar dalam sedikit langkah.|Di Fadhips Foto, coba prompt “a coffee cup on a wooden table”.
+diffusion|Model diffusion belajar mengurangi derau secara bertahap untuk membentuk gambar.|Fadhips Diffusion membuat siluet 32 × 32 dari derau.
+pretrained|Model pretrained sudah memiliki bobot hasil pelatihan sebelumnya.|Fadhips Foto memakai SD-Turbo yang sudah dilatih Stability AI.
+fine tuning|Fine-tuning melanjutkan pelatihan model yang sudah ada dengan data yang lebih spesifik.|Model bahasa bisa dilatih lanjut dengan contoh dialog layanan pelanggan.
+rag|RAG mengambil potongan dokumen yang relevan untuk membantu model menyusun jawaban.|Asisten kampus bisa mencari jadwal di dokumen akademik sebelum menjawab.
+ollama|Ollama adalah alat untuk menjalankan model bahasa yang didukung secara lokal.|Jika sudah terpasang, jalankan ollama list untuk melihat model lokal.
+hugging face|Hugging Face menyediakan layanan berbagi model, dataset dan aplikasi pembelajaran mesin.|Model stabilityai/sd-turbo tersedia di Hugging Face.
+kuantisasi|Kuantisasi mewakili angka model dengan presisi yang lebih rendah untuk menghemat ruang.|Bobot 8 bit membutuhkan sekitar separuh ruang bobot 16 bit sebelum metadata.
+halusinasi|Halusinasi AI terjadi ketika model menghasilkan informasi yang terdengar meyakinkan tetapi keliru atau tanpa dasar.|Model bisa mengarang judul buku. Periksa katalog penerbit untuk memastikannya.
+fotosintesis|Fotosintesis adalah proses memakai energi cahaya untuk membuat gula dari air dan karbon dioksida. Pada tumbuhan, proses ini juga melepaskan oksigen.|Daun tanaman tomat menerima cahaya matahari dan menghasilkan gula untuk pertumbuhan.
+gravitasi|Gravitasi adalah gaya tarik antara benda yang memiliki massa.|Bola yang dilepas dari tangan jatuh ke tanah karena tarikan Bumi.
+ekosistem|Ekosistem mencakup makhluk hidup dan lingkungan fisik yang saling berinteraksi.|Di kolam, ikan, tumbuhan air, cahaya dan air membentuk ekosistem.
+evaporasi|Evaporasi atau penguapan terjadi saat cairan berubah menjadi gas dari permukaannya.|Pakaian basah mengering karena airnya menguap.
+kondensasi|Kondensasi adalah perubahan wujud gas menjadi cairan.|Uap air di udara membentuk tetesan di luar gelas dingin.
+energi|Energi adalah kemampuan untuk melakukan kerja atau menyebabkan perubahan.|Lampu mengubah energi listrik menjadi cahaya dan panas.
+atom|Atom adalah unit terkecil unsur yang masih membawa identitas kimia unsur itu.|Satu molekul air terdiri atas dua atom hidrogen dan satu atom oksigen.
+planet|Planet dalam Tata Surya mengorbit Matahari, berbentuk hampir bulat dan mendominasi lingkungan orbitnya.|Bumi dan Mars adalah planet.
+rotasi|Rotasi adalah gerak berputar pada suatu sumbu.|Rotasi Bumi menyebabkan pergantian siang dan malam.
+revolusi bumi|Revolusi Bumi adalah gerakan Bumi mengelilingi Matahari selama sekitar satu tahun.|Selama satu tahun Bumi menyelesaikan satu orbit mengelilingi Matahari.
+pecahan|Pecahan menyatakan perbandingan pembilang dengan penyebut yang tidak nol.|Tiga dari empat potong kue yang sama besar ditulis 3/4.
+persentase|Persentase menyatakan perbandingan terhadap seratus.|25% dari 80 sama dengan 25 dibagi 100 lalu dikali 80, hasilnya 20.
+rata rata|Rata-rata aritmetika adalah jumlah semua nilai dibagi banyaknya nilai.|Rata-rata 6, 8 dan 10 adalah 24 dibagi 3, yaitu 8.
+median|Median adalah nilai tengah setelah data diurutkan. Jika jumlahnya genap, ambil rata-rata dua nilai tengah.|Median dari 1, 3, 7, 9 adalah 5.
+modus|Modus adalah nilai yang paling sering muncul dalam data.|Modus dari 2, 3, 3, 5 adalah 3.
+inflasi|Inflasi adalah kenaikan tingkat harga barang dan jasa secara umum dari waktu ke waktu.|Jika indeks harga naik dari 100 menjadi 103 dalam setahun, inflasi tahunannya 3%.
+anggaran|Anggaran adalah rencana pemasukan dan pengeluaran untuk periode tertentu.|Dari Rp100.000, sisihkan Rp20.000 untuk tabungan dan Rp80.000 untuk kebutuhan.
+metafora|Metafora membandingkan dua hal secara langsung untuk menyampaikan makna kiasan.|“Buku adalah jendela dunia” menggambarkan buku sebagai cara melihat banyak hal.
+sinonim|Sinonim adalah kata yang memiliki makna sama atau mirip dalam konteks tertentu.|Cepat dan lekas memiliki makna yang mirip.
+antonim|Antonim adalah kata yang maknanya berlawanan dengan kata lain.|Panas dan dingin adalah antonim.

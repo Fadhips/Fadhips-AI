@@ -47,7 +47,7 @@ Perintah latih membuat ulang mini.pt dan mini.resume dari bobot acak. Untuk mela
 
 - [Log pelatihan](latihan.log) mencatat loss per batch. [Hasil PyTorch](hasil.log) memuat kesalahan pada set uji.
 - [Uji bebas](uji_bebas.txt) mencantumkan pertanyaan dan topik. [Hasil demo](hasil_bebas.json) berisi pertanyaan, keluaran Transformer, jawaban Asisten, acuan, dan penanda apakah pertanyaan muncul persis dalam latihan.
-- `python latih_topik.py` membuat topik.json untuk pengenal 84 topik. `python latih_media.py` membuat media.json untuk tiga pengklasifikasi media. Keduanya memakai data sintetis.
+- `python latih_topik.py` membuat model/topik.json dan model/materi.json untuk pengenal 144 topik. `python latih_media.py` membuat media.json untuk tiga pengklasifikasi media. Keduanya memakai data sintetis.
 - Pelatihan dasar dengan fadhips.py membuat keluaran di folder ini. API tetap membaca model/ dan demo tetap menggunakan bobot yang tertanam di HTML. Hasil dapat bervariasi menurut versi pustaka dan perangkat.
 
 ## Generator gambar v1.2
@@ -57,3 +57,18 @@ Di folder training, jalankan `python latih_gambar.py` untuk melatih ulang dan me
 Decoder berisi 586.512 parameter. Masukan mencakup delapan kelas objek dan dua nilai acak. Dua lapisan tersembunyi dengan aktivasi ReLU memprediksi tujuh label palet untuk setiap piksel sprite 32 × 32. Pelatihan memakai AdamW dan cross entropy selama 20 epoch pada 3.200 contoh sintetis dari pembuat bentuk di latih_gambar.py. Bobot dikemas dengan kuantisasi int8 per tensor.
 
 Pada 400 contoh tambahan dari generator sintetis yang sama, kecocokan piksel objek setelah kuantisasi sekitar 99,3%. Motif dasar berulang. Pengujian ini mengukur kemampuan meniru pola pembuat bentuk, bukan pemahaman bebas atas gambar atau teks. Komposisi latar, pemetaan warna dan pembacaan kata kunci dilakukan oleh pixel.js.
+
+## Asisten lokal 1.5
+
+Jalankan dari direktori utama proyek.
+
+```bash
+python training/latih_topik.py
+python training/kemas_chat.py
+node training/uji_chat.cjs
+node --test test.js
+```
+
+Skrip pertama melatih pengenal topik dari bobot acak dengan PyTorch CPU menggunakan data.txt dan 60 entri materi.txt. Setiap baris materi berisi topik, penjelasan dan contoh dipisahkan tanda |. Jaringan memakai 2.048 fitur trigram, 96 unit tersembunyi dan 144 keluaran dengan total 210.672 parameter. Pelatihan memakai 6.862 contoh berlabel termasuk variasi sintetis selama 20 epoch dengan seed 17. Skrip kedua menyelaraskan logika engine.js dan data pengenal ke HTML. Keduanya mempertahankan bobot Transformer.
+
+Pada uji fitur terarah, versi 1.4 cocok dengan 1 dari 25 pola yang diharapkan dan versi 1.5 cocok dengan 25. Pada tiga set acuan lama, kecocokan teks Asisten lokal berubah dari 35/38, 19/20 dan 20/20 menjadi 38/38, 20/20 dan 20/20. Sebagian perubahan berupa susunan kata. Ini uji regresi internal. Untuk membandingkan dengan rilis lain, berikan lokasi engine.js rilis itu sebagai argumen uji_chat.cjs.
