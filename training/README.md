@@ -94,3 +94,16 @@ Pada 43 kalimat pengembangan yang sama, versi 1.6.1 cocok dengan 13 pola keluara
 ## UltraTerminal opsional
 
 [Instalasi dan uji Docker](ultraterminal/PETUNJUK.md) untuk memeriksa katalog secara lokal dan menjalankan contoh terisolasi.
+
+## Pemeriksaan panjang dataset Opus 8.7k
+
+Unduh full_train_no_reasoning.jsonl dan full_train.jsonl dari [angrygiraffe di Hugging Face](https://huggingface.co/datasets/angrygiraffe/claude-opus-4.6-4.7-reasoning-8.7k/tree/f0330e0ca46469b3928adef18c2b55f9476d6bd3) ke folder terpisah. Pengunggah menyebut penalarannya sintetis. Keduanya merupakan variasi dari percakapan yang sama.
+
+Dari direktori utama jalankan `python training/periksa_opus.py ../Reasoning87` dengan lokasi folder data yang sesuai. Skrip memeriksa SHA-256 dan mengukur token tanpa mengeksekusi isi data. Perhitungan memakai BPE 1.12 untuk setiap pertanyaan dan jawaban ditambah tiga token kontrol. Pesan sistem serta konteks sebelumnya tidak dihitung.
+
+| Versi | Pasangan | Minimum | Median | Muat dalam 64 token |
+|---|---:|---:|---:|---:|
+| Tanpa penalaran | 14.253 | 85 | 2.265 | 0 |
+| Dengan penalaran sintetis | 14.253 | 287 | 3.386 | 0 |
+
+Kedua berkas belum digunakan untuk mengubah bobot 1.12.
