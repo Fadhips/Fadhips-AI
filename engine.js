@@ -487,9 +487,30 @@ function asksCapabilities(q){
    .replace(/\s+/g,' ').trim()
  return /^(?:menu|help|bantuan|bisa apa|bisa ngapain|bisa melakukan apa|bisa bantu apa|apa bisa (?:lakukan|bantu|kerjakan|dilakukan)|apa (?:fitur|kemampuan|keahlian|kegunaan)(?:mu)?|(?:fitur|kemampuan|keahlian|kegunaan)(?:mu)? apa|daftar fitur|what can you do)$/.test(s)
 }
+// Match whole greeting words only. Leave numbers, operators and names intact.
+function greetingBody(text){
+ const prefix=/^(?:h+(?:a+|e+)l+(?:o+|u+)|h+a+i+|h+i+|h+e+[yi]+|hlo|alo+|assala+mu[’']?alaikum|sala+m|permisi|selamat\s+(?:pagi|siang|sore|malam))(?=$|[\s,.:;!?~👋🙏😊🙂])/u
+ const trimStart=s=>s.replace(/^[\s,.:;!?~👋🙏😊🙂\uFE0F\u{1F3FB}-\u{1F3FF}]+/u,'')
+ let rest=trimStart(text)
+ if(!prefix.test(rest))return null
+ while(prefix.test(rest))rest=trimStart(rest.replace(prefix,''))
+ rest=trimStart(rest.replace(/^(?:fadhips(?: ai)?|bro|kak|sis|bang|min|semua|bot|guys|gan|admin|teman)(?=$|[\s,.:;!?~👋🙏😊🙂])/u,''))
+ return clean(rest)
+}
+function userTurn(text){
+ const q=clean(text)
+ return greetingBody(q)||q
+}
 function answer(q,history,mode,onChunk){
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
+ const body=greetingBody(q)
+ if(body!==null){
+   if(!body)return [/assala+mu/.test(q)?'Waalaikumsalam! Mau ngobrol atau ada yang ingin kamu pelajari?':'Halo! Mau ngobrol atau ada yang ingin kamu pelajari?','Sapaan']
+   if(/^(lagi|kembali)$/.test(body))return [db.halo,'Sapaan']
+   q=body
+ }
+ history=history.map(h=>({...h,q:userTurn(h.q)}))
  const specific=specificRequest(q,history)
  if(specific)return specific
  if(asksCapabilities(q))return guidance()
@@ -544,4 +565,4 @@ function answer(q,history,mode,onChunk){
  return ['Aku belum mengenali pertanyaan itu. Bisa sebutkan topik dan tujuanmu? Misalnya “beda RAM dan SSD” atau “contoh fotosintesis”.','Bantuan']
 }
 
-module.exports = {clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText}
+module.exports = {clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}

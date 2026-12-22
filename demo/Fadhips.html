@@ -25,7 +25,7 @@ article .compare{margin:6px 0 4px;border:1px solid #c2d9cf;color:#135543}
 .denoise{display:grid;grid-template-columns:repeat(5,1fr);max-width:390px;gap:6px;text-align:center}.denoise canvas{margin:4px 0;width:100%;border-radius:6px;image-rendering:pixelated}#artmode{display:flex;gap:4px;margin:8px 0}#artmode button{padding:8px 12px}#tiles{max-width:400px;margin:12px auto}#tiles canvas{aspect-ratio:1}#tiles button{line-height:0}#artmode{flex-wrap:wrap}#looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:380px;margin:12px auto}#looks button{padding:5px;text-align:center;border:2px solid transparent;font-size:14px}#looks button[aria-pressed=true]{border-color:#166953;background:#e1f3e2}#looks canvas{margin:0 auto 4px;width:100%;border-radius:8px}.portrait{max-width:100%;width:360px;margin:12px 0}#privacy,#adultTab{color:#9f355b;background:#ffe6ed}#privacy[hidden]{display:none}#adultTab{margin-left:auto}
 </style>
 <aside><b class="brand"><span class="logo">F</span>Fadhips AI</b><button id="add">＋　Chat baru</button><button id="image">✧　Buat gambar</button><button hidden id="privacy">Kunci &amp; hapus 18+</button><button id="lab">◈　Studio media</button><button id="teach">✎　Catatan pribadi</button><button id="help">ⓘ　Panduan belajar</button><small>RIWAYAT SESI</small><div id="list"></div><button id="export">↓　Unduh riwayat</button><button id="clear">Hapus sesi</button></aside>
-<main><header><button id="menu" aria-label="Menu">☰</button><select id="mode" aria-label="Mode"><option value="auto">Asisten lokal</option><option value="raw">Transformer murni</option></select><small>● Offline · 1.7</small></header>
+<main><header><button id="menu" aria-label="Menu">☰</button><select id="mode" aria-label="Mode"><option value="auto">Asisten lokal</option><option value="raw">Transformer murni</option></select><small>● Offline · 1.7.1</small></header>
 <div id="stream"><section id="messages" aria-live="polite"></section></div>
 <footer><form><textarea aria-label="Pertanyaan" rows="2" maxlength="360" placeholder="Tulis pertanyaanmu…"></textarea><button class="go" id="send" aria-label="Kirim">↑</button></form><small id="hint"></small></footer></main>
 <dialog id="modal"><button id="close" aria-label="Tutup">✕</button><h2 id="heading"></h2><div id="body"></div></dialog>
@@ -760,10 +760,31 @@ function asksCapabilities(q){
    .replace(/\s+/g,' ').trim()
  return /^(?:menu|help|bantuan|bisa apa|bisa ngapain|bisa melakukan apa|bisa bantu apa|apa bisa (?:lakukan|bantu|kerjakan|dilakukan)|apa (?:fitur|kemampuan|keahlian|kegunaan)(?:mu)?|(?:fitur|kemampuan|keahlian|kegunaan)(?:mu)? apa|daftar fitur|what can you do)$/.test(s)
 }
+// Match whole greeting words only. Leave numbers, operators and names intact.
+function greetingBody(text){
+ const prefix=/^(?:h+(?:a+|e+)l+(?:o+|u+)|h+a+i+|h+i+|h+e+[yi]+|hlo|alo+|assala+mu[’']?alaikum|sala+m|permisi|selamat\s+(?:pagi|siang|sore|malam))(?=$|[\s,.:;!?~👋🙏😊🙂])/u
+ const trimStart=s=>s.replace(/^[\s,.:;!?~👋🙏😊🙂\uFE0F\u{1F3FB}-\u{1F3FF}]+/u,'')
+ let rest=trimStart(text)
+ if(!prefix.test(rest))return null
+ while(prefix.test(rest))rest=trimStart(rest.replace(prefix,''))
+ rest=trimStart(rest.replace(/^(?:fadhips(?: ai)?|bro|kak|sis|bang|min|semua|bot|guys|gan|admin|teman)(?=$|[\s,.:;!?~👋🙏😊🙂])/u,''))
+ return clean(rest)
+}
+function userTurn(text){
+ const q=clean(text)
+ return greetingBody(q)||q
+}
 function answer(q,history,mode,onChunk){
  if(mode==='raw')return [generate(q),'Transformer']
 
  if(notes.has(q))return [notes.get(q),'Catatan pribadi']
+ const body=greetingBody(q)
+ if(body!==null){
+   if(!body)return [/assala+mu/.test(q)?'Waalaikumsalam! Mau ngobrol atau ada yang ingin kamu pelajari?':'Halo! Mau ngobrol atau ada yang ingin kamu pelajari?','Sapaan']
+   if(/^(lagi|kembali)$/.test(body))return [db.halo,'Sapaan']
+   q=body
+ }
+ history=history.map(h=>({...h,q:userTurn(h.q)}))
  const specific=specificRequest(q,history)
  if(specific)return specific
  if(asksCapabilities(q))return guidance()
@@ -824,7 +845,7 @@ function render(){
  for(let c of chats)button($('#list'),c[0]?.q||'Chat baru',()=>select(c),c===current?'active':'')
  area.replaceChildren()
  if(!current.length){
- area.innerHTML='<div id="intro"><span class="tag">Fadhips AI 1.7 / ruang belajar</span><h1>Mau belajar apa hari ini?</h1><p>Mulai dengan satu pertanyaan, lalu coba sendiri.</p><div id="ideas"></div></div>'
+ area.innerHTML='<div id="intro"><span class="tag">Fadhips AI 1.7.1 / ruang belajar</span><h1>Mau belajar apa hari ini?</h1><p>Mulai dengan satu pertanyaan, lalu coba sendiri.</p><div id="ideas"></div></div>'
  for(let [title,q] of [['01　Dasar AI','Apa itu GitHub?'],['02　Python','Contoh fungsi'],['03　Santai','Bikin aku ketawa']]){
  let n=button($('#ideas'),'',()=>{box.value=q;$('form').requestSubmit()});el(n,'b',title);el(n,'span',q)
  }

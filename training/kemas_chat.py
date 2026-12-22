@@ -10,7 +10,7 @@ for a,b in [('const [terms,...encoded]','const clean='),('const examples=', 'mod
     chunk=section(engine,a,b)
     for name in ('topik','materi','intent','parafrasa'):
         chunk=chunk.replace("require('./model/"+name+".json')",(root/'model'/(name+'.json')).read_text().strip())
-    chunk=chunk.replace(" const specific=specificRequest(q,history)"," if(notes.has(q))return [notes.get(q),'Catatan pribadi']\n const specific=specificRequest(q,history)")
+    chunk=chunk.replace(" const body=greetingBody(q)"," if(notes.has(q))return [notes.get(q),'Catatan pribadi']\n const body=greetingBody(q)")
     chunk=chunk.replace('generate(q,onChunk)','generate(q)')
     end='const $=s=>document.querySelector(s),side' if b=='const clean=' else 'function select(c)'
     s=s.replace(section(s,a,end),chunk)

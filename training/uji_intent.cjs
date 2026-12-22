@@ -46,3 +46,14 @@ if(process.argv[2])test('Evaluasi JS pada partisi test MASSIVE',()=>{
   assert.equal(held.length,2974)
   assert.equal(correct,2501)
 })
+
+test('Sapaan mandiri dan sapaan sebelum pertanyaan',()=>{
+  const {greetingBody}=require('../engine')
+  for(const q of ['hallo','HALLO!!!','halo','haloo','halloooo 👋','👋🏽 Haaalloo kak!','hello','hlo','hai','hi','heyy','hallo Fadhips','halo halo','selamat pagi'])assert.match(chat(q),/^Halo!/,q)
+  assert.match(chat('Assalamu’alaikum'),/^Waalaikumsalam/)
+  assert.match(chat('hallo, kamu bisa apa?'),/144 topik/)
+  assert.match(chat('Hai Fadhips, 7 + 8?'),/15/)
+  assert.match(chat('hallo, namaku Fadhil','siapa namaku'),/Fadhil/)
+  assert.match(chat('hallo, apa itu CPU?'),/prosesor/)
+  for(const q of ['halogen','halloween','hitung','halusinasi','cetak halo di python'])assert.equal(greetingBody(q),null)
+})
