@@ -28,7 +28,7 @@ article .compare{margin:6px 0 4px;border:1px solid #c2d9cf;color:#135543}
 #onlineState.active{color:#955214;font-weight:bold}
 </style>
 <aside><b class="brand"><span class="logo">F</span>Fadhips AI</b><button id="add">＋　Chat baru</button><button id="image">✧　Buat gambar</button><button hidden id="privacy">Kunci &amp; hapus 18+</button><button id="lab">◈　Studio media</button><button id="teach">✎　Catatan pribadi</button><button id="help">ⓘ　Panduan belajar</button><small>RIWAYAT SESI</small><div id="list"></div><button id="export">↓　Unduh riwayat</button><button id="clear">Hapus sesi</button></aside>
-<main><header><button id="menu" aria-label="Menu">☰</button><select id="mode" aria-label="Mode"><option value="auto">Asisten otomatis</option><option value="local">Lokal saja</option><option value="web">Cari internet</option><option value="raw">Transformer murni</option></select><small id="onlineState">● Otomatis · 2.0</small></header>
+<main><header><button id="menu" aria-label="Menu">☰</button><select id="mode" aria-label="Mode"><option value="auto">Asisten otomatis</option><option value="local">Lokal saja</option><option value="web">Cari internet</option><option value="raw">Transformer murni</option></select><small id="onlineState">● Otomatis · 2.1</small></header>
 <div id="stream"><section id="messages" aria-live="polite"></section></div>
 <footer><form><textarea aria-label="Pertanyaan" rows="2" maxlength="32768" placeholder="Tulis pertanyaanmu…"></textarea><button class="go" id="send" aria-label="Kirim">↑</button></form><small id="hint"></small><small id="budget" aria-live="polite"></small></footer></main>
 <dialog id="modal"><button id="close" aria-label="Tutup">✕</button><h2 id="heading"></h2><div id="body"></div></dialog>
@@ -36,16 +36,18 @@ article .compare{margin:6px 0 4px;border:1px solid #c2d9cf;color:#135543}
 // BEGIN WEB
 // Shared by the standalone page and Node. Only fixed search providers are contacted.
 const fadWeb=(()=>{
- const agent='FadhipsAI/2.0 (https://github.com/Fadhips/Fadhips-AI)'
+ const agent='FadhipsAI/2.1 (https://github.com/Fadhips/Fadhips-AI)'
  function query(text){
    const q=typeof text==='string'?text.trim().replace(/\s+/g,' '):''
    if(!q||q.length>250)throw Error('Tulis kata pencarian sepanjang 1–250 karakter.')
    if(/(?:fdh_|foto_|sk-|ghp_|github_pat_)[\w-]{12,}|(?:password|kata sandi|api[_ ]?key)\s*[:=]/i.test(q))throw Error('Hapus kredensial sebelum mencari.')
    return q
  }
- // Route only the current message. No chat history is passed to a provider.
+ // Only the resolved query goes to providers. Never serialize chat history.
  function automatic(text,local){
    const source=local?.[1]||''
+   if(source==='Konteks web')return local[3]||null
+   if(source==='Kalender lokal'||source==='Klarifikasi'||source==='Lokal saja')return null
    if(source.startsWith('Bacaan lokal')||source.startsWith('Terminal ·')||source==='Catatan pribadi'||source==='Memori sesi'||source==='Daftar sesi')return null
    let q=text.trim()
    if(!q||q.length>250||/[\n@{}<>]|https?:|www\.|\d{7}|(?:\d[ .-]*){9}/i.test(q))return null
@@ -120,9 +122,10 @@ const fadWeb=(()=>{
      return html+decoder.decode()
    }finally{clearTimeout(timer)}
  }
+ const detailQuery=/^(?:lokasi|tahun berdiri|pendiri|biaya|sejarah|jurusan) (.+)$/i
  async function wiki(q){
    const url=new URL('https://id.wikipedia.org/w/api.php')
-   const topic=q.replace(/^(?:tolong )?(?:cari(?:kan)? (?:info(?:rmasi)? (?:tentang )?)?|apa itu |siapa itu |siapakah |jelaskan (?:tentang )?)/i,'').replace(/\?+$/,'')||q
+   const topic=q.match(detailQuery)?.[1]||q.replace(/^(?:tolong )?(?:cari(?:kan)? (?:info(?:rmasi)? (?:tentang )?)?|apa itu |siapa itu |siapakah |jelaskan (?:tentang )?)/i,'').replace(/\?+$/,'')||q
    url.search=new URLSearchParams({origin:'*',format:'json',action:'query',generator:'search',gsrsearch:topic,gsrlimit:'3',prop:'extracts',exintro:'1',explaintext:'1',exlimit:'3',formatversion:'2'})
    const json=JSON.parse(await read(url))
    if(json.error)throw Error('Wikipedia tidak tersedia')
@@ -135,6 +138,14 @@ const fadWeb=(()=>{
    const tokens=s=>s.toLowerCase().match(/[a-z0-9]+/g)||[]
    const skip=new Set('apa itu yang adalah siapa kapan berapa di ke dari dengan dan bagaimana mengapa kenapa dimana mana tolong jelaskan carikan cari informasi tentang ini terbaru saat hari sekarang berita dong ya apakah berapakah siapakah'.split(' '))
    const keys=[...new Set(tokens(q).filter(k=>!skip.has(k)))]
+   const focus=q.match(detailQuery)?.[1]
+   if(focus){
+     const required=tokens(focus).filter(k=>!skip.has(k))
+     entries=entries.filter(e=>{
+       const have=new Set(tokens(e.title+' '+e.snippet))
+       return required.every(k=>have.has(k))
+     })
+   }
    function relevance(text){
      const set=new Set(tokens(text))
      return keys.filter(k=>set.has(k)).length
@@ -151,7 +162,7 @@ const fadWeb=(()=>{
    const first=sources[0]
    const chunks=first.snippet.split(/(?<=[.!?])\s+/)
    const terms=q.toLowerCase().split(/[^a-z0-9]+/).filter(k=>k.length>3)
-   const grade=t=>terms.reduce((n,k)=>n+(t.toLowerCase().includes(k)?(first.title.toLowerCase().includes(k)?1:3):0),0)
+   const grade=t=>(/^lokasi /i.test(q)&&/terletak|berlokasi|berada di|beralamat/i.test(t)?10:0)+terms.reduce((n,k)=>n+(t.toLowerCase().includes(k)?(first.title.toLowerCase().includes(k)?1:3):0),0)
    const sentence=chunks.filter(t=>t.length>=24&&!t.endsWith('…')).sort((a,b)=>grade(b)-grade(a))[0]||first.snippet
    return sentence.length>300?sentence.slice(0,297)+'…':sentence
  }
@@ -163,7 +174,13 @@ const fadWeb=(()=>{
    const [encyclopedia=[],web=[]]=replies.map(r=>ranked(q,r.value||[]))
    const fresh=/\b(terbaru|terkini|hari ini|sekarang|berita|harga|cuaca|skor|kemarin|besok)\b/i.test(q)
    const matches=web.filter(x=>!encyclopedia.length||!new URL(x.url).hostname.endsWith('.wikipedia.org'))
-   const sources=(fresh?matches.concat(encyclopedia):encyclopedia.slice(0,1).concat(matches,encyclopedia.slice(1))).slice(0,4)
+   let sources=(fresh?matches.concat(encyclopedia):encyclopedia.slice(0,1).concat(matches,encyclopedia.slice(1))).slice(0,4)
+   const calendar=q.match(/^kalender (\d{1,2} [a-z]+ \d{4}) hari apa$/i)
+   if(calendar){
+     const date=calendar[1].toLowerCase()
+     sources=web.concat(encyclopedia).filter(x=>(x.title+' '+x.snippet).toLowerCase().includes(date)).slice(0,4)
+     if(!sources.length&&replies.some(r=>r.status==='fulfilled'))throw Error('Tidak ada sumber yang menyebut tanggal tersebut. Jawaban hari dihitung dari kalender lokal.')
+   }
    if(!sources.length&&replies.every(r=>r.status==='rejected'&&
      ['ENETUNREACH','EAI_AGAIN','ENOTFOUND','EHOSTUNREACH','ENETDOWN'].includes(r.reason?.cause?.code)))
      throw Error('Internet tidak terjangkau. Periksa koneksi internet atau DNS lalu coba lagi. Chat lokal tetap tersedia.')
@@ -716,6 +733,84 @@ const cityZones={
  'Asia/Jayapura':['wit','papua','jayapura','ambon'],
  'Asia/Tokyo':['tokyo','jepang'],'Asia/Singapore':['singapura','singapore'],
  'Europe/London':['london'],'America/New_York':['new york'],'UTC':['utc','gmt']
+}
+const dayOffsets={'kemarin':-1,'hari ini':0,'sekarang':0,'besok':1,'esok':1,'besok lusa':2,'lusa':2}
+function calendarRequest(text,now=new Date(),defaultZone=Intl.DateTimeFormat().resolvedOptions().timeZone){
+ let s=words(text).replace(/^(?:(?:kak|tolong|coba|cek|kalau|kalo|terus|dan|lalu|jadi|apakah) )+/,'').replace(/(?: dong| ya| sih| nih| kak)+$/,'')
+ let zone=defaultZone
+ for(const [id,names] of Object.entries(cityZones)){
+   const match=names.find(name=>s.endsWith(' di '+name)||s.endsWith(' '+name))
+   if(match){zone=id;s=s.slice(0,-match.length).trim().replace(/ di$/,'');break}
+ }
+ const rel=s.match(/\b(besok lusa|hari ini|kemarin|besok|esok|lusa|sekarang)\b/)?.[0]
+ const ask=s.replace(rel||'','').trim().replace(/\s+/g,' ')
+ if(!/^(?:(?:itu |jatuh pada )?hari apa|tanggal (?:berapa|brp)|hari dan tanggal berapa|hari apa dan tanggal berapa)$/.test(ask)&&!(rel&&rel!=='sekarang'&&!ask))return null
+ const date=new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now)
+ const parts=Object.fromEntries(date.map(x=>[x.type,x.value]))
+ const when=rel||'hari ini'
+ const then=new Date(Date.UTC(+parts.year,parts.month-1,+parts.day+dayOffsets[when]))
+ const label=when==='sekarang'?'Hari ini':when[0].toUpperCase()+when.slice(1)
+ const day=then.toLocaleDateString('id-ID',{weekday:'long',timeZone:'UTC'})
+ const stamp=then.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+ return {text:label+' hari '+day+', '+stamp+' ('+zone+').',query:'kalender '+stamp+' hari apa',zone}
+}
+
+function followKind(text){
+ const q=words(text).replace(/^(?:(?:tolong|coba|bisa|bantu|kamu|terus|lalu|kalau|kalo|dan|sekarang) )+/,'').replace(/(?: ya| dong| sih| nih| kak)+$/,'')
+ if(/^(?:cari(?:kan|in)?|cek|telusuri|search|periksa|lihat|verifikasi)(?: lagi| ulang| yang tadi| itu| jawabannya| sumbernya)?(?: di| lewat| melalui| pakai)? (?:internet|web|google|duckduckgo)(?: lagi| yang tadi| itu)?$|^(?:cari lagi|cek lagi|cari yang tadi|sumbernya|apa sumbernya|ada sumbernya|sumbernya apa|mana sumbernya|kasih sumbernya|cari sumbernya)$/.test(q))return 'ulang'
+ if(/^(?:di mana|dimana|letaknya di mana|lokasinya|lokasinya di mana|lokasinya dimana|di mana lokasinya|dimana lokasinya|alamatnya|alamatnya di mana)$/.test(q))return 'lokasi'
+ if(/^(?:kapan (?:didirikan|berdiri|dibangun)|berdiri (?:sejak )?kapan|tahun berapa berdiri)$/.test(q))return 'tahun berdiri'
+ if(/^(?:siapa pendirinya|pendirinya siapa|siapa yang mendirikan)$/.test(q))return 'pendiri'
+ if(/^(?:berapa biayanya|biayanya berapa|berapa biaya kuliahnya|biaya kuliahnya berapa)$/.test(q))return 'biaya'
+ if(/^(?:sejarahnya|bagaimana sejarahnya|gimana sejarahnya)$/.test(q))return 'sejarah'
+ if(/^(?:apa saja jurusannya|jurusannya apa saja|jurusannya apa aja|jurusannya|ada jurusan apa saja)$/.test(q))return 'jurusan'
+ return null
+}
+function contextTurn(text,history,now=new Date(),zone){
+ const s=words(text)
+ if(/^(?:apa (?:pertanyaan|pertanyaanku|yang aku tanyakan) (?:tadi|sebelumnya)|(?:tadi )?(?:aku|saya) (?:tadi )?(?:tanya|nanya|bertanya) apa(?: tadi)?|pertanyaanku tadi apa)$/.test(s))
+   return [history[0]?'Pertanyaanmu sebelumnya “'+history[0].q+'”.':'Belum ada pertanyaan sebelumnya di chat ini.','Memori sesi']
+ const kind=followKind(text)
+ const direct=calendarRequest(text,now,zone)
+ const brief=/^(?:(?:kalau|kalo|terus|lalu|dan) )?(?:besok|lusa|kemarin|hari ini)(?: dong| ya)?$/.test(words(text))
+ if(!kind&&direct&&!brief)return [direct.text,'Kalender lokal']
+ if(!kind&&!brief)return null
+ const clarify=['Topik mana yang ingin kamu cari? Sebutkan nama atau kata kuncinya.','Klarifikasi']
+ let previous,detail=kind
+ for(const item of history.slice(0,12)){
+   if(item.image||item.mode==='raw'||(item.mode==='local'&&kind)||/Catatan pribadi|Memori sesi|Daftar sesi|Terminal|Bacaan lokal/.test(item.source||''))break
+   const prev=followKind(item.q)
+   if(prev){if(detail==='ulang')detail=prev;continue}
+   if(/^(?:oke|ok|makasih|terima kasih|sip|baik|iya|ulangi jawaban tadi|tadi aku tanya apa)$/.test(words(item.q)))continue
+   previous=item
+   break
+ }
+ if(previous){
+   const old=clean(previous.q)
+   const cal=calendarRequest(old,now,zone)
+   if(brief&&/^cuaca [a-z ]+$/i.test(old)){
+     const city=old.replace(/^cuaca /,'').replace(/ (?:hari ini|besok|lusa|kemarin)$/,'')
+     if(/^[a-z]{3,}(?: [a-z]{3,}){0,2}$/.test(city)&&fadWeb.automatic(old,['','Bantuan']))
+       return ['Prakiraan cuaca perlu akses internet.','Konteks web',null,'cuaca '+city+' '+words(text).match(/besok|lusa|kemarin|hari ini/)[0]]
+   }
+   if(brief&&cal)return [calendarRequest(text,now,cal.zone).text,'Kalender lokal']
+   if(kind&&cal&&detail==='ulang')return [cal.text,'Konteks web',null,cal.query]
+   if(kind&&cal)return clarify
+   if(kind){
+     const raw=previous.original||previous.q
+     if(raw.length>140||/[\r\n@{}<>:=/]/.test(raw)||/\b(?:nama|tinggal|alamat|sakit|aku|saya|gue|gw|kamu|kode|daftar|ringkas|berdasarkan|chat|ingat|simpan|jalankan|terminal|email|akun|hidupku|pribadi)\b/i.test(raw))return clarify
+     const safe=fadWeb.automatic(raw,['','Bantuan'])
+     if(!safe)return clarify
+     const candidate=safe.replace(/^(?:apa itu|apa arti|siapa itu|siapakah|siapa|jelaskan(?: tentang)?|jelasin(?: tentang)?|tentang|profil|informasi tentang|lokasi|di mana|dimana) /i,'').replace(/ itu apa$/i,'')
+     if(!/^[\p{L}\d][\p{L}\d .-]{1,90}$/u.test(candidate))return clarify
+     const publicTopic=previous.web?.sources?.length||previous.topic||/^[A-Z]{2,10}$/.test(raw)||/^(?:apa itu|siapa itu|siapakah|siapa|jelaskan|jelasin|profil|cari|kapan|bagaimana|kenapa|mengapa|cuaca|harga|berita|di mana|dimana|universitas|gunung|danau|kota|provinsi|sejarah|galaksi|apa arti|berapa) /i.test(old)||/ itu apa$/.test(old)
+     if(!publicTopic)return clarify
+     const target=detail==='ulang'?safe:detail+' '+candidate
+     return ['Untuk mencari “'+target+'”, aktifkan Asisten otomatis.','Konteks web',null,target]
+   }
+ }
+ if(brief)return [direct.text,'Kalender lokal']
+ return clarify
 }
 function tellTime(s,now){
  const zones=Object.entries(cityZones).filter(([,names])=>names.some(n=>(' '+s+' ').includes(' '+n+' ')))
@@ -1483,9 +1578,15 @@ function answer(q,history,mode,onChunk,original=q){
    if(/^(lagi|kembali)$/.test(body))return [db.halo,'Sapaan']
    q=body
  }
+ if(/^(?:ulangi|ulangi jawaban tadi|jawaban tadi apa|apa jawaban sebelumnya)$/.test(q)&&history[0]?.answer)return [history[0].answer,'Memori sesi',history[0].topic]
+ const related=contextTurn(q,history)
+ if(related){
+   if(related[1]==='Konteks web'&&mode==='local')return [related[3].startsWith('kalender ')?related[0]:'Mode Lokal saja tidak mengirim pencarian ke internet.','Lokal saja']
+   return related
+ }
  history=history.map(h=>({...h,q:userTurn(h.q)}))
  if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
-   return ['Transformer Fadhips 2.0 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model gambar dihitung terpisah.','Profil lokal']
+   return ['Transformer Fadhips 2.1 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model gambar dihitung terpisah.','Profil lokal']
  const lesson=additionalLesson(q,history)
  if(lesson)return lesson
  if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){
@@ -1558,7 +1659,7 @@ function render(){
  for(let c of chats)button($('#list'),c[0]?.q||'Chat baru',()=>select(c),c===current?'active':'')
  area.replaceChildren()
  if(!current.length){
- area.innerHTML='<div id="intro"><span class="tag">Fadhips AI 2.0 / ruang belajar</span><h1>Mau belajar apa hari ini?</h1><p>Mulai dengan satu pertanyaan, lalu coba sendiri.</p><div id="ideas"></div></div>'
+ area.innerHTML='<div id="intro"><span class="tag">Fadhips AI 2.1 / ruang belajar</span><h1>Mau belajar apa hari ini?</h1><p>Mulai dengan satu pertanyaan, lalu coba sendiri.</p><div id="ideas"></div></div>'
  for(let [title,q] of [['01　Algoritma','Apa itu binary search?'],['02　Python','Contoh fungsi'],['03　Bahasa gaul','Apa arti gws?']]){
  let n=button($('#ideas'),'',()=>{box.value=q;$('form').requestSubmit()});el(n,'b',title);el(n,'span',q)
  }
@@ -1571,6 +1672,7 @@ function render(){
  if(m.answer){
  el(a,'div',m.answer)
  if(m.web){
+   if(m.searchQuery)el(a,'small','Pencarian · '+m.searchQuery)
    for(const [i,hit] of m.web.sources.entries()){
      const link=fadWeb.safeLink(hit.url)
      if(!link)continue
@@ -1579,6 +1681,15 @@ function render(){
      title.href=link;title.target='_blank';title.rel='noopener noreferrer'
      el(item,'small',hit.provider+' · '+new URL(link).hostname)
      if(i>0)el(item,'div',hit.snippet)
+   }
+   if(m.calendar&&!m.web.sources.length){
+    const date=m.searchQuery?.match(/^kalender (\d+) (\w+) (\d{4}) hari apa$/)
+    if(date){
+     const month='Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'.split(' ').indexOf(date[2])+1
+     const link=el(a,'a','Periksa sendiri di kalender Timeanddate')
+     link.href='https://www.timeanddate.com/date/weekday.html?day='+date[1]+'&month='+month+'&year='+date[3]
+     link.target='_blank';link.rel='noopener noreferrer'
+    }
    }
    if(!m.web.sources.length&&m.answer&&m===current.at(-1))button(a,'Coba lagi',()=>{
      if(busy)return
@@ -1646,9 +1757,9 @@ box.addEventListener('input',tokenBudget)
 $('#mode').onchange=()=>{
  const mode=$('#mode').value,web=mode==='web',auto=mode==='auto'
  const providers=localWeb?'Wikipedia dan DuckDuckGo':'Wikipedia Indonesia'
- $('#onlineState').textContent=((web||auto)&&navigator.onLine===false?'● Tanpa internet':web?'● Internet':auto?'● Otomatis':'● Offline')+' · 2.0'
+ $('#onlineState').textContent=((web||auto)&&navigator.onLine===false?'● Tanpa internet':web?'● Internet':auto?'● Otomatis':'● Offline')+' · 2.1'
  $('#onlineState').classList.toggle('active',web)
- $('#hint').textContent=auto?'Jika jawaban lokal kurang, pertanyaan dikirim ke '+providers+'. Untuk pesan pribadi pilih Lokal saja.':
+ $('#hint').textContent=auto?'Pencarian bisa memakai topik sebelumnya dan dikirim ke '+providers+'. Untuk pesan pribadi pilih Lokal saja.':
    web?'Pencarian dikirim ke '+providers+'. Jangan masukkan data pribadi.':
    mode==='local'?'Tanpa internet. Semua jawaban diproses di perangkat.':'Transformer murni berjalan offline.'
  box.placeholder=web?'Cari topik, misalnya Gunung Bromo…':'Tulis pertanyaanmu…'
@@ -1660,13 +1771,14 @@ async function searchMessage(m,searchText){
  try{
    if(navigator.onLine===false)throw Error('Perangkatmu sedang offline. Sambungkan ke internet lalu tekan “Coba lagi”. Chat lokal tetap bisa digunakan.')
    const query=fadWeb.query(input)
+   m.searchQuery=query
    if(localWeb){
      const r=await fetch('/v1/search',{method:'POST',headers:{'Content-Type':'application/json','X-Fadhips':'search'},body:JSON.stringify({query})})
      const data=await r.json()
      if(!r.ok)throw Error(data.error?.message||'Pencarian gagal.')
      m.web=data
    }else m.web=await fadWeb.search(query)
-   m.answer='“'+m.web.answer+'” [1]'+(m.web.note?'\n'+m.web.note:'')
+   m.answer=(m.calendar?m.calendar+' (Kalender lokal)':'“'+m.web.answer+'” [1]')+(m.web.note?'\n'+m.web.note:'')
  }catch(err){m.answer=err instanceof TypeError?'Koneksi gagal. Periksa internet atau buka melalui Mulai.sh.':err.message}
 }
 $('#mode').onchange()
@@ -1681,12 +1793,16 @@ $('form').onsubmit=async e=>{
   return
  }
  busy=true;$('#send').disabled=true
- let history=current.filter(t=>!t.image&&!t.web).slice(-12).reverse(),m={q,ids:encode(clean(q)),mode:$('#mode').value}
+ let history=current.slice(-12).reverse(),m={q,ids:encode(clean(q)),mode:$('#mode').value}
  current.push(m);box.value='';tokenBudget();render()
  await new Promise(resolve=>setTimeout(resolve,35))
  try{
    let searchText,local
-   if(!useWeb){
+   if(useWeb&&followKind(q)){
+     local=contextTurn(q,history)
+     searchText=fadWeb.automatic(q,local)
+     useWeb=Boolean(searchText)
+   }else if(!useWeb){
      if(m.mode==='raw'&&m.ids.length>128&&m.ids.length<=maxPrompt){
        m.source='Transformer sedang membaca '+m.ids.length+' token…'
        render()
@@ -1707,6 +1823,7 @@ $('form').onsubmit=async e=>{
      useWeb=Boolean(searchText)
    }
    if(useWeb){
+     if(local?.[1]==='Konteks web'&&searchText?.startsWith('kalender '))m.calendar=local[0]
      m.source='Mencari di internet…';m.web={sources:[]}
      $('#onlineState').textContent='● Mencari di internet…'
      $('#mode').disabled=true
@@ -1714,7 +1831,8 @@ $('form').onsubmit=async e=>{
      await searchMessage(m,searchText)
      if(!m.web.sources.length){
        m.source='Internet · tanpa hasil'
-       if(local&&local[1]!=='Bantuan'&&!/glosarium|materi lokal/i.test(local[1]))m.answer+='\nJawaban lokal yang belum diperbarui: '+local[0]
+       if(m.calendar)m.answer=m.calendar+' (Kalender lokal)\n'+m.answer
+       else if(local&&local[1]!=='Konteks web'&&local[1]!=='Bantuan'&&!/glosarium|materi lokal/i.test(local[1]))m.answer+='\nJawaban lokal yang belum diperbarui: '+local[0]
      }
    }else [m.answer,m.source,m.topic]=local
  }catch(err){m.answer='Terjadi kesalahan. Buka ulang file di browser terbaru.';m.source='Sistem'}

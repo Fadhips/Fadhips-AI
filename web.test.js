@@ -64,3 +64,43 @@ test('Konteks lokal mengikuti topik terakhir',()=>{
    history.unshift({q,answer:result[0],topic:result[2]})
  }
 })
+test('Tanggal relatif dan tindak lanjut melewati batas hari, tahun dan zona',()=>{
+ const {contextTurn,calendarRequest}=require('./engine')
+ const now=new Date('2026-12-23T04:01:26Z')
+ const cal=contextTurn('besok hari apa',[],now,'Asia/Jakarta')
+ assert.match(cal[0],/Kamis, 24 Desember 2026/)
+ assert.equal(web.automatic('besok hari apa',cal),null)
+ const history=[{q:'besok hari apa',answer:cal[0]}]
+ for(const q of ['cari di internet','tolong cek di web','cari lagi','sumbernya?']){
+   assert.equal(web.automatic(q,contextTurn(q,history,now,'Asia/Jakarta')),'kalender 24 Desember 2026 hari apa')
+ }
+ assert.match(calendarRequest('lusa tanggal berapa',new Date('2024-02-27T10:00Z'),'UTC').text,/29 Februari 2024/)
+ const end=new Date('2026-12-31T16:30Z')
+ assert.match(calendarRequest('hari apa besok di Bali',end).text,/2 Januari 2027/)
+ assert.match(calendarRequest('besok hari apa di Jakarta',end).text,/1 Januari 2027/)
+ assert.match(contextTurn('kalau lusa',history,now,'Asia/Jakarta')[0],/25 Desember/)
+})
+test('Riwayat web, pindah topik, perintah ambigu dan privasi',()=>{
+ const {answer,clean}=require('./engine')
+ function decide(q,h){return web.automatic(q,answer(clean(q),h,'auto'))}
+ const chat=[{q:'apa itu Universitas Sebelas April',web:{sources:[{}]},answer:'Teks dari situs lain'}]
+ assert.equal(decide('di mana lokasinya?',chat),'lokasi Universitas Sebelas April')
+ chat.unshift({q:'di mana lokasinya?'})
+ assert.equal(decide('cari di internet',chat),'lokasi Universitas Sebelas April')
+ chat.unshift({q:'apa itu Gunung Bromo'})
+ assert.equal(decide('cari di internet',chat),'apa itu Gunung Bromo')
+ assert.equal(decide('kalau besok?',[{q:'cuaca Jakarta hari ini'}]),'cuaca jakarta besok')
+ for(const h of [[],[{q:'namaku Agus'}],[{q:'apa itu sekolahku'}],[{q:'apa itu RAM',mode:'local'}],[{q:'apa itu rahasia',source:'Catatan pribadi'}],[{q:'apa itu x@y.com'}],[{q:'ringkas teks: nilai pribadi'}],[{q:'jalankan pwd'}]])assert.equal(decide('cari di internet',h),null)
+ assert.equal(answer('ulangi jawaban tadi',[chat[2]],'auto')[0],'Teks dari situs lain')
+ assert.match(answer('tadi aku tanya apa',chat,'auto')[0],/Gunung Bromo/)
+})
+
+test('Lokasi mengikuti nama kampus lengkap',()=>{
+ const q='lokasi universitas sebelas april'
+ const sources=web.ranked(q,[
+   {title:'Universitas Sebelas Maret',snippet:'Universitas Sebelas Maret berada di Surakarta.'},
+   {title:'Perguruan Tinggi Sebelas April',snippet:'Universitas Sebelas April adalah kampus swasta. Kampus ini terletak di Sumedang.'}
+ ])
+ assert.equal(sources.length,1)
+ assert.match(web.quote(q,sources),/Sumedang/)
+})

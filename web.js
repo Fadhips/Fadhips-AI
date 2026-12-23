@@ -1,15 +1,17 @@
 // Shared by the standalone page and Node. Only fixed search providers are contacted.
 const fadWeb=(()=>{
- const agent='FadhipsAI/2.0 (https://github.com/Fadhips/Fadhips-AI)'
+ const agent='FadhipsAI/2.1 (https://github.com/Fadhips/Fadhips-AI)'
  function query(text){
    const q=typeof text==='string'?text.trim().replace(/\s+/g,' '):''
    if(!q||q.length>250)throw Error('Tulis kata pencarian sepanjang 1–250 karakter.')
    if(/(?:fdh_|foto_|sk-|ghp_|github_pat_)[\w-]{12,}|(?:password|kata sandi|api[_ ]?key)\s*[:=]/i.test(q))throw Error('Hapus kredensial sebelum mencari.')
    return q
  }
- // Route only the current message. No chat history is passed to a provider.
+ // Only the resolved query goes to providers. Never serialize chat history.
  function automatic(text,local){
    const source=local?.[1]||''
+   if(source==='Konteks web')return local[3]||null
+   if(source==='Kalender lokal'||source==='Klarifikasi'||source==='Lokal saja')return null
    if(source.startsWith('Bacaan lokal')||source.startsWith('Terminal ·')||source==='Catatan pribadi'||source==='Memori sesi'||source==='Daftar sesi')return null
    let q=text.trim()
    if(!q||q.length>250||/[\n@{}<>]|https?:|www\.|\d{7}|(?:\d[ .-]*){9}/i.test(q))return null
@@ -84,9 +86,10 @@ const fadWeb=(()=>{
      return html+decoder.decode()
    }finally{clearTimeout(timer)}
  }
+ const detailQuery=/^(?:lokasi|tahun berdiri|pendiri|biaya|sejarah|jurusan) (.+)$/i
  async function wiki(q){
    const url=new URL('https://id.wikipedia.org/w/api.php')
-   const topic=q.replace(/^(?:tolong )?(?:cari(?:kan)? (?:info(?:rmasi)? (?:tentang )?)?|apa itu |siapa itu |siapakah |jelaskan (?:tentang )?)/i,'').replace(/\?+$/,'')||q
+   const topic=q.match(detailQuery)?.[1]||q.replace(/^(?:tolong )?(?:cari(?:kan)? (?:info(?:rmasi)? (?:tentang )?)?|apa itu |siapa itu |siapakah |jelaskan (?:tentang )?)/i,'').replace(/\?+$/,'')||q
    url.search=new URLSearchParams({origin:'*',format:'json',action:'query',generator:'search',gsrsearch:topic,gsrlimit:'3',prop:'extracts',exintro:'1',explaintext:'1',exlimit:'3',formatversion:'2'})
    const json=JSON.parse(await read(url))
    if(json.error)throw Error('Wikipedia tidak tersedia')
@@ -99,6 +102,14 @@ const fadWeb=(()=>{
    const tokens=s=>s.toLowerCase().match(/[a-z0-9]+/g)||[]
    const skip=new Set('apa itu yang adalah siapa kapan berapa di ke dari dengan dan bagaimana mengapa kenapa dimana mana tolong jelaskan carikan cari informasi tentang ini terbaru saat hari sekarang berita dong ya apakah berapakah siapakah'.split(' '))
    const keys=[...new Set(tokens(q).filter(k=>!skip.has(k)))]
+   const focus=q.match(detailQuery)?.[1]
+   if(focus){
+     const required=tokens(focus).filter(k=>!skip.has(k))
+     entries=entries.filter(e=>{
+       const have=new Set(tokens(e.title+' '+e.snippet))
+       return required.every(k=>have.has(k))
+     })
+   }
    function relevance(text){
      const set=new Set(tokens(text))
      return keys.filter(k=>set.has(k)).length
@@ -115,7 +126,7 @@ const fadWeb=(()=>{
    const first=sources[0]
    const chunks=first.snippet.split(/(?<=[.!?])\s+/)
    const terms=q.toLowerCase().split(/[^a-z0-9]+/).filter(k=>k.length>3)
-   const grade=t=>terms.reduce((n,k)=>n+(t.toLowerCase().includes(k)?(first.title.toLowerCase().includes(k)?1:3):0),0)
+   const grade=t=>(/^lokasi /i.test(q)&&/terletak|berlokasi|berada di|beralamat/i.test(t)?10:0)+terms.reduce((n,k)=>n+(t.toLowerCase().includes(k)?(first.title.toLowerCase().includes(k)?1:3):0),0)
    const sentence=chunks.filter(t=>t.length>=24&&!t.endsWith('…')).sort((a,b)=>grade(b)-grade(a))[0]||first.snippet
    return sentence.length>300?sentence.slice(0,297)+'…':sentence
  }
@@ -127,7 +138,13 @@ const fadWeb=(()=>{
    const [encyclopedia=[],web=[]]=replies.map(r=>ranked(q,r.value||[]))
    const fresh=/\b(terbaru|terkini|hari ini|sekarang|berita|harga|cuaca|skor|kemarin|besok)\b/i.test(q)
    const matches=web.filter(x=>!encyclopedia.length||!new URL(x.url).hostname.endsWith('.wikipedia.org'))
-   const sources=(fresh?matches.concat(encyclopedia):encyclopedia.slice(0,1).concat(matches,encyclopedia.slice(1))).slice(0,4)
+   let sources=(fresh?matches.concat(encyclopedia):encyclopedia.slice(0,1).concat(matches,encyclopedia.slice(1))).slice(0,4)
+   const calendar=q.match(/^kalender (\d{1,2} [a-z]+ \d{4}) hari apa$/i)
+   if(calendar){
+     const date=calendar[1].toLowerCase()
+     sources=web.concat(encyclopedia).filter(x=>(x.title+' '+x.snippet).toLowerCase().includes(date)).slice(0,4)
+     if(!sources.length&&replies.some(r=>r.status==='fulfilled'))throw Error('Tidak ada sumber yang menyebut tanggal tersebut. Jawaban hari dihitung dari kalender lokal.')
+   }
    if(!sources.length&&replies.every(r=>r.status==='rejected'&&
      ['ENETUNREACH','EAI_AGAIN','ENOTFOUND','EHOSTUNREACH','ENETDOWN'].includes(r.reason?.cause?.code)))
      throw Error('Internet tidak terjangkau. Periksa koneksi internet atau DNS lalu coba lagi. Chat lokal tetap tersedia.')

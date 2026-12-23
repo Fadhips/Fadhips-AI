@@ -91,7 +91,7 @@ async function complete(data,res){
     if(m.role==='user'){
       const q=clean(m.content)
       const topic=subjects(q).at(-1)
-      history.unshift({q,topic})
+      history.unshift({q,topic,original:m.content})
     } else if(history.length) history[0].answer=m.content
   }
   const q=clean(messages.at(-1).content)
@@ -103,13 +103,17 @@ async function complete(data,res){
   const command=messages.at(-1).content.trim().match(/^\/cari(?:\s+|$)([\s\S]*)/i)
   const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,12)
   let local=!raw?answer(q,context,'auto',undefined,messages.at(-1).content):null
+  if(data.web===false&&local?.[1]==='Konteks web')local=[local[3].startsWith('kalender ')?local[0]:'Pencarian dinonaktifkan untuk permintaan ini.','Lokal saja']
   if(local?.[1]==='Terminal · siap')local=await terminal.execute(local[2])
   const automatic=!raw&&data.web!==false&&!command?web.automatic(messages.at(-1).content,local):null
   if(!raw&&data.web!==false&&(command||automatic)){
-    const sources=await lookup(command?command[1]:automatic,res)
+    const searchQuery=command?command[1]:automatic
+    const calendar=local?.[1]==='Konteks web'&&searchQuery.startsWith('kalender ')
+    const sources=await lookup(searchQuery,res,calendar?local[0]:'')
     if(!sources)return
-    const content=['“'+sources.answer+'” [1]',sources.note,...sources.sources.map((s,i)=>'['+(i+1)+'] '+s.title+'\n'+s.url)].filter(Boolean).join('\n\n')
-    const meta={id:'chatcmpl-'+crypto.randomUUID(),created:Math.floor(Date.now()/1000),model,fadhips_source:'Internet',...sources}
+    if(calendar)sources.answer=local[0]+' (Kalender lokal)'
+    const content=[calendar?sources.answer:'“'+sources.answer+'” [1]',sources.note,...sources.sources.map((s,i)=>'['+(i+1)+'] '+s.title+'\n'+s.url)].filter(Boolean).join('\n\n')
+    const meta={id:'chatcmpl-'+crypto.randomUUID(),created:Math.floor(Date.now()/1000),model,fadhips_source:'Internet',search_query:searchQuery,...sources}
     if(data.stream){
       res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-store'})
       const chunk={...meta,object:'chat.completion.chunk',choices:[{index:0,delta:{role:'assistant',content},finish_reason:null}]}
@@ -139,13 +143,13 @@ async function complete(data,res){
     choices:[{index:0,message:{role:'assistant',content},finish_reason:'stop'}],fadhips_source:source})
 }
 let activeSearches=0
-async function lookup(input,res){
+async function lookup(input,res,prefix=''){
   let query
   try{query=web.query(input)}catch(e){fail(res,400,e.message);return}
   if(activeSearches>=3){fail(res,429,'Tunggu pencarian sebelumnya selesai.');return}
   activeSearches++
   try{return await web.search(query,true)}
-  catch(e){fail(res,502,e.message)}
+  catch(e){fail(res,502,(prefix?prefix+' ':'')+e.message)}
   finally{activeSearches--}
 }
 async function handle(req,res){

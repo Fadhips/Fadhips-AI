@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 2.0
+# Fadhips AI 2.1
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -29,6 +29,12 @@ bash Mulai.sh
 Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan` atau `bash Mulai.sh --lengkap`. Setelah mencoba mode lengkap, memilih mode ringan tidak menjalankan studio foto. Bobot tetap tersimpan di disk. Jika persiapan foto gagal, peluncur mencoba mode ringan. Tekan Ctrl+C untuk berhenti. Gunakan `FADHIPS_BROWSER=0 bash Mulai.sh` jika tidak ingin membuka browser otomatis.
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
+
+## Percakapan 2.1
+
+Coba “besok hari apa” lalu “cari di internet”. Kalender memakai tanggal dan zona waktu perangkat. Pencarian lanjutan memakai tanggal lengkap. Nama hari berasal dari perhitungan lokal, termasuk saat sumber untuk tanggal tersebut tidak tersedia.
+
+Asisten memeriksa hingga 12 giliran terakhir di chat aktif, termasuk giliran pencarian. “Tadi aku tanya apa?” dan “ulangi jawaban tadi” mengambil pesan terakhir. Jika rujukan tidak dikenali, sebutkan topiknya kembali. Pilih **Lokal saja** untuk data pribadi. Mode Transformer murni tetap memproses satu pesan.
 
 ## Model bahasa 2.0
 
@@ -86,7 +92,7 @@ Pada soal internal, kecocokan persis tanpa bantuan naik dari 63/78 menjadi 70/78
 
 ## Pencarian otomatis
 
-Ketik langsung di chat. Mode **Asisten otomatis** memilih cara menjawab setiap pesan. “Apa itu CPU?” memakai glosarium lokal. “Harga CPU terbaru” atau “Apa itu Gunung Bromo?” dapat memicu pencarian dan menampilkan kutipan beserta tautan sumber. Pertanyaan selanjutnya dinilai lagi secara terpisah. Hanya teks pertanyaan saat ini yang dipakai untuk mencari.
+Ketik langsung di chat. Mode **Asisten otomatis** memilih cara menjawab setiap pesan. “Apa itu CPU?” memakai glosarium lokal. “Harga CPU terbaru” atau “Apa itu Gunung Bromo?” dapat memicu pencarian dan menampilkan kutipan beserta tautan sumber. Versi 2.1 mengenali tindak lanjut seperti “cari di internet”, “siapa pendirinya?” dan “di mana lokasinya?”. Kueri bisa menggunakan topik dari percakapan aktif. Penyedia menerima kueri pencarian tanpa transkrip atau jawaban sebelumnya.
 
 Pilih **Lokal saja** untuk mencegah pencarian, terutama sebelum memasukkan informasi pribadi. Pengenalan informasi sensitif terbatas. Mode **Cari internet** tetap tersedia untuk memaksa pencarian. Mode **Transformer murni** selalu offline. Pengguna API dapat menonaktifkan pencarian dengan `"web":false`.
 
@@ -110,7 +116,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.0** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.1** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 

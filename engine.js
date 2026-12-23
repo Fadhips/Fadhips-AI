@@ -1,4 +1,5 @@
 // Inferensi CPU satu token per langkah, dengan cache key/value tiap lapisan.
+const fadWeb=require('./web')
 const packed=require('./model/weights.json'), pairs=require('./model/pairs.json'), db=require('./model/db.json');
 const W={}, bytes=[[],[],[],[],...Array.from({length:256},(_,i)=>[i])], rank=new Map()
 for(let [a,b] of pairs){rank.set(a*8192+b,bytes.length);bytes.push([...bytes[a],...bytes[b]])}
@@ -285,6 +286,84 @@ const cityZones={
  'Asia/Jayapura':['wit','papua','jayapura','ambon'],
  'Asia/Tokyo':['tokyo','jepang'],'Asia/Singapore':['singapura','singapore'],
  'Europe/London':['london'],'America/New_York':['new york'],'UTC':['utc','gmt']
+}
+const dayOffsets={'kemarin':-1,'hari ini':0,'sekarang':0,'besok':1,'esok':1,'besok lusa':2,'lusa':2}
+function calendarRequest(text,now=new Date(),defaultZone=Intl.DateTimeFormat().resolvedOptions().timeZone){
+ let s=words(text).replace(/^(?:(?:kak|tolong|coba|cek|kalau|kalo|terus|dan|lalu|jadi|apakah) )+/,'').replace(/(?: dong| ya| sih| nih| kak)+$/,'')
+ let zone=defaultZone
+ for(const [id,names] of Object.entries(cityZones)){
+   const match=names.find(name=>s.endsWith(' di '+name)||s.endsWith(' '+name))
+   if(match){zone=id;s=s.slice(0,-match.length).trim().replace(/ di$/,'');break}
+ }
+ const rel=s.match(/\b(besok lusa|hari ini|kemarin|besok|esok|lusa|sekarang)\b/)?.[0]
+ const ask=s.replace(rel||'','').trim().replace(/\s+/g,' ')
+ if(!/^(?:(?:itu |jatuh pada )?hari apa|tanggal (?:berapa|brp)|hari dan tanggal berapa|hari apa dan tanggal berapa)$/.test(ask)&&!(rel&&rel!=='sekarang'&&!ask))return null
+ const date=new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now)
+ const parts=Object.fromEntries(date.map(x=>[x.type,x.value]))
+ const when=rel||'hari ini'
+ const then=new Date(Date.UTC(+parts.year,parts.month-1,+parts.day+dayOffsets[when]))
+ const label=when==='sekarang'?'Hari ini':when[0].toUpperCase()+when.slice(1)
+ const day=then.toLocaleDateString('id-ID',{weekday:'long',timeZone:'UTC'})
+ const stamp=then.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+ return {text:label+' hari '+day+', '+stamp+' ('+zone+').',query:'kalender '+stamp+' hari apa',zone}
+}
+
+function followKind(text){
+ const q=words(text).replace(/^(?:(?:tolong|coba|bisa|bantu|kamu|terus|lalu|kalau|kalo|dan|sekarang) )+/,'').replace(/(?: ya| dong| sih| nih| kak)+$/,'')
+ if(/^(?:cari(?:kan|in)?|cek|telusuri|search|periksa|lihat|verifikasi)(?: lagi| ulang| yang tadi| itu| jawabannya| sumbernya)?(?: di| lewat| melalui| pakai)? (?:internet|web|google|duckduckgo)(?: lagi| yang tadi| itu)?$|^(?:cari lagi|cek lagi|cari yang tadi|sumbernya|apa sumbernya|ada sumbernya|sumbernya apa|mana sumbernya|kasih sumbernya|cari sumbernya)$/.test(q))return 'ulang'
+ if(/^(?:di mana|dimana|letaknya di mana|lokasinya|lokasinya di mana|lokasinya dimana|di mana lokasinya|dimana lokasinya|alamatnya|alamatnya di mana)$/.test(q))return 'lokasi'
+ if(/^(?:kapan (?:didirikan|berdiri|dibangun)|berdiri (?:sejak )?kapan|tahun berapa berdiri)$/.test(q))return 'tahun berdiri'
+ if(/^(?:siapa pendirinya|pendirinya siapa|siapa yang mendirikan)$/.test(q))return 'pendiri'
+ if(/^(?:berapa biayanya|biayanya berapa|berapa biaya kuliahnya|biaya kuliahnya berapa)$/.test(q))return 'biaya'
+ if(/^(?:sejarahnya|bagaimana sejarahnya|gimana sejarahnya)$/.test(q))return 'sejarah'
+ if(/^(?:apa saja jurusannya|jurusannya apa saja|jurusannya apa aja|jurusannya|ada jurusan apa saja)$/.test(q))return 'jurusan'
+ return null
+}
+function contextTurn(text,history,now=new Date(),zone){
+ const s=words(text)
+ if(/^(?:apa (?:pertanyaan|pertanyaanku|yang aku tanyakan) (?:tadi|sebelumnya)|(?:tadi )?(?:aku|saya) (?:tadi )?(?:tanya|nanya|bertanya) apa(?: tadi)?|pertanyaanku tadi apa)$/.test(s))
+   return [history[0]?'Pertanyaanmu sebelumnya “'+history[0].q+'”.':'Belum ada pertanyaan sebelumnya di chat ini.','Memori sesi']
+ const kind=followKind(text)
+ const direct=calendarRequest(text,now,zone)
+ const brief=/^(?:(?:kalau|kalo|terus|lalu|dan) )?(?:besok|lusa|kemarin|hari ini)(?: dong| ya)?$/.test(words(text))
+ if(!kind&&direct&&!brief)return [direct.text,'Kalender lokal']
+ if(!kind&&!brief)return null
+ const clarify=['Topik mana yang ingin kamu cari? Sebutkan nama atau kata kuncinya.','Klarifikasi']
+ let previous,detail=kind
+ for(const item of history.slice(0,12)){
+   if(item.image||item.mode==='raw'||(item.mode==='local'&&kind)||/Catatan pribadi|Memori sesi|Daftar sesi|Terminal|Bacaan lokal/.test(item.source||''))break
+   const prev=followKind(item.q)
+   if(prev){if(detail==='ulang')detail=prev;continue}
+   if(/^(?:oke|ok|makasih|terima kasih|sip|baik|iya|ulangi jawaban tadi|tadi aku tanya apa)$/.test(words(item.q)))continue
+   previous=item
+   break
+ }
+ if(previous){
+   const old=clean(previous.q)
+   const cal=calendarRequest(old,now,zone)
+   if(brief&&/^cuaca [a-z ]+$/i.test(old)){
+     const city=old.replace(/^cuaca /,'').replace(/ (?:hari ini|besok|lusa|kemarin)$/,'')
+     if(/^[a-z]{3,}(?: [a-z]{3,}){0,2}$/.test(city)&&fadWeb.automatic(old,['','Bantuan']))
+       return ['Prakiraan cuaca perlu akses internet.','Konteks web',null,'cuaca '+city+' '+words(text).match(/besok|lusa|kemarin|hari ini/)[0]]
+   }
+   if(brief&&cal)return [calendarRequest(text,now,cal.zone).text,'Kalender lokal']
+   if(kind&&cal&&detail==='ulang')return [cal.text,'Konteks web',null,cal.query]
+   if(kind&&cal)return clarify
+   if(kind){
+     const raw=previous.original||previous.q
+     if(raw.length>140||/[\r\n@{}<>:=/]/.test(raw)||/\b(?:nama|tinggal|alamat|sakit|aku|saya|gue|gw|kamu|kode|daftar|ringkas|berdasarkan|chat|ingat|simpan|jalankan|terminal|email|akun|hidupku|pribadi)\b/i.test(raw))return clarify
+     const safe=fadWeb.automatic(raw,['','Bantuan'])
+     if(!safe)return clarify
+     const candidate=safe.replace(/^(?:apa itu|apa arti|siapa itu|siapakah|siapa|jelaskan(?: tentang)?|jelasin(?: tentang)?|tentang|profil|informasi tentang|lokasi|di mana|dimana) /i,'').replace(/ itu apa$/i,'')
+     if(!/^[\p{L}\d][\p{L}\d .-]{1,90}$/u.test(candidate))return clarify
+     const publicTopic=previous.web?.sources?.length||previous.topic||/^[A-Z]{2,10}$/.test(raw)||/^(?:apa itu|siapa itu|siapakah|siapa|jelaskan|jelasin|profil|cari|kapan|bagaimana|kenapa|mengapa|cuaca|harga|berita|di mana|dimana|universitas|gunung|danau|kota|provinsi|sejarah|galaksi|apa arti|berapa) /i.test(old)||/ itu apa$/.test(old)
+     if(!publicTopic)return clarify
+     const target=detail==='ulang'?safe:detail+' '+candidate
+     return ['Untuk mencari “'+target+'”, aktifkan Asisten otomatis.','Konteks web',null,target]
+   }
+ }
+ if(brief)return [direct.text,'Kalender lokal']
+ return clarify
 }
 function tellTime(s,now){
  const zones=Object.entries(cityZones).filter(([,names])=>names.some(n=>(' '+s+' ').includes(' '+n+' ')))
@@ -629,9 +708,15 @@ function answer(q,history,mode,onChunk,original=q){
    if(/^(lagi|kembali)$/.test(body))return [db.halo,'Sapaan']
    q=body
  }
+ if(/^(?:ulangi|ulangi jawaban tadi|jawaban tadi apa|apa jawaban sebelumnya)$/.test(q)&&history[0]?.answer)return [history[0].answer,'Memori sesi',history[0].topic]
+ const related=contextTurn(q,history)
+ if(related){
+   if(related[1]==='Konteks web'&&mode==='local')return [related[3].startsWith('kalender ')?related[0]:'Mode Lokal saja tidak mengirim pencarian ke internet.','Lokal saja']
+   return related
+ }
  history=history.map(h=>({...h,q:userTurn(h.q)}))
  if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
-   return ['Transformer Fadhips 2.0 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model gambar dihitung terpisah.','Profil lokal']
+   return ['Transformer Fadhips 2.1 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model gambar dihitung terpisah.','Profil lokal']
  const lesson=additionalLesson(q,history)
  if(lesson)return lesson
  if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){
@@ -698,4 +783,4 @@ function answer(q,history,mode,onChunk,original=q){
  return ['Aku belum mengenali pertanyaan itu. Bisa sebutkan topik dan tujuanmu? Misalnya “beda RAM dan SSD” atau “contoh fotosintesis”.','Bantuan']
 }
 
-module.exports = {clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}
+module.exports = {contextTurn,calendarRequest,clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}
