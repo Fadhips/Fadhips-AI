@@ -1,0 +1,24 @@
+sequences 359 targets 27190
+100 1.829166
+200 1.37532
+300 0.880677
+sequences 162 targets 22191
+100 0.167264
+wrong tokens 429
+200 0.03873
+wrong tokens 300
+300 0.024737
+wrong tokens 182
+400 0.016668
+wrong tokens 100
+500 0.00858
+wrong tokens 31
+600 0.008984
+wrong tokens 32
+700 0.002311
+wrong tokens 12
+800 0.000728
+wrong tokens 5
+900 0.00053
+wrong tokens 0
+parameters 159187

@@ -18,7 +18,7 @@ const adultEnabled=process.env.FADHIPS_ADULT==='1'
 const Pixel = require('./pixel')
 const png = require('./png')
 const imageRoute = '/v1/images/generations'
-const models = ['fadhips', 'fadhips-raw']
+const models = ['fadhips', 'fadhips-raw', 'fadhips-code']
 const file = path.join(dir,'api.key')
 const freshKey = () => 'fdh_' + crypto.randomBytes(32).toString('base64url')
 
@@ -76,7 +76,7 @@ function inferLong(q,res,push){
 async function complete(data,res){
   if(!data||typeof data!=='object'||Array.isArray(data))return fail(res,400,'Kirim objek JSON.')
   const {model,messages}=data
-  if(!models.includes(model))return fail(res,400,'Gunakan model fadhips atau fadhips-raw.')
+  if(!models.includes(model))return fail(res,400,'Gunakan model fadhips, fadhips-code atau fadhips-raw.')
   if(Object.keys(data).some(k=>!['model','messages','stream','web'].includes(k)) ||
       (data.web!==undefined && typeof data.web!=='boolean') || (data.stream!==undefined && typeof data.stream!=='boolean'))
     return fail(res,400,'Hanya model, messages, serta web dan stream berupa boolean yang didukung.')
@@ -97,16 +97,17 @@ async function complete(data,res){
   const q=clean(messages.at(-1).content)
   const tokens=encode(q).length
   if(tokens>4093)return fail(res,400,'Batas masukan 4.093 token. Sisakan ruang untuk jawaban.')
+  const code=model==='fadhips-code'
   const raw=model==='fadhips-raw'
   const long=raw&&tokens>128
   if(long&&longActive)return fail(res,429,'Tunggu inferensi teks panjang sebelumnya selesai.')
   const command=messages.at(-1).content.trim().match(/^\/cari(?:\s+|$)([\s\S]*)/i)
   const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,12)
-  let local=!raw?answer(q,context,'auto',undefined,messages.at(-1).content):null
+  let local=!raw?answer(q,context,code?'code':'auto',undefined,messages.at(-1).content):null
   if(data.web===false&&local?.[1]==='Konteks web')local=[local[3].startsWith('kalender ')?local[0]:'Pencarian dinonaktifkan untuk permintaan ini.','Lokal saja']
   if(local?.[1]==='Terminal · siap')local=await terminal.execute(local[2])
   const automatic=!raw&&data.web!==false&&!command?web.automatic(messages.at(-1).content,local):null
-  if(!raw&&data.web!==false&&(command||automatic)){
+  if(!raw&&!code&&data.web!==false&&(command||automatic)){
     const searchQuery=command?command[1]:automatic
     const calendar=local?.[1]==='Konteks web'&&searchQuery.startsWith('kalender ')
     const sources=await lookup(searchQuery,res,calendar?local[0]:'')

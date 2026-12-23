@@ -27,6 +27,7 @@ with sync_playwright() as pw,TemporaryDirectory() as tmp:
  ask('hallo')
  for i,q in enumerate(['coba buat kode html sederhana','tambahkan css warna biru','tambahin tombol','tambahkan formulir nama']):
   t=ask(q)
+  assert 'Model kode · HTML' in t.inner_text()
   code=t.locator('pre').inner_text(timeout=3000)
   assert code.startswith('<!doctype html>') and 'Wikipedia' not in t.inner_text()
   t.get_by_text('Salin kode').click()
@@ -43,17 +44,21 @@ with sync_playwright() as pw,TemporaryDirectory() as tmp:
   if i:assert v.locator('h1').evaluate('e=>getComputedStyle(e).color')=='rgb(23, 78, 166)'
   if i==2:
    v.click('button')
-   assert 'berhasil' in v.inner_text('#pesan')
+   assert 'berhasil' in v.inner_text('p')
   if i==3:
    v.fill('input','Fadhil')
    v.click('button')
-   assert 'Halo, Fadhil!' in v.inner_text('#pesan')
+   assert 'Halo, Fadhil!' in v.inner_text('p')
   v.close()
  assert '56.' in ask('8 kali 7').inner_text()
  assert '60.' in ask('tambah 4').inner_text()
  ask('beda ram dan ssd')
  assert 'SSD' in ask('yang kedua').inner_text()
  assert 'SSD' in ask('contohnya').inner_text()
+ p.select_option('#mode','code')
+ assert 'range(1, 12 + 1, 2)' in ask('Buat Python ganjil sampai 12').inner_text()
+ assert 'i <= 12' in ask('versi js').inner_text()
+ assert 'i = 2' in ask('ubah jadi genap').inner_text()
  assert not errors and not calls,(errors,calls)
  print('PASS')
  b.close()

@@ -1,6 +1,6 @@
-# Fadhips AI 2.2
+# Fadhips AI 2.3
 
-Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
+Server lokal dengan bobot teks 2.2, model kode 2.3 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
 ## Mulai di Linux Mint
 
@@ -46,6 +46,7 @@ unset KEY
 Baca teks dalam choices[0].message.content. Field fadhips_source menjelaskan asal jawaban. Bentuk permintaan mengikuti sebagian format Chat Completions OpenAI. Tidak ada koneksi ke OpenAI. Gunakan klien backend atau desktop yang mengizinkan konfigurasi URL dan payload. Server tidak mengaktifkan CORS.
 
 - fadhips memakai Transformer, kamus, kalkulator, contoh kode, klasifikasi topik dan aturan memori sederhana. Sertakan pesan sebelumnya dalam messages jika perlu. Tidak ada riwayat server antarpermintaan.
+- `fadhips-code` memakai model kode lokal tanpa pencarian, eksekusi terminal atau penggantian dengan templat. Jika fitur belum dikenali, respons dapat meminta klarifikasi. Sertakan jawaban terakhir untuk perubahan halaman atau perulangan.
 - fadhips-raw menggunakan Transformer 5.228.400 parameter saja dari pesan terakhir. Model edukasi kecil ini bisa menghasilkan jawaban keliru. Konteks berisi 4.096 token. Dua penanda dipakai sebelum keluaran. Batas masukan 4.093 token BPE dan keluaran paling banyak 192 token atau sisa konteks. Sisakan setidaknya 192 posisi untuk jawaban dengan mengirim maksimal 3.902 token. Hanya satu inferensi mentah panjang di atas 128 token dapat berjalan bersamaan per server. HTTP 429 berarti server sedang menangani permintaan panjang lain.
 - Kirim objek JSON hingga 128 KiB berisi model dan messages. Gunakan 1 sampai 25 pesan teks dengan role user atau assistant, maksimal 32.768 karakter per pesan dan 4.093 token pada pertanyaan terakhir. Pesan terakhir harus user. Tambahkan `"stream": true` untuk SSE atau hilangkan untuk JSON biasa. Parameter lain, peran system, unggahan media dan tools tidak didukung.
 - Respons 401 menandakan masalah autentikasi, 400 berarti format atau parameter salah, 413 berarti isi terlalu besar, dan 415 berarti tipe konten salah.
@@ -180,6 +181,6 @@ Gunakan model fadhips dan kirim riwayat chat yang sama. Contoh permintaan:
 
 Perhitungan kalender mengikuti zona waktu server API. Setel TZ=Asia/Jakarta saat memulai server jika diperlukan. Untuk antarmuka web, kalender mengikuti zona waktu browser. Pencarian dapat memakai topik sebelumnya. Respons internet menyertakan search_query. Jika pencarian kalender gagal, pesan kesalahan HTTP 502 memuat tanggal yang dihitung lokal. Untuk percakapan pribadi gunakan web bernilai false.
 
-## Kode lokal dan rujukan 2.2
+## Kode lokal dan rujukan 2.3
 
-Gunakan model `fadhips` dan kirim `coba buat kode html sederhana`. Isi `choices[0].message.content` berupa dokumen HTML tanpa pagar Markdown. Jika `fadhips_source` bernilai `Kode lokal · HTML`, tampilkan hasil sebagai teks dan tawarkan unduhan. Jangan sisipkan respons ke DOM sebagai HTML aktif. Kirim kembali pertanyaan dan jawaban di `messages` sebelum meminta “tambahkan tombol”. Tanpa pesan sebelumnya, API tidak mengetahui kode apa yang ingin diubah. Gunakan `web: false` untuk menonaktifkan pencarian sepenuhnya.
+Gunakan model `fadhips-code` atau `fadhips` dan kirim `coba buat kode html sederhana`. Isi `choices[0].message.content` berupa dokumen HTML tanpa pagar Markdown. Jika `fadhips_source` bernilai `Model kode · HTML`, tampilkan hasil sebagai teks dan tawarkan unduhan. Jangan sisipkan respons ke DOM sebagai HTML aktif. Kirim kembali pertanyaan dan jawaban di `messages` sebelum meminta “tambahkan tombol”. Tanpa pesan sebelumnya, API tidak mengetahui kode apa yang ingin diubah. Gunakan `web: false` untuk menonaktifkan pencarian sepenuhnya.

@@ -664,60 +664,104 @@ function trainedChat(q){
  const output=generate(q)
  return output===target?[output,'Transformer · sesuai materi']: [target,'Materi lokal · percakapan']
 }
-const snippets={'faktorial':'import math\nprint(math.factorial(5))','ganjil':'for n in range(1, 11, 2):\n    print(n)','genap':'for n in range(2, 11, 2):\n    print(n)','luas persegi':'sisi = 5\nprint(sisi ** 2)','rata-rata':'nilai = [75, 80, 90]\nprint(sum(nilai) / len(nilai))','input':'nama = input("Nama kamu? ")\nprint("Halo", nama)','penjumlahan':'a, b = 3, 5\nprint(a + b)','perulangan':examples.loop}
-// Teaching templates only. Never interpolate user text into runnable markup.
-function codeRequest(q,history){
- const s=words(q)
- const prev=history[0]?.answer||''
- const edit=/^(?:(?:tolong|coba|terus|lalu|sekarang) )*(?:tambah(?:kan|in)?|kasih|pakai|pake|ubah|ganti|beri|buat jadi|bikin jadi|jadikan|hapus|hilangkan)\b/.test(s)&&prev.startsWith('<!doctype html>')&&/\b(?:css|style|desain|tombol|button|javascript|js|form|formulir|warna|biru|hijau|merah|hitam|ungu|interaktif|input)\b/.test(s)
- const lang=/\b(?:html5?|halaman web|website|situs web|landing page|(?:buat|buatkan|bikin|kode) web)\b/.test(s)
- const code=/\b(?:kode|koding|coding|source code|script|skrip|code)\b/.test(s)
- const program=/\bprogram (?:sederhana|faktorial|genap|ganjil|untuk menghitung|python|javascript)\b/.test(s)
- const action=/\b(?:buat(?:kan|in)?|bikin(?:kan|in)?|tulis(?:kan|in)?|berikan|kasih|contoh|minta|generate|create|make)\b/.test(s)
- if(!edit&&(!action&&!/^(?:kode|contoh|program|script) /.test(s)||!program&&!code&&!lang&&!/\b(?:css|javascript|js|python)\b/.test(s)))return null
- if(!edit&&/^(?:apa|siapa|kenapa|mengapa|cari|carikan|telusuri|jelaskan|jalankan|eksekusi|run|cek)\b|\b(?:jalankan|berita|kode pos|kode negara|kode morse|kode promo|kode etik|kode otp)\b/.test(s))return null
- const ask=text=>[text,'Klarifikasi']
- if(!lang&&!edit){
-   if(/\b(?:game|login|database|kalkulator|backend|chatbot|dashboard|scraping|bot|aplikasi)\b/.test(s))
-     return ask('Aku belum bisa menyusun program itu secara lengkap. Mau contoh fungsi atau perulangan Python dan JavaScript?')
-   if(!/\b(?:js|javascript|css)\b/.test(s)){
-
-     for(const [key,body] of Object.entries(snippets)){
-       if((' '+s+' ').includes(' '+words(key)+' '))return [body,'Kode lokal · Python']
-     }
+const coder=require('./model/coder.json')
+let codeWeights
+function decodeCode(keys){
+ if(!codeWeights)codeWeights=coder.weights.map(s=>new Float32Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer))
+ const [embedding,w1,b1,w2,b2,w3,b3]=codeWeights
+ const width=coder.shapes[0][1],start=coder.context*width
+ const x=new Float32Array(start+coder.features.length)
+ coder.features.forEach((f,i)=>{if(keys.includes(f))x[start+i]=4})
+ for(let i=0;i<start;i+=width)x.set(embedding.subarray(0,width),i)
+ const a=new Float32Array(b1.length),b=new Float32Array(b2.length),scores=new Float32Array(b3.length)
+ function layer(input,w,bias,out,activate=true){
+   let pos=0
+   for(let i=0;i<out.length;i++){
+     let v=bias[i]
+     for(let j=0;j<input.length;j++)v+=input[j]*w[pos++]
+     out[i]=activate?Math.max(0,v):v
    }
-   if(/\b(?:python|javascript|js)\b/.test(s)){
-     const py=s.includes('python')
-     const print=py?'print':'console.log'
-     let body
-     if(/\b(?:tambah|penjumlahan|fungsi)\b/.test(s))body=py?'def tambah(a, b):\n    return a + b\n\nprint(tambah(2, 3))':'function tambah(a, b) {\n  return a + b;\n}\nconsole.log(tambah(2, 3));'
-     else if(/\b(?:loop|perulangan)\b/.test(s))body=py?'for i in range(1, 6):\n    print(i)':'for (let i = 1; i <= 5; i++) console.log(i);'
-     else if(/\b(?:sederhana|dasar|simple|simpel|hello|halo|pemula|mudah)\b/.test(s)||/(?:python|js|javascript)$/.test(s)&&s.split(' ').length<=4)body=print+'("Halo, dunia!")'
-     if(body)return [body,py?'Kode lokal · Python':'Kode lokal · JavaScript']
-   }
-   if(/\bcss\b/.test(s))return ['body {\n  font: 18px system-ui;\n  color: #103c36;\n  background: #effaf6;\n}\nh1 { color: #06705d; }','Kode lokal · CSS']
-   if(/\b(?:cetak|print) (?:halo|hello world)\b/.test(s))return null
-   return ask('Mau membuat apa dan pakai bahasa apa? Aku bisa memberi contoh halaman HTML, gaya CSS, atau program dasar Python dan JavaScript.')
  }
- if(/\b(?:game|login|database|toko|ecommerce|kalkulator|backend|api|chatbot|dashboard)\b/.test(s))
-   return ask('Aku belum punya contoh lengkap untuk aplikasi itu. Mau mulai dengan halaman HTML, formulir nama, atau tombol interaktif?')
- const keep=edit?prev:''
- const remove=/\b(?:hapus|hilangkan|tanpa)\b/.test(s)
- const feature=(pattern,marker)=>pattern.test(s)?!remove:keep.includes(marker)
- const button=feature(/\b(?:tombol|button|javascript|js|interaktif)\b/,'<button')
- const form=feature(/\b(?:form|formulir|input)\b/,'<form')
- const styled=feature(/\b(?:css|warna|berwarna|desain|style|styling|modern|cantik|bagus|keren|rapi)\b/,'<style>')
- const colors={biru:'#174ea6',merah:'#ac2332',hijau:'#06705d',ungu:'#673ab7',hitam:'#181818'}
- const color=colors[s.split(' ').find(w=>Object.hasOwn(colors,w))]||keep.match(/h1 \{ color: (#[a-f0-9]+)/)?.[1]||'#06705d'
- const lines=['<!doctype html>','<html lang="id">','<head>','  <meta charset="utf-8">','  <meta name="viewport" content="width=device-width, initial-scale=1">','  <title>Halaman pertamaku</title>']
- if(styled||Object.keys(colors).some(w=>s.split(' ').includes(w)))lines.push('  <style>','    body { max-width: 42rem; margin: 10vh auto; padding: 1rem; font: 18px/1.6 system-ui; background: #f6f8fa; }','    h1 { color: '+color+'; }','    button, input { padding: .6rem; font: inherit; }','  </style>')
- lines.push('</head>','<body>','  <h1>Halo, dunia!</h1>','  <p id="pesan">Ini halaman web pertamaku.</p>')
- if(form)lines.push('  <form>','    <label>Nama <input id="nama" required></label>','    <button type="submit">Sapa</button>','  </form>')
- else if(button)lines.push('  <button type="button">Klik aku</button>')
- if(form||button)lines.push('  <script>',"    const pesan = document.querySelector('#pesan');",form?"    document.querySelector('form').onsubmit = event => {\n      event.preventDefault();\n      pesan.textContent = 'Halo, ' + document.querySelector('#nama').value + '!';":"    document.querySelector('button').onclick = () => {\n      pesan.textContent = 'Tombol berhasil diklik!';",'    };','  <\/script>')
- return [lines.concat('</body>','</html>').join('\n'),'Kode lokal · HTML','html']
+ let text=''
+ for(let step=0;step<384;step++){
+   layer(x,w1,b1,a)
+   layer(a,w2,b2,b)
+   layer(b,w3,b3,scores,false)
+   let best=0
+   for(let i=1;i<scores.length;i++)if(scores[i]>scores[best])best=i
+   if(best===1)return text
+   if(best<3)return ''
+   text+=coder.tokens[best]
+   x.copyWithin(0,width,start)
+   x.set(embedding.subarray(best*width,(best+1)*width),start-width)
+ }
+ return ''
 }
 
+// Resolve request features only. The decoder supplies every output token.
+function codeRequest(q,history,only=false){
+ const s=words(q)
+ const last=history[0]?.answer||''
+ // A previous program supplies only recognised task features, never executable input.
+ const prevLoop=last.match(/^for i in range\(([012]), (\d+) \+ 1, ([12])\):/)||
+   last.match(/^for \(let i = ([012]); i <= (\d+); i \+= ([12])\)/)
+ const prevOp=last.match(/^(?:def|function) (tambah|kurang|kali|bagi)\(a, b\)/)
+ const change=(prevLoop||prevOp)&&/^(?:(?:tolong|sekarang|coba|kalau|ubah|ganti|buat|bikin|pakai|pake|ke|jadi|versi|dalam|yang|hanya|angka|sampai|hingga|batasnya|bilangan|dong|saja|dari|bahasa|js|javascript|python|genap|ganjil|tambah|kurang|kali|bagi|\d+) )*(?:javascript|js|python|genap|ganjil|tambah|kurang|kali|bagi|aja|saja|dong|\d+)$/.test(s)
+ const edit=/^(?:(?:tolong|coba|terus|lalu|sekarang) )*(?:tambah(?:kan|in)?|kasih|pakai|pake|ubah|ganti|beri|buat jadi|bikin jadi|jadikan|hapus|hilangkan)\b/.test(s)&&last.startsWith('<!doctype html>')&&/\b(?:css|style|desain|tombol|button|javascript|js|form|formulir|warna|biru|hijau|merah|hitam|ungu|jingga|interaktif|input|profil|produk)\b/.test(s)
+ const html=edit||/\b(?:html5?|halaman web|website|situs web|landing page|(?:buat|buatkan|bikin|kode) web)\b/.test(s)
+ const code=/\b(?:kode|koding|coding|source code|script|skrip|code|program|python|css|javascript|js)\b/.test(s)
+ const action=/\b(?:buat(?:kan|in)?|bikin(?:kan|in)?|tulis(?:kan|in)?|berikan|kasih|contoh|minta|generate|create|make)\b/.test(s)
+ const ask=text=>[text,'Klarifikasi']
+ const help=()=>ask('Fitur itu belum tersedia di JavaScript. Coba pakai Python.')
+ if(!only&&!edit&&!change){
+   if(!html&&!code||!action&&!/^(?:kode|contoh|program|script) /.test(s))return null
+   if(/^(?:apa|siapa|kenapa|mengapa|cari|carikan|telusuri|jelaskan|jalankan|eksekusi|run|cek)\b|\b(?:jalankan|berita|kode pos|kode negara|kode morse|kode promo|kode etik|kode otp)\b/.test(s))return null
+ }
+ if(/\b(?:game|login|database|toko|ecommerce|backend|api|chatbot|dashboard|scraping|bot|kalkulator|aplikasi|server|animasi|navbar|gambar|video)\b/.test(s))
+   return ask('Proyek itu belum didukung model kode. Mau contoh HTML dengan formulir nama atau fungsi hitung Python?')
+ const colors={biru:'#174ea6',merah:'#ac2332',hijau:'#06705d',ungu:'#673ab7',hitam:'#181818',jingga:'#bc4500'}
+ const chosen=s.split(' ').find(w=>Object.hasOwn(colors,w))
+ const prev=edit?last:''
+ const color=chosen||Object.keys(colors).find(c=>prev.includes(colors[c]))||'hijau'
+ function emit(language,...keys){
+   const output=decodeCode([language.toLowerCase(),...keys])
+   if(!output)return ask('Model belum menuntaskan kode. Coba permintaan lebih sederhana.')
+   return [output,'Model kode · '+language,language.toLowerCase()]
+ }
+ if(html){
+   const remove=/\b(?:hapus|hilangkan|tanpa)\b/.test(s)
+   const ui=/\b(?:form|formulir|input)\b/.test(s)?'form':/\b(?:tombol|button|javascript|js|interaktif)\b/.test(s)?'tombol':''
+   const control=ui?(remove?'':ui):prev.includes('<form>')?'form':prev.includes('<button')?'tombol':''
+   const style=chosen||/\b(?:css|warna|berwarna|desain|style|styling|modern|cantik|bagus|keren|rapi)\b/.test(s)?!remove:prev.includes('<style>')
+   const topic=s.match(/\b(profil|produk|belajar)\b/)?.[1]||prev.match(/<h1>(Profil|Produk|Belajar)/)?.[1].toLowerCase()||'halo'
+   return emit('HTML',topic,style?color:'',control)
+ }
+ if(/\bcss\b/.test(s))return emit('CSS',color)
+ const py=/\bpython\b/.test(s)
+ const js=/\b(?:javascript|js)\b/.test(s)||change&&!py&&/^(?:function|for \()/.test(last)
+ const lang=js?'JavaScript':'Python'
+ const loop=change&&prevLoop||/\b(?:perulangan|loop|looping|ulangi|ganjil|genap|deret)\b/.test(s)
+ if(loop){
+   const numbers=s.match(/\d+/g)||[]
+   const n=numbers.at(-1)||change&&prevLoop?.[2]||'5'
+   const prior=change&&prevLoop?(prevLoop[1]==='0'?'nol':prevLoop[3]==='1'?'loop':prevLoop[1]==='2'?'genap':'ganjil'):'loop'
+   const task=s.includes('genap')?'genap':s.includes('ganjil')?'ganjil':numbers.length>1&&numbers[0]==='0'?'nol':prior
+   if(!['3','5','7','8','10','12','15','20'].includes(n)||numbers.length>2||numbers.length===2&&!['0','1'].includes(numbers[0]))
+     return ask('Pilih batas akhir 3, 5, 7, 8, 10, 12, 15 atau 20, dimulai dari 0 atau 1.')
+   const result=emit(lang,task,n)
+   if(!result[0].includes(js?'<= '+n+';':', '+n+' + 1'))return ask('Hasil model belum sesuai batas yang diminta. Coba angka lain.')
+   return result
+ }
+ for(const [pat,key] of [[/penjumlahan|tambah|jumlahkan/,'tambah'],[/kurang/,'kurang'],[/perkalian|kali/,'kali'],[/bagi/,'bagi']])
+   if(pat.test(s))return emit(lang,key)
+ for(const [pat,key] of [[/faktorial/,'faktorial'],[/rata rata/,'rata'],[/luas persegi/,'persegi'],[/input/,'input'],[/binary search|pencarian biner/,'biner'],[/urut|sorting/,'urut'],[/json/,'json']])
+   if(pat.test(s))return js?help():emit('Python',key)
+ if(change&&prevOp)return emit(lang,prevOp[1])
+ if(/\b(?:fungsi|function)\b/.test(s)&&(js||py))return emit(lang,'tambah')
+ if((js||py)&&(/\b(?:sederhana|dasar|simple|simpel|hello|halo|pemula|mudah)\b/.test(s)||s.split(' ').length<=4))return emit(lang,'halo')
+ if(!only&&/\b(?:cetak|print) (?:halo|hello world)\b/.test(s))return null
+ return ask('Mau membuat apa dan pakai bahasa apa? Aku bisa membantu dengan HTML, CSS, Python, dan JavaScript dasar.')
+}
 function selectedSubject(q,history){
  const pick=s=>words(s).match(/^(?:(?:kalau|kalo|terus|lalu|jelaskan|jelasin|contoh|contohnya|maksud) )*yang (pertama|kedua|ke 2|ke 1|terakhir)(?: itu| apa| gimana| dong| contohnya| apa contohnya| aja| ya)*$/)
  const m=pick(q)
@@ -799,6 +843,7 @@ function readPassage(raw){
 }
 function answer(q,history,mode,onChunk,original=q){
  if(q.length>900&&encode(q).length>maxPrompt)return ['Masukan terlalu panjang. Batasnya 4.093 token. Tiga posisi lain disediakan untuk kontrol dan awal jawaban.','Batas konteks']
+ if(mode==='code')return codeRequest(q,history,true)
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
  const passage=readPassage(original)
@@ -820,7 +865,7 @@ function answer(q,history,mode,onChunk,original=q){
  }
  history=history.map(h=>({...h,q:userTurn(h.q)}))
  if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
-   return ['Transformer Fadhips 2.2 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model gambar dihitung terpisah.','Profil lokal']
+   return ['Transformer Fadhips 2.3 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model kode punya 159.187 parameter tersendiri. Model gambar dihitung terpisah.','Profil lokal']
  const lesson=selectedSubject(q,history)||lessonTurn(q,history)||additionalLesson(q,history)
  if(lesson)return lesson
  if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){
@@ -880,10 +925,6 @@ function answer(q,history,mode,onChunk,original=q){
  if(/^(?:halo |hai )?(?:siapa (?:kamu|namamu)|kamu (?:ini )?siapa)(?: fadhips)?$/.test(q))return ['Aku Fadhips, chatbot kecil untuk belajar AI.','Profil lokal']
  if(/^(?:cetak|tampilkan|print) (halo|hello world) di python$/.test(q))return ['Gunakan print("'+(q.includes('hello')?'Hello world':'Halo')+'") di Python.','Contoh Python']
  if(/^(?:(?:buatkan|beri|kasih|tulis) )?(?:contoh )?(?:kode |program )?(?:cetak|print|tampilkan) (?:halo|hello world)(?: di python)?$/.test(q))return [q.includes('hello')?'print("Hello world")':'print("Halo")','Contoh Python']
- if(/^(?:buatkan |contoh |kode |program |python |cara )/.test(q)){
-
- for(let [k,v] of Object.entries(snippets))if(q.includes(k))return [v,'Contoh Python']
- }
  if(/^(halo|hai|hei|pagi|malam|siang|sore)( fadhips)?$/.test(q))return ['Halo! Mau mencoba Python atau Studio media?','Sapaan']
  const similar=paraphrase(q,history)
  if(similar)return similar
@@ -894,4 +935,4 @@ function answer(q,history,mode,onChunk,original=q){
  return ['Aku belum mengenali pertanyaan itu. Bisa sebutkan topik dan tujuanmu? Misalnya “beda RAM dan SSD” atau “contoh fotosintesis”.','Bantuan']
 }
 
-module.exports = {contextTurn,calendarRequest,clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}
+module.exports = {decodeCode,contextTurn,calendarRequest,clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}

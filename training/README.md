@@ -1,3 +1,7 @@
+# Pelatihan kode 2.3
+
+[Model kode, data dan evaluasi](LATIHAN-2.3.md)
+
 # Latihan bahasa Indonesia 2.2
 
 [Laporan dan cara mengulang eksperimen](LATIHAN-2.2.md)

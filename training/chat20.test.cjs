@@ -107,3 +107,18 @@ test('Permintaan kode menghasilkan berkas lokal tanpa pencarian',()=>{
  assert.doesNotMatch(answer('apa itu html',[],'auto')[0],/^<!doctype/)
  assert.match(answer('buat kode html sederhana',[],'local')[0],/<html/)
 })
+
+test('Model kode menghasilkan perulangan lintas bahasa dan menolak batas yang belum didukung',()=>{
+ const history=[]
+ for(const [q,re] of [['tolong bikin kode Python ganjil sampai 12',/range\(1, 12 \+ 1, 2\)/],['versi js',/let i = 1; i <= 12; i \+= 2/],['ubah jadi genap',/let i = 2; i <= 12; i \+= 2/],['sampai 20',/i <= 20/]]){
+   const result=answer(clean(q),history,'auto')
+   assert.match(result[0],re)
+   assert.match(result[1],/^Model kode/)
+   assert.equal(web.automatic(q,result),null)
+   history.unshift({q,answer:result[0]})
+ }
+ assert.equal(answer('sampai 13',history,'code')[1],'Klarifikasi')
+ assert.equal(answer('versi js',[],'auto')[1].startsWith('Model kode'),false)
+ assert.equal(answer('buat html login',[],'code')[1],'Klarifikasi')
+ assert.match(answer('buat html produk merah dengan tombol',[],'code')[0],/#ac2332.*Produk kami.*<button/s)
+})

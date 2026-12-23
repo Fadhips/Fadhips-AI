@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 2.2
+# Fadhips AI 2.3
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -30,9 +30,21 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Kode dan percakapan 2.2
+## Model kode 2.3
 
-Ketik **coba buat kode html sederhana** di Asisten otomatis atau Lokal saja. Pilih **Unduh index.html**, lalu buka hasilnya di browser. Lanjutkan dengan **tambahkan CSS warna biru** dan **tambahin tombol**. Asisten merakit contoh dari templat lokal tanpa mengirim permintaan kode yang dikenali ke mesin pencari. Contoh Python, JavaScript dan CSS juga bisa disalin dan diunduh. Kemampuan ini terbatas pada pola latihan dasar.
+Pilih **Model kode** untuk menulis kode tanpa pencarian internet. Asisten otomatis dan Lokal saja juga memakainya saat mengenali permintaan yang sesuai. Tombol **Salin kode** dan **Unduh** tersedia pada keluaran model. Periksa dahulu sebelum menjalankan berkas.
+
+| Coba kirim | Lanjutan dalam chat yang sama |
+|---|---|
+| Coba buat kode HTML sederhana | Tambahkan CSS warna biru → tambah tombol |
+| Buat HTML profil dengan formulir | Ganti warna jadi ungu |
+| Bikin Python ganjil sampai 12 | Versi JS → ubah jadi genap → sampai 20 |
+| Buat fungsi tambah Python | Ubah ke JavaScript |
+| Buat kode CSS merah | |
+
+Model kode 159.187 parameter menghasilkan teks dari bobot lokal. Bahasa dan fitur yang diminta dipilih melalui aturan. Dukungan masih terbatas pada halaman demonstrasi, CSS dasar, fungsi aritmetika, contoh Python dan perulangan sederhana. Pilihan batas akhir perulangan adalah 3, 5, 7, 8, 10, 12, 15 dan 20. Permintaan yang tidak dikenali dapat menghasilkan contoh yang tidak sesuai. Model ini belum mampu mengembangkan aplikasi bebas. **Transformer murni** tetap memakai model bahasa 2.2.
+
+[Laporan model dan hasil pengujian 2.3](training/LATIHAN-2.3.md)
 
 Coba **beda RAM dan SSD** → **yang kedua** → **contohnya**, atau **8 kali 7** → **tambah 4** → **bagi 3**. Untuk hitungan berantai, asisten memakai angka dari jawaban terakhir yang berbentuk “Hasilnya …”. Untuk materi belajar, asisten memeriksa keluaran model terhadap acuan lokal.
 
@@ -124,7 +136,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.2** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.3** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
