@@ -62,3 +62,48 @@ test('Kosakata 2.0, konteks panjang, dan percakapan lokal',()=>{
   assert.equal(web.automatic(doc,result),null)
   assert.equal(web.automatic('Ringkas teks: berita hari ini',answer('ringkas teks: berita hari ini',[],'auto')),null)
 })
+
+test('Dua topik, rujukan berurutan, perubahan topik dan batas sesi',()=>{
+ const history=[]
+ function ask(q){
+   const result=answer(q,history,'auto')
+   assert.equal(web.automatic(q,result),null,q)
+   const [a,source,topic]=result
+   history.unshift({q,answer:a,topic,source})
+   return a
+ }
+ ask('beda ram dan ssd')
+ assert.match(ask('yang pertama'),/RAM/)
+ assert.match(ask('kalau yang kedua'),/SSD/)
+ assert.match(ask('contohnya dong'),/SSD/)
+ ask('apa itu binary search')
+ assert.match(ask('beri contoh dong'),/1, 3, 5/)
+ assert.match(ask('maksudnya apa'),/terurut/)
+ ask('apa itu github')
+ assert.match(ask('kasih contoh'),/Issues/)
+ assert.match(answer('yang kedua',[],'auto')[0],/dua topik/)
+ assert.match(answer('contohnya',[{q:'halo'},...history],'auto')[0],/topik apa/)
+})
+test('Hitungan bertahap memakai hasil terakhir dan berhenti bila berganti topik',()=>{
+ let h=[]
+ for(const [q,expected] of [['8 kali 7','56'],['lalu tambah 4','60'],['hasilnya dibagi 3','20'],['kurangi 0,5','19,5'],['kali 2','39']]){
+   const [a]=answer(q,h,'auto')
+   assert.equal(a,'Hasilnya '+expected+'.')
+   h.unshift({q,answer:a})
+ }
+ assert.match(answer('bagi 0',h,'auto')[0],/nol/)
+ assert.match(answer('kali 2',[{q:'halo',answer:'Halo!'},...h],'auto')[0],/awal/)
+ assert.match(answer('kali 2',[],'auto')[0],/awal/)
+})
+
+test('Permintaan kode menghasilkan berkas lokal tanpa pencarian',()=>{
+ const h=[]
+ for(const [q,match] of [['coba buat kode html sederhana',/^<!doctype html>.*<h1>.*<\/html>$/s],['tambahkan css warna biru',/#174ea6/],['tambahin tombol',/<button.*<\/script>/s],['buatkan website dengan formulir',/<form>/],['bikin kode python sederhana',/print/],['contoh kode javascript perulangan',/console.log/],['buat kode css',/body/],['buat kode',/bahasa apa/]]){
+   const result=answer(q,h,'auto')
+   assert.match(result[0],match,q)
+   assert.equal(web.automatic(q,result),null,q)
+   h.unshift({q,answer:result[0]})
+ }
+ assert.doesNotMatch(answer('apa itu html',[],'auto')[0],/^<!doctype/)
+ assert.match(answer('buat kode html sederhana',[],'local')[0],/<html/)
+})

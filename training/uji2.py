@@ -5,11 +5,12 @@ from lanjut import load,ROOT
 from latih2 import features
 
 @torch.inference_mode()
-def evaluate(base):
+def evaluate(base,sets=None,limit=64):
     net,bpe=load(base)
     net.eval()
     report={}
-    for group,rows in json.loads((ROOT/'hasil112.json').read_text())['sets'].items():
+    if sets is None:sets=json.loads((ROOT/'hasil112.json').read_text())['sets']
+    for group,rows in sets.items():
         seqs=[[1]+bpe.encode(r['q'])+[2] for r in rows]
         pending=list(range(len(rows)))
         while pending:
@@ -21,7 +22,7 @@ def evaluate(base):
             for i,tok in zip(pending,preds):
                 if tok<4:continue
                 seqs[i].append(tok)
-                if len(seqs[i])<64:nxt.append(i)
+                if len(seqs[i])<limit:nxt.append(i)
             pending=nxt
         out=[bpe.decode(x[x.index(2)+1:]).strip() for x in seqs]
         report[group]=[sum(r['output']==r['expected'] for r in rows),sum(r['expected']==a for r,a in zip(rows,out)),len(rows)]

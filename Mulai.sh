@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 pilihan=${1:-}
 if [[ -z "$pilihan" ]]; then
-  printf '%s\n' 'Fadhips AI 2.1' \
+  printf '%s\n' 'Fadhips AI 2.2' \
     '1  Ringan (bawaan) • Chat, Pixel dan Diffusion. Tanpa Python atau unduhan model foto.' \
     '2  Lengkap • Semua fitur ringan + SD-Turbo. Unduhan bobot 2,6 GB, siapkan 7 GB ruang kosong.' \
     '3  Terminal • Chat dan eksekusi Python di Docker sementara' \

@@ -1,0 +1,430 @@
+{
+  "model": {
+    "arti": [
+      57,
+      70
+    ],
+    "contoh": [
+      0,
+      70
+    ],
+    "lama": {
+      "variasi": [
+        36,
+        38
+      ],
+      "uji_bebas": [
+        18,
+        20
+      ],
+      "uji_baru": [
+        16,
+        20
+      ],
+      "dialog": [
+        17,
+        25
+      ],
+      "gaul": [
+        56,
+        59
+      ],
+      "gaul_baru": [
+        59,
+        59
+      ],
+      "materi": [
+        26,
+        60
+      ],
+      "pendek": [
+        39,
+        60
+      ],
+      "aksi": [
+        55,
+        55
+      ],
+      "ultra_a": [
+        30,
+        30
+      ],
+      "ultra_b": [
+        11,
+        30
+      ],
+      "ultra_c": [
+        26,
+        30
+      ]
+    },
+    "total": [
+      389,
+      486
+    ],
+    "html": [
+      {
+        "q": "coba buat kode html sederhana",
+        "match": false,
+        "output": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "bikinin html simpel",
+        "match": false,
+        "output": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "contoh halaman html untuk belajar",
+        "match": false,
+        "output": "ls mengatur ut."
+      },
+      {
+        "q": "tulis website sederhana dong",
+        "match": false,
+        "output": "Ty di Python adalah po untuk menyimpan mesi mencobagi dan menya mencobaan."
+      },
+      {
+        "q": "tolong buat kode html dasar",
+        "match": false,
+        "output": "SQL mengatur struktur isi halaman web."
+      }
+    ]
+  },
+  "400": {
+    "arti": [
+      60,
+      70
+    ],
+    "contoh": [
+      0,
+      70
+    ],
+    "lama": {
+      "variasi": [
+        37,
+        38
+      ],
+      "uji_bebas": [
+        18,
+        20
+      ],
+      "uji_baru": [
+        16,
+        20
+      ],
+      "dialog": [
+        14,
+        25
+      ],
+      "gaul": [
+        54,
+        59
+      ],
+      "gaul_baru": [
+        55,
+        59
+      ],
+      "materi": [
+        20,
+        60
+      ],
+      "pendek": [
+        39,
+        60
+      ],
+      "aksi": [
+        55,
+        55
+      ],
+      "ultra_a": [
+        30,
+        30
+      ],
+      "ultra_b": [
+        7,
+        30
+      ],
+      "ultra_c": [
+        27,
+        30
+      ]
+    },
+    "total": [
+      372,
+      486
+    ]
+  },
+  "800": {
+    "arti": [
+      62,
+      70
+    ],
+    "contoh": [
+      0,
+      70
+    ],
+    "lama": {
+      "variasi": [
+        37,
+        38
+      ],
+      "uji_bebas": [
+        17,
+        20
+      ],
+      "uji_baru": [
+        17,
+        20
+      ],
+      "dialog": [
+        17,
+        25
+      ],
+      "gaul": [
+        54,
+        59
+      ],
+      "gaul_baru": [
+        58,
+        59
+      ],
+      "materi": [
+        22,
+        60
+      ],
+      "pendek": [
+        45,
+        60
+      ],
+      "aksi": [
+        55,
+        55
+      ],
+      "ultra_a": [
+        30,
+        30
+      ],
+      "ultra_b": [
+        9,
+        30
+      ],
+      "ultra_c": [
+        28,
+        30
+      ]
+    },
+    "total": [
+      389,
+      486
+    ],
+    "html": [
+      {
+        "q": "coba buat kode html sederhana",
+        "match": false,
+        "output": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "bikinin html simpel",
+        "match": false,
+        "output": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "contoh halaman html untuk belajar",
+        "match": false,
+        "output": "ls -la"
+      },
+      {
+        "q": "tulis website sederhana dong",
+        "match": false,
+        "output": "Tuji adalah model bahasa besar yang belajar pola dari data."
+      },
+      {
+        "q": "tolong buat kode html dasar",
+        "match": false,
+        "output": "SQL adalah program untuk mengelola data dalam basis data relasion"
+      }
+    ]
+  },
+  "320": {
+    "arti": [
+      55,
+      70
+    ],
+    "contoh": [
+      6,
+      70
+    ],
+    "lama": {
+      "variasi": [
+        36,
+        38
+      ],
+      "uji_bebas": [
+        16,
+        20
+      ],
+      "uji_baru": [
+        15,
+        20
+      ],
+      "dialog": [
+        17,
+        25
+      ],
+      "gaul": [
+        53,
+        59
+      ],
+      "gaul_baru": [
+        56,
+        59
+      ],
+      "materi": [
+        14,
+        60
+      ],
+      "pendek": [
+        37,
+        60
+      ],
+      "aksi": [
+        54,
+        55
+      ],
+      "ultra_a": [
+        30,
+        30
+      ],
+      "ultra_b": [
+        7,
+        30
+      ],
+      "ultra_c": [
+        26,
+        30
+      ]
+    },
+    "total": [
+      361,
+      486
+    ],
+    "html": [
+      {
+        "q": "coba buat kode html sederhana",
+        "match": true,
+        "output": "<!doctype html>\n<html lang=\"id\">\n<title>Halo</title>\n<h1>Halo, dunia!</h1>\n</html>"
+      },
+      {
+        "q": "bikinin html simpel",
+        "match": true,
+        "output": "<!doctype html>\n<html lang=\"id\">\n<title>Halo</title>\n<h1>Halo, dunia!</h1>\n</html>"
+      },
+      {
+        "q": "contoh halaman html untuk belajar",
+        "match": true,
+        "output": "<!doctype html>\n<html lang=\"id\">\n<title>Halo</title>\n<h1>Halo, dunia!</h1>\n</html>"
+      },
+      {
+        "q": "tulis website sederhana dong",
+        "match": true,
+        "output": "<!doctype html>\n<html lang=\"id\">\n<title>Halo</title>\n<h1>Halo, dunia!</h1>\n</html>"
+      },
+      {
+        "q": "tolong buat kode html dasar",
+        "match": true,
+        "output": "<!doctype html>\n<html lang=\"id\">\n<title>Halo</title>\n<h1>Halo, dunia!</h1>\n</html>"
+      }
+    ]
+  },
+  "mix": {
+    "arti": [
+      60,
+      70
+    ],
+    "contoh": [
+      0,
+      70
+    ],
+    "lama": {
+      "variasi": [
+        36,
+        38
+      ],
+      "uji_bebas": [
+        16,
+        20
+      ],
+      "uji_baru": [
+        18,
+        20
+      ],
+      "dialog": [
+        18,
+        25
+      ],
+      "gaul": [
+        55,
+        59
+      ],
+      "gaul_baru": [
+        59,
+        59
+      ],
+      "materi": [
+        24,
+        60
+      ],
+      "pendek": [
+        43,
+        60
+      ],
+      "aksi": [
+        55,
+        55
+      ],
+      "ultra_a": [
+        30,
+        30
+      ],
+      "ultra_b": [
+        13,
+        30
+      ],
+      "ultra_c": [
+        29,
+        30
+      ]
+    },
+    "total": [
+      396,
+      486
+    ],
+    "html": [
+      {
+        "q": "coba buat kode html sederhana",
+        "match": false,
+        "output": "HTML mengatur struktur isi halaman web."
+      },
+      {
+        "q": "bikinin html simpel",
+        "match": false,
+        "output": "Artinya dalam."
+      },
+      {
+        "q": "contoh halaman html untuk belajar",
+        "match": false,
+        "output": "l mengatur struktur isikan isi halaman web."
+      },
+      {
+        "q": "tulis website sederhana dong",
+        "match": false,
+        "output": "Tuji adalah model bahasa besar yang belajar pola dari data."
+      },
+      {
+        "q": "tolong buat kode html dasar",
+        "match": false,
+        "output": "SQL adalah program untuk lagian k."
+      }
+    ]
+  }
+}

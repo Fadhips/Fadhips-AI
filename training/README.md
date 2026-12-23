@@ -1,3 +1,7 @@
+# Latihan bahasa Indonesia 2.2
+
+[Laporan dan cara mengulang eksperimen](LATIHAN-2.2.md)
+
 # Latihan bahasa Indonesia 2.0
 
 [Pelatihan, audit data dan hasil 2.0](LATIHAN-2.0.md). Gunakan bobot dasar versi yang sesuai untuk eksperimen lama.

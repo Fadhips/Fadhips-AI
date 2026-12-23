@@ -1,0 +1,86 @@
+--- train22 ---
+Dasar 961 Total 9492
+Dialog 2068 Gaul 590 Topik 1008 Total baru 3666
+Tambahan tahap kedua [5212, 5404, 2013]
+Training groups [14896, 4081, 5802, 13953, 3840, 2420, 140, 1920]
+50 0.59228
+100 0.49712
+150 0.40453
+200 0.3913
+250 0.24584
+300 0.22551
+350 0.25865
+400 0.19198
+450 0.18099
+500 0.20645
+550 0.19774
+600 0.1697
+650 0.12853
+700 0.15562
+750 0.13436
+800 0.13813
+variasi [35, 37, 38]
+uji_bebas [18, 17, 20]
+uji_baru [15, 17, 20]
+dialog [19, 17, 25]
+gaul [56, 54, 59]
+gaul_baru [45, 58, 59]
+materi [34, 22, 60]
+pendek [46, 45, 60]
+aksi [55, 55, 55]
+ultra_a [30, 30, 30]
+ultra_b [12, 9, 30]
+ultra_c [27, 28, 30]
+variasi [35, 37, 38]
+uji_bebas [18, 18, 20]
+uji_baru [15, 16, 20]
+dialog [19, 14, 25]
+gaul [56, 54, 59]
+gaul_baru [45, 55, 59]
+materi [34, 20, 60]
+pendek [46, 39, 60]
+aksi [55, 55, 55]
+ultra_a [30, 30, 30]
+ultra_b [12, 7, 30]
+ultra_c [27, 27, 30]
+--- code22 ---
+Dasar 961 Total 9492
+Dialog 2068 Gaul 590 Topik 1008 Total baru 3666
+Tambahan tahap kedua [5212, 5404, 2013]
+Training groups [14896, 4081, 5802, 13953, 3840, 2420, 140, 1920]
+50 0.92623
+100 0.44355
+150 0.29812
+200 0.18836
+250 0.16341
+300 0.13081
+320 0.11662
+arti [0, 55, 70]
+contoh [0, 6, 70]
+variasi [35, 36, 38]
+uji_bebas [18, 16, 20]
+uji_baru [15, 15, 20]
+dialog [19, 17, 25]
+gaul [56, 53, 59]
+gaul_baru [45, 56, 59]
+materi [34, 14, 60]
+pendek [46, 37, 60]
+aksi [55, 54, 55]
+ultra_a [30, 30, 30]
+ultra_b [12, 7, 30]
+ultra_c [27, 26, 30]
+--- mix22 ---
+variasi [35, 36, 38]
+uji_bebas [18, 16, 20]
+uji_baru [15, 18, 20]
+dialog [19, 18, 25]
+gaul [56, 55, 59]
+gaul_baru [45, 59, 59]
+materi [34, 24, 60]
+pendek [46, 43, 60]
+aksi [55, 55, 55]
+ultra_a [30, 30, 30]
+ultra_b [12, 13, 30]
+ultra_c [27, 29, 30]
+arti [0, 60, 70]
+contoh [0, 0, 70]
