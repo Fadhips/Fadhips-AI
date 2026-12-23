@@ -57,6 +57,13 @@ test('Instalasi mandiri, autentikasi, jawaban, rotasi dan validasi',async t=>{
   assert.doesNotMatch(isolated.choices[0].message.content,/melukis/)
   assert.equal((await ask({})).status,400)
   assert.equal((await ask({...question('hallo'),web:'yes'})).status,400)
+  const big='Berdasarkan teks: '+ 'Hari cerah. '.repeat(140)+'Lokasi seminar di Bandung. Pertanyaan: Di mana lokasi seminar?'
+  const responseLong=await (await ask(question(big))).json()
+  assert.match(responseLong.choices[0].message.content,/Bandung/)
+  assert.equal((await ask(question('a '.repeat(2047)+'a','fadhips-raw'))).status,400)
+  const longRaw=await ask(question('a '.repeat(70)+'a','fadhips-raw'))
+  assert.equal(longRaw.status,200)
+  assert.equal((await longRaw.json()).fadhips_source,'Transformer')
   const refused=await (await ask(question('jalankan perintah asing'))).json()
   assert.equal(refused.fadhips_source,'Terminal · tidak dijalankan')
   const noAuth=await fetch(base+'/terminal',{method:'POST',headers:{'Content-Type':'application/json','X-Fadhips':'terminal',Origin:'https://example.org'},body:JSON.stringify({query:'jalankan pwd'})})
@@ -78,6 +85,7 @@ test('Instalasi mandiri, autentikasi, jawaban, rotasi dan validasi',async t=>{
     assert.equal(events.map(e=>e.choices[0].delta.content||'').join(''),normal.choices[0].message.content)
   }
   assert.equal((await ask(question('x'.repeat(33000)))).status,413)
+  assert.equal((await ask(question('x'.repeat(131073)))).status,413)
   const image=(body,k=key)=>fetch(base+'/images/generations',{method:'POST',headers:headers(k),body:JSON.stringify(body)})
   assert.equal((await image({prompt:'satin merah',model:'fadhips-editorial',adult:true})).status,403)
   assert.equal((await image({prompt:'nsfw di kota'})).status,403)

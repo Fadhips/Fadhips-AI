@@ -1,0 +1,44 @@
+{
+  "tegar": {
+    "valid": 200,
+    "invalid": 0,
+    "tokens_old": 85900,
+    "tokens_new": 68425
+  },
+  "intisari": {
+    "valid": 64284,
+    "invalid": 0,
+    "tokens_old": 7501161,
+    "tokens_new": 6353714
+  },
+  "3_data": {
+    "valid": 33,
+    "invalid": 1,
+    "tokens_old": 790,
+    "tokens_new": 654
+  },
+  "0_val": {
+    "valid": 52,
+    "invalid": 0,
+    "tokens_old": 708,
+    "tokens_new": 548
+  },
+  "2_val": {
+    "valid": 15,
+    "invalid": 0,
+    "tokens_old": 5106,
+    "tokens_new": 4186
+  },
+  "4_train": {
+    "valid": 3,
+    "invalid": 0,
+    "tokens_old": 167,
+    "tokens_new": 130
+  },
+  "id-ID": {
+    "valid": 5007,
+    "invalid": 0,
+    "tokens_old": 104683,
+    "tokens_new": 79345
+  }
+}

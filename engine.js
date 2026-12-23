@@ -1,27 +1,40 @@
 // Inferensi CPU satu token per langkah, dengan cache key/value tiap lapisan.
 const packed=require('./model/weights.json'), pairs=require('./model/pairs.json'), db=require('./model/db.json');
 const W={}, bytes=[[],[],[],[],...Array.from({length:256},(_,i)=>[i])], rank=new Map()
-for(let [a,b] of pairs){rank.set(a*2048+b,bytes.length);bytes.push([...bytes[a],...bytes[b]])}
+for(let [a,b] of pairs){rank.set(a*8192+b,bytes.length);bytes.push([...bytes[a],...bytes[b]])}
+const contextLimit=4096, maxPrompt=contextLimit-3
 function encode(s){
  let ids=[]
  for(let part of s.match(/\s+|\S+/gu)||[]){
   let v=Array.from(new TextEncoder().encode(part),x=>x+4)
   while(v.length>1){
    let best=1e9
-   for(let i=1;i<v.length;i++)best=Math.min(best,rank.get(v[i-1]*2048+v[i])??1e9)
+   for(let i=1;i<v.length;i++)best=Math.min(best,rank.get(v[i-1]*8192+v[i])??1e9)
    if(best===1e9)break
    let [a,b]=pairs[best-260],next=[]
    for(let i=0;i<v.length;i++)if(v[i]===a&&v[i+1]===b){next.push(best);i++}else next.push(v[i])
    v=next
   }
-  ids.push(...v)
+  for(const token of v)ids.push(token)
  }
  return ids
 }
-const vec=(n,f)=>Float32Array.from({length:n},(_,i)=>f(i)),D=144,H=36
+const vec=(n,f)=>{const a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=f(i);return a},D=144,H=36
 function dense(x,k,att=false){
  let w=W[k+(att?'_weight':'.weight')],b=W[k+(att?'_bias':'.bias')]
- return vec(b.length,i=>{let v=b[i],p=i*x.length;for(let j=0;j<x.length;j++)v+=w[p+j]*x[j];return v})
+ const y=new Float32Array(b.length)
+ for(let i=0,p=0;i<b.length;i++){
+  let v=b[i]
+  // Model widths 144 and 1280 are divisible by four.
+  for(let j=0;j<x.length;j+=4){
+   v+=w[p++]*x[j]
+   v+=w[p++]*x[j+1]
+   v+=w[p++]*x[j+2]
+   v+=w[p++]*x[j+3]
+  }
+  y[i]=v
+ }
+ return y
 }
 function norm(x,k){
  let avg=x.reduce((s,a)=>s+a,0)/D,sd=Math.sqrt(x.reduce((s,a)=>s+(a-avg)**2,0)/D+1e-5)
@@ -45,18 +58,33 @@ function generate(s,onChunk){
   }
  }
  let ids=encode(s)
- if(!ids.length||ids.length>60)return 'Gunakan pertanyaan pendek, maksimal 60 token.'
- if(!W['token.weight'])for(let [k,v] of Object.entries(packed))W[k]=new Float32Array(Uint8Array.from(atob(v),c=>c.charCodeAt(0)).buffer)
+ if(!ids.length||ids.length>maxPrompt)return 'Batas masukan Transformer adalah 4.093 token. Sisakan ruang untuk jawaban.'
+ if(!W['token.weight'])for(const [k,v] of Object.entries(packed)){
+   const raw=atob(v),bytes=new Uint8Array(raw.length)
+   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+   W[k]=new Float32Array(bytes.buffer)
+ }
+ const scores=new Float64Array(contextLimit)
  let seq=[1,...ids,2],out=[],cache=Object.keys(packed).filter(k=>k.endsWith('norm1.weight')).map(()=>[])
- for(let pos=0;pos<63;pos++){
+ for(let pos=0;pos<Math.min(contextLimit-1,ids.length+2+192);pos++){
   let x=vec(D,i=>W['token.weight'][D*seq[pos]+i]+W['position.weight'][D*pos+i])
   for(let l=0;l<cache.length;l++){
    let k='blocks.'+l+'.',q=dense(norm(x,k+'norm1'),k+'self_attn.in_proj',true),bank=cache[l],z=new Float32Array(D)
    bank.push(q)
    for(let h=0;h<D;h+=H){
-    let scores=bank.map(r=>{let v=0;for(let i=h;i<h+H;i++)v+=q[i]*r[D+i];return v/6})
-    let max=Math.max(...scores),e=scores.map(a=>Math.exp(a-max)),sum=e.reduce((a,b)=>a+b)
-    bank.forEach((r,j)=>{for(let i=h;i<h+H;i++)z[i]+=e[j]/sum*r[2*D+i]})
+    let max=-Infinity,sum=0
+    for(let j=0;j<bank.length;j++){
+     const r=bank[j]
+     let v=0
+     for(let i=h;i<h+H;i++)v+=q[i]*r[D+i]
+     scores[j]=v/6
+     if(scores[j]>max)max=scores[j]
+    }
+    for(let j=0;j<bank.length;j++)sum+=(scores[j]=Math.exp(scores[j]-max))
+    for(let j=0;j<bank.length;j++){
+     const r=bank[j],weight=scores[j]/sum
+     for(let i=h;i<h+H;i++)z[i]+=weight*r[2*D+i]
+    }
    }
    let att=dense(z,k+'self_attn.out_proj')
    x=x.map((v,i)=>v+att[i])
@@ -377,7 +405,7 @@ function everyday(q,history,now=new Date()){
  if(is('general_greet')&&/halo|hai|pagi|siang|malam|kabar/.test(s))return reply('Hai! Mau ngobrol, main tebak-tebakan, atau belajar sesuatu?',label)
  return null
 }
-function guidance(){return ['Aku bisa menjelaskan 144 topik, memberi contoh kode Python, berhitung, membuat daftar sementara, dan main tebak-tebakan.\n\nCoba ketik “Apa bedanya RAM dan SSD?”, “Berapa 15% dari 200?” atau “Bikin aku ketawa”. Untuk gambar, Fadhips punya fitur Pixel dan Diffusion.','Panduan']}
+function guidance(){return ['Aku bisa menjelaskan 144 topik utama dan materi tambahan Opus, merangkum teks, memberi contoh kode Python, berhitung, membuat daftar sementara, dan main tebak-tebakan.\n\nCoba ketik “Apa bedanya RAM dan SSD?”, “Berapa 15% dari 200?” atau “Bikin aku ketawa”. Untuk gambar, Fadhips punya fitur Pixel dan Diffusion.','Panduan']}
 const namePattern=/^(?:namaku|nama (?:saya|aku|gue|gw|gua)|panggil (?:aku|saya|gue|gw))(?: adalah)? ([a-z -]{1,40})$/
 const slang={
  ngomong:'bicara',kocak:'lucu',ap:'apa',km:'kamu',kmu:'kamu',loe:'kamu',elo:'kamu',lu:'kamu',lo:'kamu',kau:'kamu',anda:'kamu',
@@ -557,9 +585,44 @@ function trainedChat(q){
  const output=generate(q)
  return output===target?[output,'Transformer · sesuai materi']: [target,'Materi lokal · percakapan']
 }
-function answer(q,history,mode,onChunk){
+function additionalLesson(q,history){
+ const phrase=words(q).replace(/^(?:(?:kak|tolong|coba|bisa|apa itu|apa arti|apa bedanya|apa beda|perbedaan|bedanya|jelaskan|jelasin|bahas|contoh|contohnya|kasih contoh|bagaimana cara kerja|apa fungsi|apa|maksud) )+/,'').replace(/(?: itu apa| dong| ya| sih| untuk pemula)+$/,'')
+ const follow=/^(?:contoh(?:nya)?|misalnya|kasih contoh|beri contoh|contoh lain|jelasin lebih sederhana)(?: dong| ya| lagi)*$/.test(words(q))
+ const key=follow&&history[0]?words(history[0].q):words(q)
+ const entry=chatData.opus.find(([,a,b])=>[a,b].some(t=>follow?(' '+key+' ').includes(' '+t+' '):phrase===t))
+ if(!entry)return null
+ const [ids,,,explain,example]=entry
+ return [follow||/\bcontoh(?:nya)?\b/.test(q)?example:explain,'Materi lokal · adaptasi Opus '+ids]
+}
+// Extractive reading over text supplied in this turn only. No network or tool calls.
+function readPassage(raw){
+ const m=raw.trim().match(/^(?:tolong\s+)?(?:ringkas(?:kan)?(?:\s+(?:teks|artikel|paragraf))?(?:\s+(?:ini|berikut))?|(?:jawab\s+)?berdasarkan teks(?:\s+(?:ini|berikut))?)\s*[:\n]\s*([\s\S]+)/i)
+ if(!m)return null
+ const [body,query]=m[1].split(/(?:\s+|^)pertanyaan\s*:\s*/i,2)
+ const sentences=body.trim().split(/(?<=[.!?])\s+|[\r\n]+/).filter(Boolean)
+ const stop=new Set('yang dan pada dari dengan untuk dalam atau ada ini itu apa siapa berapa apakah di mana bagaimana kapan mengapa adalah telah juga bisa sebagai ke oleh saat'.split(' '))
+ const terms=t=>words(t).split(' ').filter(w=>w.length>1&&!stop.has(w))
+ const weights=new Map()
+ for(const w of terms(query||body))weights.set(w,1+(weights.get(w)||0))
+ const rank=sentences.map((text,i)=>{
+   const keys=new Set(terms(text))
+   let sum=0
+   for(const w of keys)if(weights.has(w))sum+=query?1:Math.log(weights.get(w)+1)
+   return {text,i,score:sum/Math.sqrt(4+keys.size)}
+ }).sort((a,b)=>b.score-a.score)
+ const source='Bacaan lokal · kutipan'
+ if(!rank.length||query&&!rank[0].score)return ['Saya tidak menemukan kalimat yang cocok dalam teks ini.',source]
+ const seen=new Set()
+ const chosen=rank.filter(({text})=>!seen.has(text)&&seen.add(text)).slice(0,query?1:3).sort((a,b)=>a.i-b.i)
+ return [chosen.map(({text})=>text.length>700?text.slice(0,697)+'…':text).join('\n\n'),source]
+}
+function answer(q,history,mode,onChunk,original=q){
+ if(q.length>900&&encode(q).length>maxPrompt)return ['Masukan terlalu panjang. Batasnya 4.093 token. Tiga posisi lain disediakan untuk kontrol dan awal jawaban.','Batas konteks']
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
+ const passage=readPassage(original)
+ if(passage)return passage
+ if(q.length>900)return ['Gunakan “Ringkas teks: …” atau “Berdasarkan teks: … Pertanyaan: …” untuk membaca dokumen lokal.','Bacaan lokal']
  const body=greetingBody(q)
  if(body!==null){
    if(!body)return [/assala+mu/.test(q)?'Waalaikumsalam! Mau ngobrol atau ada yang ingin kamu pelajari?':'Halo! Mau ngobrol atau ada yang ingin kamu pelajari?','Sapaan']
@@ -568,7 +631,9 @@ function answer(q,history,mode,onChunk){
  }
  history=history.map(h=>({...h,q:userTurn(h.q)}))
  if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
-   return ['Transformer Fadhips 1.12 punya 1.558.960 parameter dalam lima lapisan. Model gambar dihitung terpisah.','Profil lokal']
+   return ['Transformer Fadhips 2.0 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model gambar dihitung terpisah.','Profil lokal']
+ const lesson=additionalLesson(q,history)
+ if(lesson)return lesson
  if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){
    const key=history.map(h=>h.topic||subjects(h.q).at(-1)).find(t=>topics.includes(t))
    if(!key)return ['Topik apa yang mau disederhanakan?','Percakapan']

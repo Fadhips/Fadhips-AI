@@ -16,12 +16,12 @@ def words(question):
 
 
 class Fadhips(nn.Module):
-    def __init__(self, size, width, depth):
+    def __init__(self, size, width, depth, limit=LIMIT, ff=None):
         super().__init__()
         self.token = nn.Embedding(size, width)
-        self.position = nn.Embedding(LIMIT, width)
+        self.position = nn.Embedding(limit, width)
         self.blocks = nn.ModuleList([
-            nn.TransformerEncoderLayer(width, 4, 4 * width, dropout=0,
+            nn.TransformerEncoderLayer(width, 4, ff or 4 * width, dropout=0,
                                        activation="gelu", batch_first=True, norm_first=True)
             for _ in range(depth)
         ])

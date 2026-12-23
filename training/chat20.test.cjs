@@ -20,10 +20,10 @@ test('Percakapan dan arti istilah di mode otomatis',()=>{
   assert.doesNotMatch(answer('aku gabut',[],'auto')[0],/^Artinya/)
   assert.doesNotMatch(answer('jangan cek email saya',[],'auto')[0],/^Artinya/)
 })
-test('Arsitektur 1.12 dan kesamaan bobot demo mandiri',()=>{
+test('Arsitektur 2.0 dan kesamaan bobot demo mandiri',()=>{
   const packed=require('../model/weights.json')
   const params=Object.values(packed).reduce((n,s)=>n+Buffer.byteLength(s,'base64')/4,0)
-  assert.equal(params,1558960)
+  assert.equal(params,5228400)
   assert.equal(Object.keys(packed).filter(k=>k.endsWith('norm1.weight')).length,5)
   const page=require('node:fs').readFileSync(require.resolve('../demo/Fadhips.html'),'utf8')
   assert.ok(page.includes('const packed='+JSON.stringify(packed)))
@@ -42,4 +42,23 @@ test('Permintaan terminal dibatasi dan tidak dikirim ke web',()=>{
   }
   assert.equal(answer('jalankan ls',[],'raw')[1],'Transformer')
   assert.match(answer('apa itu svg',[],'auto')[0],/vektor/)
+})
+test('Kosakata 2.0, konteks panjang, dan percakapan lokal',()=>{
+  const {encode}=require('../engine')
+  const pairs=require('../model/pairs.json')
+  assert.equal(pairs.length+260,8192)
+  const packed=require('../model/weights.json')
+  assert.equal(Buffer.byteLength(packed['position.weight'],'base64')/(4*144),4096)
+  assert.equal(Buffer.byteLength(packed['token.weight'],'base64')/(4*144),8192)
+  assert.ok(encode('binary search').some(i=>i>1023))
+  assert.equal(encode('a '.repeat(2046)+'a').length,4093)
+  assert.match(answer('a '.repeat(2047)+'a',[],'raw')[0],/4\.093/)
+  const q='apa itu binary search'
+  assert.match(answer(q,[],'auto')[0],/terurut/)
+  assert.match(answer('contohnya',[{q}], 'auto')[0],/1, 3, 5/)
+  const doc='Berdasarkan teks: '+ 'Hujan turun. '.repeat(220)+'Pemenang lomba bernama Nisa. Pertanyaan: Siapa pemenang lomba?'
+  const result=answer(clean(doc),[],'auto',undefined,doc)
+  assert.equal(result[0],'Pemenang lomba bernama Nisa.')
+  assert.equal(web.automatic(doc,result),null)
+  assert.equal(web.automatic('Ringkas teks: berita hari ini',answer('ringkas teks: berita hari ini',[],'auto')),null)
 })

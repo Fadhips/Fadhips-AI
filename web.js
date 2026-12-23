@@ -1,6 +1,6 @@
 // Shared by the standalone page and Node. Only fixed search providers are contacted.
 const fadWeb=(()=>{
- const agent='FadhipsAI/1.12 (https://github.com/Fadhips/Fadhips-AI)'
+ const agent='FadhipsAI/2.0 (https://github.com/Fadhips/Fadhips-AI)'
  function query(text){
    const q=typeof text==='string'?text.trim().replace(/\s+/g,' '):''
    if(!q||q.length>250)throw Error('Tulis kata pencarian sepanjang 1–250 karakter.')
@@ -10,7 +10,7 @@ const fadWeb=(()=>{
  // Route only the current message. No chat history is passed to a provider.
  function automatic(text,local){
    const source=local?.[1]||''
-   if(source.startsWith('Terminal ·')||source==='Catatan pribadi'||source==='Memori sesi'||source==='Daftar sesi')return null
+   if(source.startsWith('Bacaan lokal')||source.startsWith('Terminal ·')||source==='Catatan pribadi'||source==='Memori sesi'||source==='Daftar sesi')return null
    let q=text.trim()
    if(!q||q.length>250||/[\n@{}<>]|https?:|www\.|\d{7}|(?:\d[ .-]*){9}/i.test(q))return null
    try{query(q)}catch{return null}

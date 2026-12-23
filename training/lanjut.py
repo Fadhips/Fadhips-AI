@@ -8,7 +8,9 @@ def load(base):
     weights=json.loads((base/'weights.json').read_text())
     pairs=[tuple(p) for p in json.loads((base/'pairs.json').read_text())]
     bpe=BPE(pairs)
-    model=Fadhips(len(bpe.parts),144,sum(k.endswith('norm1.weight') for k in weights))
+    limit=len(base64.b64decode(weights['position.weight']))//(144*4)
+    ff=len(base64.b64decode(weights['blocks.0.linear1.bias']))//4
+    model=Fadhips(len(bpe.parts),144,sum(k.endswith('norm1.weight') for k in weights),limit,ff)
     model.load_state_dict({k:torch.frombuffer(bytearray(base64.b64decode(weights[k])),dtype=torch.float32).view_as(v) for k,v in model.state_dict().items()})
     return model,bpe
 

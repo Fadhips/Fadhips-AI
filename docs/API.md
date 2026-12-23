@@ -1,4 +1,4 @@
-# Fadhips AI 1.12
+# Fadhips AI 2.0
 
 Server lokal dengan bobot teks v1.1 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
@@ -46,8 +46,8 @@ unset KEY
 Baca teks dalam choices[0].message.content. Field fadhips_source menjelaskan asal jawaban. Bentuk permintaan mengikuti sebagian format Chat Completions OpenAI. Tidak ada koneksi ke OpenAI. Gunakan klien backend atau desktop yang mengizinkan konfigurasi URL dan payload. Server tidak mengaktifkan CORS.
 
 - fadhips memakai Transformer, kamus, kalkulator, contoh kode, klasifikasi topik dan aturan memori sederhana. Sertakan pesan sebelumnya dalam messages jika perlu. Tidak ada riwayat server antarpermintaan.
-- fadhips-raw menggunakan Transformer 1.558.960 parameter saja dari pesan terakhir. Model edukasi kecil ini bisa menghasilkan jawaban keliru. Batasi pertanyaan hingga 60 token BPE, sebaiknya di bawah 25 token agar tersedia ruang untuk jawaban.
-- Kirim objek JSON hingga 32 KiB berisi model dan messages. Gunakan 1 sampai 25 pesan teks dengan role user atau assistant, maksimal 360 karakter per pesan. Pesan terakhir harus user. Tambahkan `"stream": true` untuk SSE atau hilangkan untuk JSON biasa. Parameter lain, peran system, unggahan media dan tools tidak didukung.
+- fadhips-raw menggunakan Transformer 5.228.400 parameter saja dari pesan terakhir. Model edukasi kecil ini bisa menghasilkan jawaban keliru. Konteks berisi 4.096 token. Dua penanda dipakai sebelum keluaran. Batas masukan 4.093 token BPE dan keluaran paling banyak 192 token atau sisa konteks. Sisakan setidaknya 192 posisi untuk jawaban dengan mengirim maksimal 3.902 token. Hanya satu inferensi mentah panjang di atas 128 token dapat berjalan bersamaan per server. HTTP 429 berarti server sedang menangani permintaan panjang lain.
+- Kirim objek JSON hingga 128 KiB berisi model dan messages. Gunakan 1 sampai 25 pesan teks dengan role user atau assistant, maksimal 32.768 karakter per pesan dan 4.093 token pada pertanyaan terakhir. Pesan terakhir harus user. Tambahkan `"stream": true` untuk SSE atau hilangkan untuk JSON biasa. Parameter lain, peran system, unggahan media dan tools tidak didukung.
 - Respons 401 menandakan masalah autentikasi, 400 berarti format atau parameter salah, 413 berarti isi terlalu besar, dan 415 berarti tipe konten salah.
 
 ## Pengelolaan kunci
@@ -158,3 +158,13 @@ Gunakan POST `/v1/chat/completions` dengan autentikasi yang sama dan model `fadh
 ```
 
 Periksa `fadhips_source` dan isi respons. Eksekusi sukses menampilkan perintah, stdout dan kode keluar. Parameter web hanya mengatur pencarian. Untuk mematikan terminal pada seluruh server tetapkan FADHIPS_TERMINAL=0. Hanya satu kontainer per proses server yang boleh aktif, dengan batas tunggu klien Docker 25 detik. Daftar aksi ada di README. Model fadhips-raw hanya menghasilkan teks. Endpoint /v1/terminal khusus UI lokal menerima query melalui POST dengan Origin yang cocok dan X-Fadhips bernilai terminal atau autentikasi Bearer.
+
+## Membaca dokumen via chat 2.0
+
+Kirim pesan berikut ke endpoint chat biasa.
+
+```json
+{"model":"fadhips","web":false,"messages":[{"role":"user","content":"Berdasarkan teks: Toko buka setiap Senin. Libur hari Minggu. Pertanyaan: Kapan toko buka?"}]}
+```
+
+Asisten menampilkan kutipan dari pesan pengguna. Awali dengan `Ringkas teks:` untuk mengambil hingga tiga kalimat. Operasi ini berjalan lokal. Riwayat sesi Asisten dipisahkan dari batas konteks Transformer murni yang hanya menerima pesan terakhir.

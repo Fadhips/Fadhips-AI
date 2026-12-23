@@ -1,3 +1,7 @@
+# Latihan bahasa Indonesia 2.0
+
+[Pelatihan, audit data dan hasil 2.0](LATIHAN-2.0.md). Gunakan bobot dasar versi yang sesuai untuk eksperimen lama.
+
 # Latihan bahasa Indonesia 1.12
 
 Lihat [latihan 1.12](LATIHAN-1.12.md), [panduan pelatihan dan hasil 1.11](LATIHAN-1.11.md) dan [riwayat 1.10](LATIHAN-1.10.md).
@@ -106,4 +110,4 @@ Dari direktori utama jalankan `python training/periksa_opus.py ../Reasoning87` d
 | Tanpa penalaran | 14.253 | 85 | 2.265 | 0 |
 | Dengan penalaran sintetis | 14.253 | 287 | 3.386 | 0 |
 
-Kedua berkas belum digunakan untuk mengubah bobot 1.12.
+Pada 2.0, versi tanpa penalaran dipakai untuk kosakata, representasi token dan latihan potongan teks.

@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 1.12
+# Fadhips AI 2.0
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -30,7 +30,25 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Terminal dari chat · 1.12
+## Model bahasa 2.0
+
+| Komponen | 1.12 | 2.0 |
+|---|---:|---:|
+| Parameter Transformer | 1.558.960 | 5.228.400 |
+| Kosakata BPE termasuk token kontrol | 1.024 | 8.192 |
+| Konteks bersama untuk masukan dan keluaran | 64 | 4.096 |
+| Lebar lapisan perantara | 576 | 1.280 |
+
+Coba **Apa itu binary search?**, lalu **Contohnya?**. Untuk membaca dokumen di perangkat, pilih **Lokal saja** dan masukkan salah satu pola berikut.
+
+- `Ringkas teks: Sekolah membuka perpustakaan. Jam buka pukul delapan. Pendaftaran gratis.`
+- `Berdasarkan teks: Kelas A belajar di taman. Kelas B belajar di aula. Pertanyaan: Di mana kelas B belajar?`
+
+Asisten memilih kalimat dari dokumen dengan pencocokan kata. Tombol perbandingan dan mode Transformer murni memperlihatkan kemampuan model tanpa acuan. Jumlah token yang tersedia terlihat di bawah kotak chat. Sisakan ruang untuk keluaran. Masukan 4.093 token hanya menyisakan satu token hasil. Inferensi mentah mendekati batas ini bisa memerlukan beberapa menit di CPU. Model tetap kecil dan dapat keliru.
+
+[Laporan pelatihan, sumber data dan pengujian 2.0](training/LATIHAN-2.0.md)
+
+## Terminal dari chat
 
 Jalankan `bash Mulai.sh --terminal` dari folder ZIP di Linux dengan Docker aktif. Buka http://127.0.0.1:8787/ dan coba **jalankan faktorial 6**. Hasilnya 720. Pilihan 3 menyiapkan image Docker. Pilihan lain juga dapat memakai terminal jika image sudah ada. Untuk mematikan eksekusi gunakan `FADHIPS_TERMINAL=0 bash Mulai.sh --ringan`.
 
@@ -92,7 +110,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 1.12** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.0** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
@@ -215,7 +233,7 @@ Server mendukung sebagian format Chat Completions OpenAI. Gunakan `GET /v1/model
 
 ## Seberapa jauh model ini belajar?
 
-Transformer memiliki **1.558.960 parameter**, lima lapisan, empat kepala attention, dan konteks 64 token. Setelah 2.000 langkah pada 961 pasangan dasar, versi 1.1 melanjutkan pelatihan selama 1.000 langkah dari bobot versi 1.0 pada kumpulan 9.492 contoh termasuk variasi sintetis. Model memakai tokenizer BPE berbasis byte yang dilatih dari data lokal.
+Transformer 2.0 memiliki **5.228.400 parameter**, lima lapisan, empat kepala attention, dan konteks 4.096 token. Setelah 2.000 langkah pada 961 pasangan dasar, versi 1.1 melanjutkan pelatihan selama 1.000 langkah dari bobot versi 1.0 pada kumpulan 9.492 contoh termasuk variasi sintetis. Model memakai tokenizer BPE berbasis byte yang dilatih dari data lokal.
 
 | Pertanyaan | v1.0 | v1.1 |
 |---|---:|---:|

@@ -57,7 +57,7 @@ test('Koneksi terputus, layanan gagal, dan hasil kosong dibedakan',async t=>{
 test('Konteks lokal mengikuti topik terakhir',()=>{
  const {answer}=require('./engine')
  const history=[]
- for(const [q,re] of [['apa itu ram',/RAM/],['jelasin lebih sederhana',/meja/],['apa itu cpu',/CPU/],['bedanya sama gpu',/GPU/],['versi singkat',/GPU/],['berapa parameter fadhips',/1\.558\.960/]]){
+ for(const [q,re] of [['apa itu ram',/RAM/],['jelasin lebih sederhana',/meja/],['apa itu cpu',/CPU/],['bedanya sama gpu',/GPU/],['versi singkat',/GPU/],['berapa parameter fadhips',/5\.228\.400/]]){
    const result=answer(q,history,'auto')
    assert.match(result[0],re)
    assert.equal(web.automatic(q,result),null)

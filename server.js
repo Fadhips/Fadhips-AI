@@ -6,7 +6,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const os = require('node:os')
 const crypto = require('node:crypto')
-const {clean, answer, subjects} = require('./engine')
+const {clean, answer, subjects, encode} = require('./engine')
 
 const dir = path.resolve(process.env.FADHIPS_HOME || path.join(os.homedir(), '.config', 'fadhips-ai'))
 const port = Number(process.env.FADHIPS_PORT || 8787)
@@ -56,6 +56,23 @@ function send(res,status,value){
 function fail(res,status,message){
   send(res,status,{error:{message,type:status===401?'authentication_error':status>=500?'server_error':'invalid_request_error',code:status}})
 }
+let longActive=false
+function inferLong(q,res,push){
+  const {Worker}=require('node:worker_threads')
+  return new Promise((resolve,reject)=>{
+    const worker=new Worker(path.join(__dirname,'raw-worker.js'),{workerData:{q,stream:!!push}})
+    longActive=true
+    const close=()=>worker.terminate()
+    res.once('close',close)
+    worker.on('message',({text,result})=>{if(result)resolve(result);else if(push&&!res.destroyed)push(text)})
+    worker.once('error',reject)
+    worker.once('exit',()=>{
+      longActive=false
+      res.off('close',close)
+      reject(Error('Worker berhenti'))
+    })
+  })
+}
 async function complete(data,res){
   if(!data||typeof data!=='object'||Array.isArray(data))return fail(res,400,'Kirim objek JSON.')
   const {model,messages}=data
@@ -63,10 +80,12 @@ async function complete(data,res){
   if(Object.keys(data).some(k=>!['model','messages','stream','web'].includes(k)) ||
       (data.web!==undefined && typeof data.web!=='boolean') || (data.stream!==undefined && typeof data.stream!=='boolean'))
     return fail(res,400,'Hanya model, messages, serta web dan stream berupa boolean yang didukung.')
+  if(Array.isArray(messages)&&messages.some(m=>typeof m?.content==='string'&&m.content.length>32768))
+    return fail(res,413,'Batas panjang pesan 32.768 karakter.')
   if(!Array.isArray(messages)||messages.length<1||messages.length>25||messages.at(-1)?.role!=='user'||
       messages.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||
-        !clean(m.content)||m.content.length>360))
-    return fail(res,400,'Kirim 1–25 pesan teks user/assistant hingga 360 karakter per pesan. Pesan terakhir harus user.')
+        !clean(m.content)))
+    return fail(res,400,'Kirim 1–25 pesan teks user/assistant hingga 32.768 karakter per pesan. Pesan terakhir harus user.')
   const history=[]
   for(const m of messages.slice(0,-1)){
     if(m.role==='user'){
@@ -76,10 +95,14 @@ async function complete(data,res){
     } else if(history.length) history[0].answer=m.content
   }
   const q=clean(messages.at(-1).content)
+  const tokens=encode(q).length
+  if(tokens>4093)return fail(res,400,'Batas masukan 4.093 token. Sisakan ruang untuk jawaban.')
   const raw=model==='fadhips-raw'
+  const long=raw&&tokens>128
+  if(long&&longActive)return fail(res,429,'Tunggu inferensi teks panjang sebelumnya selesai.')
   const command=messages.at(-1).content.trim().match(/^\/cari(?:\s+|$)([\s\S]*)/i)
   const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,12)
-  let local=!raw?answer(q,context,'auto'):null
+  let local=!raw?answer(q,context,'auto',undefined,messages.at(-1).content):null
   if(local?.[1]==='Terminal · siap')local=await terminal.execute(local[2])
   const automatic=!raw&&data.web!==false&&!command?web.automatic(messages.at(-1).content,local):null
   if(!raw&&data.web!==false&&(command||automatic)){
@@ -106,12 +129,12 @@ async function complete(data,res){
     chunk({role:'assistant'})
     let emitted=false
     function push(text){emitted=true;chunk({content:text})}
-    const [text,source]=local||answer(q,context,'raw',push)
+    const [text,source]=local||(long?await inferLong(q,res,push):answer(q,context,'raw',push))
     if(!emitted)for(const part of text.match(/\S+\s*|\s+/gu)||[])push(part)
     chunk({},'stop',source)
     return res.end('data: [DONE]\n\n')
   }
-  const [content,source]=local||answer(q,context,'raw')
+  const [content,source]=local||(long?await inferLong(q,res):answer(q,context,'raw'))
   send(res,200,{...meta,object:'chat.completion',
     choices:[{index:0,message:{role:'assistant',content},finish_reason:'stop'}],fadhips_source:source})
 }
@@ -144,7 +167,7 @@ async function handle(req,res){
   let size=0, parts=[]
   for await(const c of req){
     size+=c.length
-    if(size>32768)return fail(res,413,'Batas permintaan 32 KiB.')
+    if(size>(req.url===route?131072:32768))return fail(res,413,'Ukuran permintaan terlalu besar.')
     parts.push(c)
   }
   let data
