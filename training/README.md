@@ -1,3 +1,5 @@
+[Eksperimen Medium 3.2 dan perbandingan dengan rilis stabil](LATIHAN-3.2.md)
+
 # Pelatihan 3.1
 
 [Pelatihan lanjutan bahasa dan generasi mandiri](LATIHAN-3.1.md)

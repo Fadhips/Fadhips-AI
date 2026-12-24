@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 3.1
+# Fadhips AI 3.2 · Eksperimen Python
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk mencoba Transformer baru, ekstrak ZIP dan pilih **2 · Medium**.
 
@@ -28,13 +28,15 @@ bash Mulai.sh
 
 Untuk chat sehari-hari, mulai dengan **Asisten otomatis**. Mode ringan tetap tersedia melalui `bash Mulai.sh --ringan`. HTML mandiri memakai Transformer ringan dan fitur lama. Mode Medium memerlukan server lokal. Penghapusan studio foto tidak menghapus bobot yang pernah diunduh ke folder versi terdahulu.
 
-## Fadhips Medium 3.1
+## Fadhips Medium 3.2
 
-Model 26,75 juta parameter ini mendapat latihan lanjutan untuk bahasa Indonesia dan kode sederhana. Coba “menurutmu apa itu ram” atau “buat kode python halo”. Aplikasi menyamakan huruf besar dan kecil untuk pertanyaan biasa sebelum mengirimnya ke Ollama lokal. GGUF langsung tetap peka terhadap kapitalisasi.
+**Cabang eksperimen.** Pada panel baru model ini naik dari 3/28 ke 20/28 untuk tugas Python pendek, tetapi kehilangan dua jawaban definisi dan mengalami kenaikan loss. Untuk percakapan sehari-hari gunakan [rilis stabil 3.1](https://github.com/Fadhips/Fadhips-AI/tree/main).
 
-[Hasil uji dan contoh kegagalan](training/LATIHAN-3.1.md) · [Unduh GGUF](https://github.com/Fadhips/Fadhips-AI/raw/refs/heads/main/model/fadhips-27m.gguf)
+Di Medium, coba “buat fungsi kali python” lalu “contohnya”. Periksa kode sebelum menjalankannya.
 
-HTML mandiri tetap versi ringan 3.0. Untuk memakai bobot Medium terbaru, jalankan peluncur dari folder versi 3.1.
+[Hasil uji dan contoh kegagalan](training/LATIHAN-3.2.md) · [Unduh GGUF](https://github.com/Fadhips/Fadhips-AI/raw/refs/heads/experiment/medium-3.2/model/fadhips-27m.gguf)
+
+HTML mandiri tetap versi ringan 3.0. Untuk memakai bobot Medium terbaru, jalankan peluncur dari folder versi 3.2.
 
 | Model bahasa | Parameter | Lapisan | Konteks | Kosakata |
 |---|---:|---:|---:|---:|
@@ -47,16 +49,16 @@ Jalankan Ollama lokal terlebih dahulu. Di Linux, jika layanan belum aktif, jalan
 bash Mulai.sh --medium
 ```
 
-Peluncur mengimpor GGUF lokal sebagai `fadhips-medium:3.1`. Buka alamat yang muncul di terminal. Pilih **Medium 27M · Ollama** untuk menguji satu pesan atau pindah ke **Asisten otomatis** untuk percakapan multigilir, kalkulator, kode dan pencarian. Medium hanya menerima pesan terakhir. Jangan mengandalkan keluaran eksperimen ini untuk informasi penting. Kapasitas konteks mencakup jawaban dan format pesan. Aplikasi meminta Ollama menolak masukan yang melampaui batas. Jika ditolak, persingkat teks.
+Peluncur mengimpor GGUF lokal sebagai `fadhips-medium:3.2`. Buka alamat yang muncul di terminal. Pilih **Medium 27M · Ollama** untuk mencoba fungsi Python atau pindah ke **Asisten otomatis** untuk percakapan multigilir, kalkulator, kode dan pencarian. Medium dapat menyertakan satu giliran sebelumnya untuk pertanyaan tentang pemakaian fungsi. Jangan mengandalkan keluaran eksperimen ini untuk informasi penting. Kapasitas konteks mencakup jawaban dan format pesan. Aplikasi meminta Ollama menolak masukan yang melampaui batas. Jika ditolak, persingkat teks.
 
 Untuk mencoba dari terminal tanpa Node.js, gunakan dua perintah ini dari folder yang berisi Modelfile.
 
 ```bash
-ollama create fadhips-medium:3.1 -f Modelfile
-ollama run fadhips-medium:3.1 "apa itu ram"
+ollama create fadhips-medium:3.2 -f Modelfile
+ollama run fadhips-medium:3.2 "apa itu ram"
 ```
 
-[Laporan pelatihan dan keterbatasan](training/LATIHAN-3.1.md) · [API lokal](docs/API.md)
+[Laporan pelatihan dan keterbatasan](training/LATIHAN-3.2.md) · [API lokal](docs/API.md)
 
 ## Yang baru di 2.8
 

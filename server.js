@@ -163,7 +163,15 @@ async function handle(req,res){
   const address=host+':'+req.socket.localPort
   const local=req.headers.host===address
   if(local&&req.method==='GET'&&req.url==='/'){
-    const page=fs.readFileSync(path.join(__dirname,'demo/Fadhips.html'),'utf8').replaceAll('· 3.0','· 3.1').replaceAll('Fadhips AI 3.0','Fadhips AI 3.1')
+    const page=fs.readFileSync(path.join(__dirname,'demo/Fadhips.html'),'utf8').replaceAll('· 3.0','· 3.2').replaceAll('Fadhips AI 3.0','Fadhips AI 3.2')
+      .replace('messages:[{role:\'user\',content:q}]',`messages:mediumMessages(history[0],q)`)
+      .replace('const localWeb=',`function mediumMessages(prev,q){
+        const current={role:'user',content:q}
+        if(prev?.mode!=='medium'||!prev.answer||!prev.source?.includes('Ollama lokal')||prev.q.length>512||prev.answer.length>1024)return [current]
+        return [{role:'user',content:prev.q},{role:'assistant',content:prev.answer},current]
+      }
+      const localWeb=`)
+      .replace('Hanya pesan ini dikirim ke Ollama lokal.', 'Permintaan contoh dapat memakai satu giliran Medium sebelumnya di perangkat.')
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'})
     if(process.env.FADHIPS_MEDIUM==='1')return res.end(page.replace('data-local="no"','data-local="yes"').replace('data-medium="no"','data-medium="yes"'))
     return res.end(page.replace('data-local="no"','data-local="yes"'))
