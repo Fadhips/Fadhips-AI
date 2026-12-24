@@ -948,27 +948,101 @@ function additionalLesson(q,history){
  const [ids,,,explain,example]=entry
  return [follow||/\bcontoh(?:nya)?\b/.test(q)?example:explain,'Materi lokal · adaptasi Opus '+ids]
 }
-// Extractive reading over text supplied in this turn only. No network or tool calls.
-function readPassage(raw){
- const m=raw.trim().match(/^(?:tolong\s+)?(?:ringkas(?:kan)?(?:\s+(?:teks|artikel|paragraf))?(?:\s+(?:ini|berikut))?|(?:jawab\s+)?berdasarkan teks(?:\s+(?:ini|berikut))?)\s*[:\n]\s*([\s\S]+)/i)
+const classifyTask=intentClassifier(require('./model/paham.json'))
+const reader=require('./model/baca.json')
+function salience(sentences){
+ const sets=sentences.map(s=>new Set(s.toLowerCase().match(/[a-z0-9]+/g)||[]))
+ const counts=new Map(),n=sets.length
+ for(const set of sets)for(const w of set)counts.set(w,(counts.get(w)||0)+1)
+ return sets.map((set,i)=>{
+   let shared=0
+   for(const w of set)shared+=counts.get(w)-1
+   const f=[i/Math.max(1,n-1),+(i===0),+(i===n-1),Math.min(set.size,50)/50,
+    shared/Math.max(1,set.size*(n-1)),+sentences[i].includes('?'),+/\d/.test(sentences[i]),Math.min(n,30)/30]
+   return reader.b.reduce((sum,b,j)=>sum+reader.out[j]*Math.max(0,f.reduce((v,x,k)=>v+x*reader.w[k][j],b)),reader.bias)
+ })
+}
+function documentBody(raw){
+ const m=raw.trim().match(/^([^:\n]{2,96})[:\n]\s*([\s\S]+)/)
  if(!m)return null
- const [body,query]=m[1].split(/(?:\s+|^)pertanyaan\s*:\s*/i,2)
+ const head=words(m[1])
+ if(/\b(?:jangan|cari|internet|kode|terminal)\b/.test(head))return null
+ const pred=classifyTask(head)
+ if(/\b(?:ringkas(?:kan|in|an)?|rangkum(?:kan|in|an)?|ambil inti|berdasarkan teks|simpulkan|persingkat|poin utama)\b/.test(head)||
+    pred.label==='ringkas'&&pred.margin>.6)return m[2]
+ return null
+}
+function passageQuestion(q){
+ return /^(?:lalu |terus |kalau )?(?:siapa|apa|di mana|dimana|kapan|berapa|bagaimana|mengapa|kenapa)\b/.test(q)&&!/\b(?:terbaru|internet|hari ini|cuaca|kamu|namaku|kode)\b/.test(q)
+}
+function readPassage(raw,history){
+ let input=documentBody(raw)
+ const source='Bacaan lokal · kutipan'
+ if(!input&&passageQuestion(words(raw))){
+   for(const h of history.slice(0,8)){
+     const prev=documentBody(h.original||h.q)
+     if(prev){
+       const text=prev.split(/\s+pertanyaan\s*:/i)[0]
+       const shared=words(raw).split(' ').some(w=>w.length>3&&words(text).split(' ').includes(w))
+       if(!shared&&!/\b\w+nya\b|teks tadi|bacaan tadi|^(siapa|kapan|di mana|berapa)$/.test(words(raw)))break
+       input=text+'\nPertanyaan: '+raw
+       break
+     }
+     if(!passageQuestion(words(h.q))||h.source&&!h.source.startsWith('Bacaan lokal'))break
+   }
+ }
+ if(!input)return null
+ const [body,query]=input.split(/(?:\s+|^)pertanyaan\s*:\s*/i,2)
  const sentences=body.trim().split(/(?<=[.!?])\s+|[\r\n]+/).filter(Boolean)
- const stop=new Set('yang dan pada dari dengan untuk dalam atau ada ini itu apa siapa berapa apakah di mana bagaimana kapan mengapa adalah telah juga bisa sebagai ke oleh saat'.split(' '))
- const terms=t=>words(t).split(' ').filter(w=>w.length>1&&!stop.has(w))
- const weights=new Map()
- for(const w of terms(query||body))weights.set(w,1+(weights.get(w)||0))
+ const scores=query?[]:salience(sentences)
+ const stop=new Set('yang dan pada dari dengan untuk dalam atau ada ini itu apa siapa berapa apakah di mana dimana bagaimana kapan mengapa adalah telah juga bisa sebagai ke oleh saat teks tadi bacaan'.split(' '))
+ const terms=t=>words(t).split(' ').map(w=>w.replace(/^(.{3,})nya$/,'$1').replace(/^(memenangkan|pemenang|menang)$/,'juara')).filter(w=>w.length>1&&!stop.has(w))
+ const wanted=new Set(terms(query||''))
  const rank=sentences.map((text,i)=>{
    const keys=new Set(terms(text))
    let sum=0
-   for(const w of keys)if(weights.has(w))sum+=query?1:Math.log(weights.get(w)+1)
-   return {text,i,score:sum/Math.sqrt(4+keys.size)}
+   for(const w of keys)if(wanted.has(w))sum++
+   return {text,i,score:query?sum/Math.sqrt(4+keys.size):scores[i]}
  }).sort((a,b)=>b.score-a.score)
- const source='Bacaan lokal · kutipan'
  if(!rank.length||query&&!rank[0].score)return ['Saya tidak menemukan kalimat yang cocok dalam teks ini.',source]
  const seen=new Set()
  const chosen=rank.filter(({text})=>!seen.has(text)&&seen.add(text)).slice(0,query?1:3).sort((a,b)=>a.i-b.i)
  return [chosen.map(({text})=>text.length>700?text.slice(0,697)+'…':text).join('\n\n'),source]
+}
+// Reviewed abbreviations from LorthGyu and additional local variants.
+function expandShort(text){
+ const forms={pgn:'ingin',sm:'sama',udh:'sudah',aja:'saja',ga:'tidak',gk:'tidak',gmn:'bagaimana',blm:'belum',pengen:'ingin',lg:'lagi',bgt:'banget',yg:'yang',gw:'saya',gue:'saya',dr:'dari',aku:'saya'}
+ return text.replace(/\b[a-z]+\b/gi,w=>Object.hasOwn(forms,w.toLowerCase())?forms[w.toLowerCase()]:w)
+}
+function inferRequest(q,history){
+ const s=words(q)
+ if(!s||/\b(?:jangan|tidak usah|gak usah|cari|terminal|jalankan|eksekusi|berita|terbaru|tanpa kode|apa itu|definisi|pengertian|kenapa|mengapa|jelaskan|jelasin)\b/.test(s))return null
+ const {label,margin}=classifyTask(expandShort(s).slice(0,190))
+ if(/\b(?:cerita|curhat|dengerin)\b/.test(s)&&(label==='cerita'||classifyTask(s.slice(0,190)).label==='cerita')&&!/\b(?:buat|tulis|bikin|dongeng|lucu|tentang)\b/.test(s))
+   return ['Boleh, aku mendengarkan. Kamu mau mulai cerita dari bagian mana?','Percakapan']
+ if(label==='lelah'&&/\b(?:capek|lelah|kecapean)\b/.test(s))
+   return ['Kedengarannya kamu lelah. Coba istirahat sebentar. Kalau mau cerita, bagian mana yang paling berat?','Percakapan']
+ if((label==='hitung'||/\b(?:punya|masing masing|awalnya)\b/.test(s))&&/\b(?:berapa|sisanya|totalnya)\b/.test(s)&&!/[.,]\d|-\s*\d|[+*/%]|\b(?:ribu|juta|persen|tidak|belum|bukan)\b/.test(q)){
+   const nums=s.match(/\b\d+\b/g)||[]
+   const ops=[/\b(?:masing masing|tiap|setiap)\b/,/\b(?:kasih|memberi|berikan|diberikan|hilang|menjual|terjual|dimakan)\b/,/\b(?:beli|membeli|dapat|mendapat|ditambah|menerima)\b/]
+   const hits=ops.map(r=>r.test(s))
+   if(nums.length===2&&hits.filter(Boolean).length===1&&nums.every(n=>n.length<=6)){
+     const [a,b]=nums.map(Number),op=hits.indexOf(true)
+     if(op!==1||a>=b)return [a+[' × ',' − ',' + '][op]+b+' = '+[a*b,a-b,a+b][op]+'.','Penalaran lokal']
+   }
+   if(nums.length>=2)return ['Bisa jelaskan jumlah awal dan apa yang berubah? Aku belum yakin operasi hitungnya.','Klarifikasi']
+ }
+ const webPage=/\b(?:web|website|laman|html|html5)\b/.test(s)
+ const lang=/\b(?:python|js|javascript|css|php|typescript|sql)\b/.test(s)
+ if((webPage||lang)&&/\b(?:pengen|ingin|butuh|pengin|mau|write|show|need|want|punya|tampilkan|nampilin|tampilin|ajari|pelajari|pelajarin|liat|lihat)\b/.test(s)&&
+    !/\b(?:tahu|tau|sejarah|kenal|install|instal|unduh|download|cara kerja|arti|beda|apakah|siapa|kapan|kenapa|belajar)\b/.test(s)&&
+    (label==='coding'||label==='belajar'||/\b(?:genap|ganjil|profil|tombolnya|odd|even|halaman|laman|page)\b/.test(s))){
+   const task=s.replace(/\bodd\b/g,'ganjil').replace(/\beven\b/g,'genap').replace(/\btombolnya\b/g,'tombol').replace(/\bprofile\b/g,'profil')
+   return codeRequest('buat kode '+(webPage?'html ':'')+task,history)
+ }
+ if(label==='coding'&&margin>1&&/^(?:write|create|implement|generate) (?:a |an )?(?:function|program|script)\b/.test(s)&&!lang&&!webPage)
+   return ['Mau memakai Python atau JavaScript? Sebutkan juga tugas programnya.','Klarifikasi']
+ return null
 }
 function answer(q,history,mode,onChunk,original=q){
  history=history.slice(0,50)
@@ -980,7 +1054,12 @@ function answer(q,history,mode,onChunk,original=q){
  if(mode==='code')return codeRequest(q,history,true)
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
- const passage=readPassage(original)
+ const rewrite=original.match(/^(?:tolong )?(?:ubah (?:jadi|ke)(?: bahasa)? (?:baku|formal)|bakukan|rapikan kalimat)\s*[:\n]\s*([\s\S]+)/i)
+ if(rewrite){
+   const edited=expandShort(rewrite[1].trim())
+   return [edited.charAt(0).toUpperCase()+edited.slice(1),'Edit lokal · singkatan']
+ }
+ const passage=readPassage(original,history)
  if(passage)return passage
  if(q.length>900)return ['Gunakan “Ringkas teks: …” atau “Berdasarkan teks: … Pertanyaan: …” untuk membaca dokumen lokal.','Bacaan lokal']
  const body=greetingBody(q)
@@ -1002,8 +1081,15 @@ function answer(q,history,mode,onChunk,original=q){
  const recalled=recallTopic(q,history)
  if(recalled)return recalled
  q=correction(q,history)
+ if(/\b(?:jangan|tidak usah|gak usah|ga usah)\s+(?:buat\w*|tulis\w*|bikin\w*)\b/.test(q)&&/\b(?:kode|python|html|javascript|program)\b/.test(q))
+   return ['Baik, aku tidak akan membuat kode. Bagian mana yang ingin kamu pahami?','Klarifikasi']
  const codeResult=codeRequest(q,history)
  if(codeResult)return codeResult
+ const inferred=inferRequest(q,history)
+ if(inferred)return inferred
+ if(history.length&&/^(?:lebih )?(?:gampang|mudah|simpel)nya(?: gimana)?(?: dong)?$/.test(q))q='jelasin lebih sederhana'
+ if(/^yang (?:satu|lain)nya(?: lagi| gimana| dong)*$/.test(q)&&history.length)
+   q=/kedua|ke 2/.test(history[0].q)?'yang pertama':'yang kedua'
  const related=contextTurn(q,history)
  if(related){
    if(related[1]==='Konteks web'&&mode==='local')return [related[3].startsWith('kalender ')?related[0]:'Mode Lokal saja tidak mengirim pencarian ke internet.','Lokal saja']
@@ -1015,7 +1101,7 @@ function answer(q,history,mode,onChunk,original=q){
    if(q==='ulangi jawaban tadi'&&history[0]?.answer)return [history[0].answer,'Memori sesi',history[0].topic]
  }
  if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
-   return ['Transformer Fadhips 2.7 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model kode punya 2.945.477 parameter tersendiri. Model gambar dihitung terpisah.','Profil lokal']
+   return ['Transformer Fadhips 2.8 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model kode punya 2.945.477 parameter tersendiri. Model gambar dihitung terpisah.','Profil lokal']
  const lesson=selectedSubject(q,history)||lessonTurn(q,history)||additionalLesson(q,history)
  if(lesson)return lesson
  if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){
@@ -1085,4 +1171,4 @@ function answer(q,history,mode,onChunk,original=q){
  return ['Aku belum mengenali pertanyaan itu. Bisa sebutkan topik dan tujuanmu? Misalnya “beda RAM dan SSD” atau “contoh fotosintesis”.','Bantuan']
 }
 
-module.exports = {classifyFollow,decodeCode,contextTurn,calendarRequest,clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}
+module.exports = {classifyTask,classifyFollow,decodeCode,contextTurn,calendarRequest,clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}

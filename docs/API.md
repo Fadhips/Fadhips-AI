@@ -1,4 +1,4 @@
-# Fadhips AI 2.7
+# Fadhips AI 2.8
 
 Server lokal dengan bobot teks 2.2, model kode 2.7 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
@@ -180,6 +180,10 @@ Gunakan model fadhips dan kirim riwayat chat yang sama. Contoh permintaan:
 ```
 
 Perhitungan kalender mengikuti zona waktu server API. Setel TZ=Asia/Jakarta saat memulai server jika diperlukan. Untuk antarmuka web, kalender mengikuti zona waktu browser. Pencarian dapat memakai topik sebelumnya. Respons internet menyertakan search_query. Jika pencarian kalender gagal, pesan kesalahan HTTP 502 memuat tanggal yang dihitung lokal. Untuk percakapan pribadi gunakan web bernilai false.
+
+## Bacaan dan pemahaman 2.8
+
+Kirim teks dengan awalan “Rangkum:” melalui asisten biasa. Untuk pertanyaan lanjutan, sertakan kembali pesan asli dan jawaban dalam messages secara kronologis. Gunakan web=false untuk menonaktifkan pencarian otomatis. [Rincian dan batas](../training/LATIHAN-2.8.md).
 
 ## Kode lokal dan rujukan 2.7
 

@@ -1,4 +1,4 @@
-"""Exercise the standalone 2.7 app in a disposable origin with persistent notes enabled."""
+"""Exercise the standalone app in a disposable origin with persistent notes enabled."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -50,6 +50,10 @@ with sync_playwright() as pw:
     with p.expect_download() as d:t.get_by_role('button',name=filename,exact=True).click()
     assert d.value.suggested_filename==filename
     assert d.value.path().stat().st_size>20
+ assert 'Nina' in ask('Rangkum: Nina juara lomba. Acara di Bogor.').inner_text()
+ assert 'Nina' in ask('Siapa juaranya?').inner_text()
+ assert 'Bogor' in ask('Di mana acaranya?').inner_text()
+ assert '24' in ask('Ada 4 dus masing-masing berisi 6 pensil, berapa totalnya?').inner_text()
  p.select_option('#mode','code')
  assert 'COUNT(*)' in ask('buat SQL hitung jumlah siswa').inner_text()
  assert 'function tambah' in ask('buat fungsi tambah PHP').inner_text()

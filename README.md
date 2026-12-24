@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 2.7
+# Fadhips AI 2.8
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -30,7 +30,15 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Yang baru di 2.7
+## Yang baru di 2.8
+
+Asisten mengenali lebih banyak variasi permintaan kode, singkatan dan soal cerita. Coba “Mau web profil warna ungu” atau “Python dong, tampilin angka genap sampai 8”.
+
+Untuk membaca teks, kirim “Rangkum: Nina juara lomba. Acara di Bogor.” Lanjutkan dengan “Siapa juaranya?” dan “Di mana acaranya?” di chat yang sama. Jawaban mengutip teks secara lokal.
+
+[Dua model baru, data pelatihan dan hasil uji](training/LATIHAN-2.8.md)
+
+## Fitur 2.7
 
 Versi ini menggabungkan empat pembaruan. [Laporan pelatihan, evaluasi dan keterbatasan](training/LATIHAN-2.7.md).
 
@@ -154,7 +162,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.7** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.8** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 

@@ -1,4 +1,6 @@
-# Pelatihan 2.7
+# Pelatihan 2.8
+
+[Data dan pengujian pemahaman 2.8](LATIHAN-2.8.md)
 
 [Model kode, pengenal konteks dan pengujian](LATIHAN-2.7.md)
 

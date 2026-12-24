@@ -1,0 +1,76 @@
+{
+  "code.json": {
+    "dataset": "sahil2801/CodeAlpaca-20k",
+    "revision": "152bb5e9a29651266b018106053980070a0521a1",
+    "path": "code_alpaca_20k.json",
+    "license": "cc-by-4.0",
+    "size": 8057896,
+    "sha256": "58d136bb7ea8e4b7c5b6ef08831da905d0abfafeb56f8fa519083089dd6a210e"
+  },
+  "gsm.parquet": {
+    "dataset": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "path": "main/train-00000-of-00001.parquet",
+    "license": [
+      "mit"
+    ],
+    "size": 2306545,
+    "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+  },
+  "oasst.parquet": {
+    "dataset": "OpenAssistant/oasst1",
+    "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+    "path": "data/train-00000-of-00001-b42a775f407cee45.parquet",
+    "license": "apache-2.0",
+    "size": 39516251,
+    "sha256": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e"
+  },
+  "story.txt": {
+    "dataset": "roneneldan/TinyStories",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "path": "TinyStories-train.txt",
+    "license": "cdla-sharing-1.0",
+    "size": 4000000,
+    "sha256": "8536df293072679ddff43a6c444a971af29cc4df03baa15c4677f767cec9e559"
+  },
+  "summ.parquet": {
+    "dataset": "HuggingFaceTB/smoltalk",
+    "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+    "path": "data/smol-summarize/train-00000-of-00001.parquet",
+    "license": "apache-2.0",
+    "size": 119245090,
+    "sha256": "6fb82c0cb0b6bc4cc484057b035b59d83da8a32cd675379628bc7d295a139229"
+  },
+  "rewrite.parquet": {
+    "dataset": "HuggingFaceTB/smoltalk",
+    "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+    "path": "data/smol-rewrite/train-00000-of-00001.parquet",
+    "license": "apache-2.0",
+    "size": 38927074,
+    "sha256": "12c7df2f0ec53fa35c329c1d10243cbb744bb04b6c52823db8e464835747ccba"
+  },
+  "edu.parquet": {
+    "dataset": "HuggingFaceFW/fineweb-edu",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "path": "sample/100BT/000_00000.parquet",
+    "license": "odc-by",
+    "size": 2153444469,
+    "sha256": "955ff462f3db09a52a4750e7a69901f89d64e48dfc936de0847c9f234f32b695"
+  },
+  "tegar.jsonl": {
+    "dataset": "tegar1kemang/indonesian-chat",
+    "revision": "039f6379ff02b02149817e3a03acae15ac61c575",
+    "path": "data/train.jsonl",
+    "license": "mit",
+    "size": 187477,
+    "sha256": "8b8582fb16e290bd3ea4fdd4fac06c975040b7ccffa69a3644cb128914d06f60"
+  },
+  "intisari.jsonl": {
+    "dataset": "INTISARI/intisari-indonesian-chat-v5",
+    "revision": "277d9ec34359d9b4c73b7ada617730b46eac6942",
+    "path": "dataset.jsonl",
+    "license": "apache-2.0",
+    "size": 20977526,
+    "sha256": "66a94bce29a5c55c784af09827d3fa18552d1d03da4e0867138101faa7a1a166"
+  }
+}
