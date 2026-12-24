@@ -6,7 +6,6 @@ const fs = require('node:fs')
 const path = require('node:path')
 const os = require('node:os')
 const crypto = require('node:crypto')
-const {clean, answer, subjects, encode} = require('./engine')
 
 const dir = path.resolve(process.env.FADHIPS_HOME || path.join(os.homedir(), '.config', 'fadhips-ai'))
 const port = Number(process.env.FADHIPS_PORT || 8787)
@@ -74,6 +73,7 @@ function inferLong(q,res,push){
   })
 }
 async function complete(data,res){
+  const {clean, answer, subjects, encode} = require('./engine')
   if(!data||typeof data!=='object'||Array.isArray(data))return fail(res,400,'Kirim objek JSON.')
   const {model,messages}=data
   if(!models.includes(model))return fail(res,400,'Gunakan model fadhips, fadhips-code atau fadhips-raw.')
@@ -82,10 +82,10 @@ async function complete(data,res){
     return fail(res,400,'Hanya model, messages, serta web dan stream berupa boolean yang didukung.')
   if(Array.isArray(messages)&&messages.some(m=>typeof m?.content==='string'&&m.content.length>32768))
     return fail(res,413,'Batas panjang pesan 32.768 karakter.')
-  if(!Array.isArray(messages)||messages.length<1||messages.length>25||messages.at(-1)?.role!=='user'||
+  if(!Array.isArray(messages)||messages.length<1||messages.length>101||messages.at(-1)?.role!=='user'||
       messages.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||
         !clean(m.content)))
-    return fail(res,400,'Kirim 1–25 pesan teks user/assistant hingga 32.768 karakter per pesan. Pesan terakhir harus user.')
+    return fail(res,400,'Kirim 1–101 pesan teks user/assistant hingga 32.768 karakter per pesan. Pesan terakhir harus user.')
   const history=[]
   for(const m of messages.slice(0,-1)){
     if(m.role==='user'){
@@ -102,7 +102,7 @@ async function complete(data,res){
   const long=raw&&tokens>128
   if(long&&longActive)return fail(res,429,'Tunggu inferensi teks panjang sebelumnya selesai.')
   const command=messages.at(-1).content.trim().match(/^\/cari(?:\s+|$)([\s\S]*)/i)
-  const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,12)
+  const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,50)
   let local=!raw?answer(q,context,code?'code':'auto',undefined,messages.at(-1).content):null
   if(data.web===false&&local?.[1]==='Konteks web')local=[local[3].startsWith('kalender ')?local[0]:'Pencarian dinonaktifkan untuk permintaan ini.','Lokal saja']
   if(local?.[1]==='Terminal · siap')local=await terminal.execute(local[2])
@@ -113,7 +113,7 @@ async function complete(data,res){
     const sources=await lookup(searchQuery,res,calendar?local[0]:'')
     if(!sources)return
     if(calendar)sources.answer=local[0]+' (Kalender lokal)'
-    const content=[calendar?sources.answer:'“'+sources.answer+'” [1]',sources.note,...sources.sources.map((s,i)=>'['+(i+1)+'] '+s.title+'\n'+s.url)].filter(Boolean).join('\n\n')
+    const content=[calendar?sources.answer:sources.summary,sources.note,...sources.sources.map((s,i)=>'['+(i+1)+'] '+s.title+'\n'+s.url)].filter(Boolean).join('\n\n')
     const meta={id:'chatcmpl-'+crypto.randomUUID(),created:Math.floor(Date.now()/1000),model,fadhips_source:'Internet',search_query:searchQuery,...sources}
     if(data.stream){
       res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-store'})
@@ -228,9 +228,12 @@ function main(){
   const first=!fs.existsSync(file)
   const key=setup(cmd==='rotate')
   if(cmd!=='start'){console.log(key);return}
+  // CLI key operations never need model weights. Warm the server before listening.
+  require('./engine')
   const server=http.createServer({requestTimeout:15000,headersTimeout:10000},(req,res)=>{
     handle(req,res).catch(()=>{if(res.headersSent)res.end();else fail(res,500,'Gagal memproses permintaan. Periksa konfigurasi server.')})
   })
+  server.keepAliveTimeout=15000
   server.on('error',e=>{console.error('Server tidak dapat dimulai',e.code,'Coba FADHIPS_PORT=8788 node server.js');process.exitCode=1})
   server.listen(port,host,()=>{
     const base='http://'+host+':'+server.address().port

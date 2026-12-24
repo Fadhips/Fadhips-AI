@@ -1,6 +1,6 @@
 // Shared by the standalone page and Node. Only fixed search providers are contacted.
 const fadWeb=(()=>{
- const agent='FadhipsAI/2.3 (https://github.com/Fadhips/Fadhips-AI)'
+ const agent='FadhipsAI/2.7 (https://github.com/Fadhips/Fadhips-AI)'
  function query(text){
    const q=typeof text==='string'?text.trim().replace(/\s+/g,' '):''
    if(!q||q.length>250)throw Error('Tulis kata pencarian sepanjang 1–250 karakter.')
@@ -10,7 +10,7 @@ const fadWeb=(()=>{
  // Only the resolved query goes to providers. Never serialize chat history.
  function automatic(text,local){
    const source=local?.[1]||''
-   if(source.startsWith('Model kode'))return null
+   if(/^(Model kode|Edit lokal|Penalaran lokal|Koreksi)/.test(source))return null
    if(source==='Konteks web')return local[3]||null
    if(source==='Kalender lokal'||source==='Klarifikasi'||source==='Lokal saja')return null
    if(source.startsWith('Bacaan lokal')||source.startsWith('Terminal ·')||source==='Catatan pribadi'||source==='Memori sesi'||source==='Daftar sesi')return null
@@ -91,12 +91,12 @@ const fadWeb=(()=>{
  async function wiki(q){
    const url=new URL('https://id.wikipedia.org/w/api.php')
    const topic=q.match(detailQuery)?.[1]||q.replace(/^(?:tolong )?(?:cari(?:kan)? (?:info(?:rmasi)? (?:tentang )?)?|apa itu |siapa itu |siapakah |jelaskan (?:tentang )?)/i,'').replace(/\?+$/,'')||q
-   url.search=new URLSearchParams({origin:'*',format:'json',action:'query',generator:'search',gsrsearch:topic,gsrlimit:'3',prop:'extracts',exintro:'1',explaintext:'1',exlimit:'3',formatversion:'2'})
+   url.search=new URLSearchParams({origin:'*',format:'json',action:'query',generator:'search',gsrsearch:topic,gsrlimit:'3',prop:'extracts',exchars:'4200',explaintext:'1',exlimit:'3',formatversion:'2'})
    const json=JSON.parse(await read(url))
    if(json.error)throw Error('Wikipedia tidak tersedia')
    return (json.query?.pages||[]).sort((a,b)=>a.index-b.index).filter(p=>p.extract?.trim()&&p.pageid>0).map(p=>({
      title:p.title,url:'https://id.wikipedia.org/?curid='+Number(p.pageid),provider:'Wikipedia Indonesia · CC BY-SA',
-     snippet:p.extract.trim().replace(/\s+/g,' ').slice(0,450)+(p.extract.length>450?'…':'')
+     snippet:p.extract.trim().replace(/\s+/g,' ').slice(0,4200)+(p.extract.length>4200?'…':'')
    }))
  }
  function ranked(q,entries){
@@ -131,6 +131,35 @@ const fadWeb=(()=>{
    const sentence=chunks.filter(t=>t.length>=24&&!t.endsWith('…')).sort((a,b)=>grade(b)-grade(a))[0]||first.snippet
    return sentence.length>300?sentence.slice(0,297)+'…':sentence
  }
+ // Only fetch public documentation on fixed HTTPS origins, never arbitrary search URLs.
+ async function enrich(source){
+   try{
+     const u=new URL(source.url)
+     if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||
+       !['developer.mozilla.org','docs.python.org','www.php.net','www.typescriptlang.org','www.postgresql.org'].includes(u.hostname))return source
+     const html=await read(u)
+     const body=(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||html).replace(/<(script|style|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
+     const paragraphs=Array.from(body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi),m=>plain(m[1]).replace(/\s+/g,' ').trim()).filter(s=>s.length>45)
+     if(paragraphs.length)return {...source,snippet:paragraphs.join(' ').slice(0,4200),provider:u.hostname+' · isi halaman'}
+   }catch{}
+   return source
+ }
+ function digest(q,sources){
+   const entries=[],seen=new Set()
+   for(const [i,source] of sources.entries()){
+     const sentence=quote(q,[source]),normalized=sentence.toLowerCase().replace(/[^a-z0-9 ]/g,'')
+     const words=new Set(normalized.split(' ').filter(w=>w.length>3))
+     if(!words.size||[...words].filter(w=>seen.has(w)).length/words.size>.78)continue
+     entries.push({citation:i+1,sentence})
+     for(const w of words)seen.add(w)
+     if(entries.length===3)break
+   }
+   if(!entries.length)entries.push({citation:1,sentence:quote(q,sources)})
+   const values=entries.map(e=>e.sentence.match(/\b(?:19|20)\d\d\b/g)||[])
+   const warning=values.length>1&&values[0].length===1&&values.slice(1).some(a=>a.length===1&&a[0]!==values[0][0])
+   const summary=entries.map(e=>'“'+e.sentence+'” ['+e.citation+']').join('\n\n')
+   return {summary,warning:warning?'Kutipan menyebut tahun berbeda. Periksa apakah peristiwanya sama.':'',answer:entries[0].sentence}
+ }
  async function search(text,wide=false){
    const q=query(text)
    const jobs=[wiki(q)]
@@ -150,9 +179,12 @@ const fadWeb=(()=>{
      ['ENETUNREACH','EAI_AGAIN','ENOTFOUND','EHOSTUNREACH','ENETDOWN'].includes(r.reason?.cause?.code)))
      throw Error('Internet tidak terjangkau. Periksa koneksi internet atau DNS lalu coba lagi. Chat lokal tetap tersedia.')
    if(!sources.length)throw Error(replies.some(r=>r.status==='rejected')?'Pencarian gagal. Periksa koneksi internet atau coba lagi saat penyedia tersedia. Chat lokal tetap bisa digunakan.':'Tidak ada hasil. Coba kata kunci yang lebih singkat.')
-   const note=[wide&&!web.length?'Hasil web umum tidak tersedia. Hanya Wikipedia yang berhasil dimuat.':'',fresh?'Periksa tanggal pada sumber. Cuplikan ini belum tentu terbaru.':''].filter(Boolean).join(' ')
-   return {answer:quote(q,sources),sources,note,retrieved_at:new Date().toISOString()}
+   if(wide&&!calendar)sources=await Promise.all(sources.map((s,i)=>i<3&&s.provider==='DuckDuckGo'?enrich(s):s))
+   const {summary,answer,warning}=digest(q,sources)
+   sources=sources.map(s=>({...s,snippet:s.snippet.length>450?quote(q,[s]):s.snippet}))
+   const note=[warning,wide&&!web.length?'Hasil web umum tidak tersedia. Hanya Wikipedia yang berhasil dimuat.':'',fresh?'Periksa tanggal pada sumber. Cuplikan ini belum tentu terbaru.':''].filter(Boolean).join(' ')
+   return {answer,summary,sources,note,retrieved_at:new Date().toISOString()}
  }
- return {automatic,query,search,parseResults,safeLink,ranked,quote}
+ return {automatic,query,search,parseResults,safeLink,ranked,quote,digest}
 })()
 if(typeof module!=='undefined'&&module.exports)module.exports=fadWeb

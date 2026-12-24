@@ -7,7 +7,7 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 2.3
+# Fadhips AI 2.7
 
 Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
 
@@ -30,7 +30,20 @@ Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan
 
 Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
 
-## Model kode 2.3
+## Yang baru di 2.7
+
+Versi ini menggabungkan empat pembaruan. [Laporan pelatihan, evaluasi dan keterbatasan](training/LATIHAN-2.7.md).
+
+| Bagian | Coba di chat |
+|---|---|
+| 2.4 · Percakapan | “Namaku Dina” → “bukan Dina tapi Nisa” → “siapa namaku?” |
+| 2.5 · Kode | “Buat HTML profil dengan tombol biru” → **Pratinjau** atau **Unduh proyek terpisah** |
+| 2.6 · Penalaran | “2 + 3 * 4 = 20” atau “hitung (8 + 4) * 3 - 5” |
+| 2.7 · Internet | “Apa itu Universitas Sebelas April?” → “di mana lokasinya?” |
+
+Asisten memakai hingga 50 giliran dalam chat aktif. Pada **Catatan pribadi**, centang **Simpan catatan setelah tab ditutup** untuk menyimpan pasangan pertanyaan dan jawaban yang kamu pilih. Gunakan **Hapus semua catatan** untuk menghapusnya. Penyimpanan bergantung pada browser, alamat dan lokasi berkas HTML. Riwayat chat tidak otomatis disimpan. Hindari informasi sensitif.
+
+## Model kode 2.7
 
 Pilih **Model kode** untuk menulis kode tanpa pencarian internet. Asisten otomatis dan Lokal saja juga memakainya saat mengenali permintaan yang sesuai. Tombol **Salin kode** dan **Unduh** tersedia pada keluaran model. Periksa dahulu sebelum menjalankan berkas.
 
@@ -41,8 +54,13 @@ Pilih **Model kode** untuk menulis kode tanpa pencarian internet. Asisten otomat
 | Bikin Python ganjil sampai 12 | Versi JS → ubah jadi genap → sampai 20 |
 | Buat fungsi tambah Python | Ubah ke JavaScript |
 | Buat kode CSS merah | |
+| Buat fungsi tambah PHP | |
+| Buat TypeScript genap sampai 12 | |
+| Buat SQL hitung jumlah siswa | |
+| Perbaiki Python: pritn(42) | |
+| Ubah HTML ganti "Halo" jadi "Hai": &lt;h1&gt;Halo&lt;/h1&gt; | |
 
-Model kode 159.187 parameter menghasilkan teks dari bobot lokal. Bahasa dan fitur yang diminta dipilih melalui aturan. Dukungan masih terbatas pada halaman demonstrasi, CSS dasar, fungsi aritmetika, contoh Python dan perulangan sederhana. Pilihan batas akhir perulangan adalah 3, 5, 7, 8, 10, 12, 15 dan 20. Permintaan yang tidak dikenali dapat menghasilkan contoh yang tidak sesuai. Model ini belum mampu mengembangkan aplikasi bebas. **Transformer murni** tetap memakai model bahasa 2.2.
+Model kode 2.945.477 parameter menghasilkan teks dari bobot lokal. Bahasa dan fitur yang diminta dipilih melalui aturan. Dukungan masih terbatas pada halaman demonstrasi, CSS dasar, fungsi aritmetika, contoh Python, JavaScript, PHP, TypeScript, SQL baca data dan perulangan sederhana. Pilihan batas akhir perulangan adalah 3, 5, 7, 8, 10, 12, 15 dan 20. Permintaan yang tidak dikenali dapat menghasilkan contoh yang tidak sesuai. Model ini belum mampu mengembangkan aplikasi bebas. **Transformer murni** tetap memakai model bahasa 2.2.
 
 [Laporan model dan hasil pengujian 2.3](training/LATIHAN-2.3.md)
 
@@ -54,7 +72,7 @@ Coba **beda RAM dan SSD** → **yang kedua** → **contohnya**, atau **8 kali 7*
 
 Coba “besok hari apa” lalu “cari di internet”. Kalender memakai tanggal dan zona waktu perangkat. Pencarian lanjutan memakai tanggal lengkap. Nama hari berasal dari perhitungan lokal, termasuk saat sumber untuk tanggal tersebut tidak tersedia.
 
-Asisten memeriksa hingga 12 giliran terakhir di chat aktif, termasuk giliran pencarian. “Tadi aku tanya apa?” dan “ulangi jawaban tadi” mengambil pesan terakhir. Jika rujukan tidak dikenali, sebutkan topiknya kembali. Pilih **Lokal saja** untuk data pribadi. Mode Transformer murni tetap memproses satu pesan.
+Asisten memeriksa hingga 50 giliran terakhir di chat aktif, termasuk giliran pencarian. “Tadi aku tanya apa?” dan “ulangi jawaban tadi” mengambil pesan terakhir. Jika rujukan tidak dikenali, sebutkan topiknya kembali. Pilih **Lokal saja** untuk data pribadi. Mode Transformer murni tetap memproses satu pesan.
 
 ## Model bahasa 2.0
 
@@ -122,7 +140,7 @@ Pilih **Lokal saja** untuk mencegah pencarian, terutama sebelum memasukkan infor
 | `bash Mulai.sh --ringan` lalu http://127.0.0.1:8787/ | Wikipedia Indonesia dan cuplikan web umum dari halaman hasil DuckDuckGo |
 | API lokal | [Pencarian otomatis dan POST /v1/search](docs/API.md#pencarian-internet) |
 
-Fitur ini memilih satu kutipan dari sumber pertama dan menampilkan hingga empat tautan beserta waktu pengambilan. Periksa sumber, khususnya tanggal terbit. Kutipan dapat keliru atau kedaluwarsa. Waktu pengambilan bukan tanggal publikasi. Halaman tujuan tidak diunduh secara otomatis. Pencarian umum dapat dibatasi oleh penyedia atau berhenti berfungsi jika struktur halaman berubah.
+Fitur ini membandingkan hingga tiga kutipan berbeda dan menampilkan hingga empat tautan beserta waktu pengambilan. Periksa sumber, khususnya tanggal terbit. Kutipan dapat keliru atau kedaluwarsa. Waktu pengambilan bukan tanggal publikasi. Server dapat membaca paragraf dari hasil dokumentasi MDN, Python, PHP, TypeScript dan PostgreSQL lewat HTTPS. Situs lain hanya menyumbang cuplikan hasil pencarian. Pencarian umum dapat dibatasi oleh penyedia atau berhenti berfungsi jika struktur halaman berubah.
 
 Hanya teks pencarian yang dikirim ke penyedia, tanpa riwayat atau API key lokal. Penyedia dapat melihat alamat IP dan metadata permintaan. Hindari memasukkan data pribadi. Cuplikan Wikipedia ditampilkan dengan atribusi dan [lisensi CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Pencarian tidak melatih ulang model. SD-Turbo tidak diperlukan.
 
@@ -136,7 +154,7 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.3** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.7** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
@@ -151,13 +169,13 @@ Pengenal maksud baru dilatih dengan 11.514 ucapan bahasa Indonesia dari [MASSIVE
 | Dua puluh lima persen dari seratus | Tujuh kali sembilan |
 | Rekomendasi film | Yang lain |
 
-Daftar belanja dan tugas mengikuti 12 pesan pengguna terbaru termasuk permintaan saat ini. Waktu berasal dari perangkat yang menjalankan Fadhips. Asisten tidak membuat alarm. Mode otomatis bisa mencari cuplikan berita dan cuaca, tanpa jaminan bahwa datanya terkini. Model mengenali 60 label maksud dan memperoleh 84,1% pada uji klasifikasi MASSIVE. Hanya sebagian label memiliki fungsi lokal. [Metode, atribusi dan hasil uji](training/MASSIVE.md).
+Daftar belanja dan tugas mengikuti 50 pesan pengguna terbaru termasuk permintaan saat ini. Waktu berasal dari perangkat yang menjalankan Fadhips. Asisten tidak membuat alarm. Mode otomatis bisa mencari cuplikan berita dan cuaca, tanpa jaminan bahwa datanya terkini. Model mengenali 60 label maksud dan memperoleh 84,1% pada uji klasifikasi MASSIVE. Hanya sebagian label memiliki fungsi lokal. [Metode, atribusi dan hasil uji](training/MASSIVE.md).
 
 ### Fitur yang tetap tersedia dari versi 1.5
 
 - Tanyakan “Apa itu GitHub?” lalu “Kasih contohnya dong”. Coba juga “Apa itu RAM?” lalu “Bedanya sama SSD?”.
 - Hitung “12,5% dari 80”, “2 jam berapa menit” atau “median dari 1 3 5 9”.
-- Coba “Hobiku melukis” lalu “Apa hobiku?”. Memori memeriksa hingga 12 pertanyaan terbaru di chat aktif. Klien API perlu menyertakan riwayatnya. Hindari menuliskan data sensitif.
+- Coba “Hobiku melukis” lalu “Apa hobiku?”. Memori memeriksa hingga 50 pertanyaan terbaru di chat aktif. Klien API perlu menyertakan riwayatnya. Hindari menuliskan data sensitif.
 - Pengenal topik baru dilatih dari nol pada 6.862 contoh klasifikasi, termasuk variasi sintetis. Glosarium bertambah dari 84 menjadi 144 topik. Jawaban memadukan pengenal topik, materi lokal, contoh dan aturan percakapan. Bobot Transformer murni tetap sama.
 - Uji Asisten lokal mencakup [25 skenario fitur](training/uji_chat.cjs) dan 78 pertanyaan lama. Semua lolos setelah penyesuaian. Kasus ini digunakan selama pengembangan, sehingga hasilnya tidak mengukur akurasi pada pertanyaan bebas. Pertanyaan kompleks atau di luar materi masih bisa salah dipahami.
 

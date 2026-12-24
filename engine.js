@@ -330,7 +330,7 @@ function contextTurn(text,history,now=new Date(),zone){
  if(!kind&&!brief)return null
  const clarify=['Topik mana yang ingin kamu cari? Sebutkan nama atau kata kuncinya.','Klarifikasi']
  let previous,detail=kind
- for(const item of history.slice(0,12)){
+ for(const item of history.slice(0,50)){
    if(item.image||item.mode==='raw'||(item.mode==='local'&&kind)||/Catatan pribadi|Memori sesi|Daftar sesi|Terminal|Bacaan lokal/.test(item.source||''))break
    const prev=followKind(item.q)
    if(prev){if(detail==='ulang')detail=prev;continue}
@@ -395,7 +395,7 @@ function tasks(s,history){
  }
  const title='Daftar '+cmd.kind+' dari percakapan terbaru'
  return title+(items.size?'\n'+[...items].map((v,i)=>(i+1)+'. '+v).join('\n'):' masih kosong.')+
-   '\nCoba “tambah '+(cmd.kind==='belanja'?'telur':'belajar')+' ke daftar '+cmd.kind+'”. Daftar hanya mengikuti 12 pesan pengguna terakhir.'
+   '\nCoba “tambah '+(cmd.kind==='belanja'?'telur':'belajar')+' ke daftar '+cmd.kind+'”. Daftar hanya mengikuti 50 pesan pengguna terakhir.'
 }
 function writtenMath(s){
  const numbers='nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas'.split(' ')
@@ -429,7 +429,7 @@ function everyday(q,history,now=new Date()){
  const s=words(q), prev=history[0]?.answer||''
  if(/\b(cara|bikin|membuat|buat|belajar)\b.*\b(website|situs web|halaman web)\b/.test(s))
    return ['Buat file index.html dengan isi berikut. Buka file itu di browser. Setelah itu, gunakan CSS untuk mengatur warna dan JavaScript untuk interaksi.\n\n<!doctype html>\n<html lang="id"><title>Latihan</title><h1>Halo dunia!</h1></html>','Contoh lokal','html']
- const list=tasks(s,history.slice(0,11))
+ const list=tasks(s,history.slice(0,49))
  if(list)return [list,'Daftar sesi']
  const more=/^(?:lagi|lagi dong|yang lain|satu lagi|lanjut|berikutnya)$/.test(s)
  const riddle=riddles.find(([question])=>prev.endsWith(question))
@@ -664,40 +664,163 @@ function trainedChat(q){
  const output=generate(q)
  return output===target?[output,'Transformer · sesuai materi']: [target,'Materi lokal · percakapan']
 }
+const classifyFollow=intentClassifier(require('./model/konteks.json'))
+function contextualInput(q,history){
+ if(!history.length||q.length>84||subjects(q).length||/\d{2}|[+*/@:=]|\b(?:kode|buat|bikin|hapus|cari|terminal|program|hitung|simpan|berita|terbaru|jangan|nggak usah|nama|alamat)\b/.test(q))return q
+ const {label,score,margin}=classifyFollow(q)
+ if(score<.05||margin<.45)return q
+ const normal={contoh:'contohnya',sederhana:'jelasin lebih sederhana',arti:'maksudnya apa',pertama:'yang pertama',kedua:'yang kedua',ulang:'ulangi jawaban tadi'}
+ return normal[label]||q
+}
+function recallTopic(q,history){
+ const m=words(q).match(/^(?:kembali ke|balik ke|lanjut(?:kan)?(?: bahas)?|bahas lagi|soal|tentang) (.+?)(?: yang tadi| tadi)?(?: (contohnya|kasih contoh|beri contoh|jelaskan lagi))?$/)
+ if(!m)return null
+ const key=subjects(m[1])[0]
+ if(!key||!topics.includes(key)||!history.some(h=>subjects(h.q).includes(key)))return null
+ const sample=m[2]?.includes('contoh')
+ return [sample&&examples[key]||db['apa itu '+key],'Memori sesi',key]
+}
+function correction(q,history){
+ const s=words(q).replace(/^(?:ralat|koreksi|eh|maaf|salah|maksudku|maksud saya|sebenarnya) /,'')
+ if(s!==words(q)&&/^(?:namaku|nama saya|hobiku|warna favoritku|aku tinggal di) /.test(s))return s
+ const m=s.match(/^bukan ([a-z ]{1,32}) (?:tapi|melainkan|harusnya) ([a-z ]{1,32})$/)
+ if(!m)return q
+ for(const h of history){
+   const old=words(h.q).match(/^(namaku|nama saya|hobiku|warna favoritku|aku tinggal di) (.+)$/)
+   if(old&&old[2]===m[1])return old[1]+' '+m[2]
+ }
+ return q
+}
+function reason(q){
+ const say=s=>[s,'Penalaran lokal']
+ const order=words(q).match(/^([a-z]+) lebih (tinggi|besar|cepat|tua|berat) dari ([a-z]+) (?:dan )?\3 lebih \2 dari ([a-z]+) (?:siapa|mana) (?:yang )?paling \2$/)
+ if(order){
+   const [,a,prop,b,c]=order
+   if(new Set([a,b,c]).size<3)return say('Pernyataan itu bertentangan. Periksa kembali urutan perbandingannya.')
+   return say(a+' paling '+prop+'. '+a+' lebih '+prop+' dari '+b+', dan '+b+' lebih '+prop+' dari '+c+'. Jadi urutannya '+[a,b,c].join(' → ')+'.')
+ }
+ const shop=words(q).match(/^(?:aku |saya )?(?:membeli|beli) (\d{1,4}) ([a-z]+) (?:seharga |harga )?(?:rp )?(\d{1,8}) (?:per buah|satuannya|per item|masing masing|satunya) (?:lalu )?(?:bayar|dibayar|membayar) (?:dengan )?(?:rp )?(\d{1,10}) (?:berapa )?(?:kembalian|kembaliannya|sisanya)(?: berapa)?$/)
+ if(shop){
+   const [,n,item,p,money]=shop,total=n*p,left=money-total
+   return say('Total '+item+' = '+n+' × '+p+' = '+total+'.\n'+money+' − '+total+' = '+left+'.\n'+(left<0?'Masih kurang Rp':'Kembalian Rp')+Math.abs(left).toLocaleString('id-ID')+'.')
+ }
+ const expr=q.replace(/^(?:(?:tolong|berapa|hitung|hitungkan|jelaskan|hasil dari) )+/,'').replace(/ (?:pakai cara|dengan cara|langkah demi langkah|beserta caranya)$/,'').replace(/×|x/g,'*').replace(/÷/g,'/').replace(/,/g,'.')
+ if(!/^[\d.+*/()\s-]{1,140}$/.test(expr)||!/[0-9]/.test(expr)||!(/[()]/.test(expr)||(expr.match(/[+*/-]/g)||[]).length>=2||/pakai cara|dengan cara|langkah demi langkah|beserta caranya/.test(q)))return null
+ const tokens=expr.match(/\d+(?:\.\d+)?|[()+*/-]/g)||[]
+ const steps=[]
+ let i=0
+ const fmt=n=>String(Number(n.toPrecision(12))).replace('.',',')
+ function parse(min=0){
+   let t=tokens[i++],v
+   if(t==='('){v=parse();if(tokens[i++]!==')')throw Error()}
+   else if(t==='-')v=-parse(3)
+   else if(t&&/^\d/.test(t)&&t.length<=12)v=Number(t)
+   else throw Error()
+   while(i<tokens.length){
+     const op=tokens[i],rank={'+':1,'-':1,'*':2,'/':2}[op]||0
+     if(rank<=min)break
+     i++
+     const r=parse(rank)
+     if(op==='/'&&r===0)throw Error('nol')
+     const next=op==='+'?v+r:op==='-'?v-r:op==='*'?v*r:v/r
+     if(!Number.isFinite(next)||Math.abs(next)>1e12)throw Error()
+     steps.push(fmt(v)+' '+op+' '+fmt(r)+' = '+fmt(next))
+     v=next
+   }
+   return v
+ }
+ try{
+   if(tokens.join('')!==expr.replace(/\s/g,''))throw Error()
+   const n=parse()
+   if(i!==tokens.length||!steps.length)throw Error()
+   return say(steps.map((x,j)=>(j+1)+'. '+x).join('\n')+'\nHasilnya '+fmt(n)+'.')
+ }catch(e){return say(e.message==='nol'?'Pembagian dengan nol tidak terdefinisi.':'Periksa angka, operator dan tanda kurung. Gunakan angka hingga 12 digit.')}
+}
+function amendCode(raw,history){
+ const m=raw.trim().match(/^(?:tolong )?(?:perbaiki|betulkan|benerin|fix|ubah|edit)\s+(?:kode\s+)?(python|javascript|html|css|php|typescript|sql)(?:\s+(?:ini|tadi))?(?:\s+ganti\s+"([^"\n]+)"\s+(?:jadi|menjadi|dengan)\s+"([^"\n]*)")?\s*(?:[:\n]([\s\S]*))?$/i)
+ if(!m)return null
+ const lang=m[1].toLowerCase(),before=(m[4]||history[0]?.answer||'').trim()
+ if(!before||before.length>8000)return ['Tempel kode hingga 8.000 karakter setelah tanda titik dua.','Klarifikasi']
+ let body=before
+ if(m[2])body=body.split(m[2]).join(m[3])
+ else if(lang==='python')body=before.replace(/^(\s*(?:if|elif|def|class|for|while) [^#:\n]+|\s*else)\s*$/gm,'$1:').replace(/^(\s*)pritn\(/gm,'$1print(')
+ else if(lang==='javascript'||lang==='typescript')body=before.replace(/\b(?:consle|consol)\.log\(/g,'console.log(')
+ else if(lang==='html')body=before.replace(/<(h[1-6])>([^<>]*)<\/h[1-6]>/gi,'<$1>$2</$1>')
+ if(body===before)return ['Belum menemukan koreksi yang pasti. Coba perintah seperti Ubah Python ganti "lama" jadi "baru" lalu tempel kode setelah titik dua.','Klarifikasi']
+ return [body,'Edit lokal · '+(({python:'Python',javascript:'JavaScript',typescript:'TypeScript'})[lang] || lang.toUpperCase()),lang]
+}
+
 const coder=require('./model/coder.json')
 let codeWeights
 function decodeCode(keys){
- if(!codeWeights)codeWeights=coder.weights.map(s=>new Float32Array(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer))
- const [embedding,w1,b1,w2,b2,w3,b3]=codeWeights
  const width=coder.shapes[0][1],start=coder.context*width
- const x=new Float32Array(start+coder.features.length)
- coder.features.forEach((f,i)=>{if(keys.includes(f))x[start+i]=4})
- for(let i=0;i<start;i+=width)x.set(embedding.subarray(0,width),i)
- const a=new Float32Array(b1.length),b=new Float32Array(b2.length),scores=new Float32Array(b3.length)
- function layer(input,w,bias,out,activate=true){
-   let pos=0
-   for(let i=0;i<out.length;i++){
-     let v=bias[i]
-     for(let j=0;j<input.length;j++)v+=input[j]*w[pos++]
-     out[i]=activate?Math.max(0,v):v
+ if(!codeWeights){
+   const params=coder.weights.map(s=>{
+     const raw=atob(s),data=new Uint8Array(raw.length)
+     for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i)
+     return new Float32Array(data.buffer)
+   })
+   // Store the hidden projections by input column. ReLU zeros cost no multiply.
+   for(const layer of [3,5]){
+     const [rows,cols]=coder.shapes[layer],src=params[layer],dst=new Float32Array(src.length)
+     for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)dst[j*rows+i]=src[i*cols+j]
+     params[layer]=dst
    }
+   codeWeights={params,cache:new Map()}
+ }
+ const {params:[embedding,w1,b1,w2,b2,w3,b3],cache}=codeWeights
+ const windowIds=new Uint16Array(coder.context)
+ const a=new Float32Array(b1.length),b=new Float32Array(b2.length),scores=new Float32Array(b3.length)
+ const initial=new Float64Array(b1),sums=new Float64Array(b1.length)
+ const cols=start+coder.features.length
+ coder.features.forEach((f,j)=>{
+   if(keys.includes(f))for(let i=0;i<a.length;i++)initial[i]+=4*w1[i*cols+start+j]
+ })
+ function hidden(){
+   sums.set(initial)
+   for(let t=0;t<windowIds.length;t++){
+     const token=windowIds[t],id=t*coder.tokens.length+token
+     let projection=cache.get(id)
+     if(!projection){
+       // Each position/token pair always contributes the same linear projection.
+       projection=new Float64Array(a.length)
+       for(let i=0;i<a.length;i++){
+         let v=0
+         for(let j=0;j<width;j++)v+=embedding[token*width+j]*w1[i*cols+t*width+j]
+         projection[i]=v
+       }
+       cache.set(id,projection)
+     }
+     for(let i=0;i<a.length;i++)sums[i]+=projection[i]
+   }
+   for(let i=0;i<a.length;i++)a[i]=Math.max(0,sums[i])
+ }
+ function project(input,w,bias,out,relu){
+   const n=out.length
+   sums.set(bias)
+   for(let j=0;j<input.length;j++){
+     const v=input[j]
+     if(v===0)continue
+     const k=j*n
+     for(let i=0;i<n;i++)sums[i]+=v*w[k+i]
+   }
+   for(let i=0;i<n;i++)out[i]=relu?Math.max(0,sums[i]):sums[i]
  }
  let text=''
  for(let step=0;step<384;step++){
-   layer(x,w1,b1,a)
-   layer(a,w2,b2,b)
-   layer(b,w3,b3,scores,false)
+   hidden()
+   project(a,w2,b2,b,true)
+   project(b,w3,b3,scores,false)
    let best=0
    for(let i=1;i<scores.length;i++)if(scores[i]>scores[best])best=i
    if(best===1)return text
    if(best<3)return ''
    text+=coder.tokens[best]
-   x.copyWithin(0,width,start)
-   x.set(embedding.subarray(best*width,(best+1)*width),start-width)
+   windowIds.copyWithin(0,1)
+   windowIds[windowIds.length-1]=best
  }
  return ''
 }
-
 // Resolve request features only. The decoder supplies every output token.
 function codeRequest(q,history,only=false){
  const s=words(q)
@@ -709,11 +832,11 @@ function codeRequest(q,history,only=false){
  const change=(prevLoop||prevOp)&&/^(?:(?:tolong|sekarang|coba|kalau|ubah|ganti|buat|bikin|pakai|pake|ke|jadi|versi|dalam|yang|hanya|angka|sampai|hingga|batasnya|bilangan|dong|saja|dari|bahasa|js|javascript|python|genap|ganjil|tambah|kurang|kali|bagi|\d+) )*(?:javascript|js|python|genap|ganjil|tambah|kurang|kali|bagi|aja|saja|dong|\d+)$/.test(s)
  const edit=/^(?:(?:tolong|coba|terus|lalu|sekarang) )*(?:tambah(?:kan|in)?|kasih|pakai|pake|ubah|ganti|beri|buat jadi|bikin jadi|jadikan|hapus|hilangkan)\b/.test(s)&&last.startsWith('<!doctype html>')&&/\b(?:css|style|desain|tombol|button|javascript|js|form|formulir|warna|biru|hijau|merah|hitam|ungu|jingga|interaktif|input|profil|produk)\b/.test(s)
  const html=edit||/\b(?:html5?|halaman web|website|situs web|landing page|(?:buat|buatkan|bikin|kode) web)\b/.test(s)
- const code=/\b(?:kode|koding|coding|source code|script|skrip|code|program|python|css|javascript|js)\b/.test(s)
+ const code=/\b(?:php|typescript|sql|kode|koding|coding|source code|script|skrip|code|program|python|css|javascript|js)\b/.test(s)
  const action=/\b(?:buat(?:kan|in)?|bikin(?:kan|in)?|tulis(?:kan|in)?|berikan|kasih|contoh|minta|generate|create|make)\b/.test(s)
  const ask=text=>[text,'Klarifikasi']
  const help=()=>ask('Fitur itu belum tersedia di JavaScript. Coba pakai Python.')
- if(!only&&!edit&&!change){
+ if(!only&&!edit&&!change&& !/^(?:sql|php|typescript) /.test(s)){
    if(!html&&!code||!action&&!/^(?:kode|contoh|program|script) /.test(s))return null
    if(/^(?:apa|siapa|kenapa|mengapa|cari|carikan|telusuri|jelaskan|jalankan|eksekusi|run|cek)\b|\b(?:jalankan|berita|kode pos|kode negara|kode morse|kode promo|kode etik|kode otp)\b/.test(s))return null
  }
@@ -738,8 +861,14 @@ function codeRequest(q,history,only=false){
  }
  if(/\bcss\b/.test(s))return emit('CSS',color)
  const py=/\bpython\b/.test(s)
+ const special=/\bphp\b/.test(s)?'PHP':/\btypescript\b/.test(s)?'TypeScript':null
+ if(/\bsql\b/.test(s)){
+   const table=s.match(/\b(siswa|buku|produk|pelanggan)\b/)?.[1]
+   if(!table||/\b(hapus|ubah|update|delete|insert|join|where|drop)\b/.test(s))return ask('Coba SELECT untuk tabel siswa, buku, produk, atau pelanggan. Aku hanya mendukung contoh baca data.')
+   return emit('SQL',table,/jumlah|count|hitung/.test(s)?'jumlah':/urut|order/.test(s)?'urut':/nama/.test(s)?'nama':'semua')
+ }
  const js=/\b(?:javascript|js)\b/.test(s)||change&&!py&&/^(?:function|for \()/.test(last)
- const lang=js?'JavaScript':'Python'
+ const lang=special||(js?'JavaScript':'Python')
  const loop=change&&prevLoop||/\b(?:perulangan|loop|looping|ulangi|ganjil|genap|deret)\b/.test(s)
  if(loop){
    const numbers=s.match(/\d+/g)||[]
@@ -749,16 +878,16 @@ function codeRequest(q,history,only=false){
    if(!['3','5','7','8','10','12','15','20'].includes(n)||numbers.length>2||numbers.length===2&&!['0','1'].includes(numbers[0]))
      return ask('Pilih batas akhir 3, 5, 7, 8, 10, 12, 15 atau 20, dimulai dari 0 atau 1.')
    const result=emit(lang,task,n)
-   if(!result[0].includes(js?'<= '+n+';':', '+n+' + 1'))return ask('Hasil model belum sesuai batas yang diminta. Coba angka lain.')
+   if(!result[0].includes(lang!=='Python'?'<= '+n+';':', '+n+' + 1'))return ask('Hasil model belum sesuai batas yang diminta. Coba angka lain.')
    return result
  }
  for(const [pat,key] of [[/penjumlahan|tambah|jumlahkan/,'tambah'],[/kurang/,'kurang'],[/perkalian|kali/,'kali'],[/bagi/,'bagi']])
    if(pat.test(s))return emit(lang,key)
  for(const [pat,key] of [[/faktorial/,'faktorial'],[/rata rata/,'rata'],[/luas persegi/,'persegi'],[/input/,'input'],[/binary search|pencarian biner/,'biner'],[/urut|sorting/,'urut'],[/json/,'json']])
-   if(pat.test(s))return js?help():emit('Python',key)
+   if(pat.test(s))return (js||special)?help():emit('Python',key)
  if(change&&prevOp)return emit(lang,prevOp[1])
- if(/\b(?:fungsi|function)\b/.test(s)&&(js||py))return emit(lang,'tambah')
- if((js||py)&&(/\b(?:sederhana|dasar|simple|simpel|hello|halo|pemula|mudah)\b/.test(s)||s.split(' ').length<=4))return emit(lang,'halo')
+ if(/\b(?:fungsi|function)\b/.test(s)&&(js||py||special))return emit(lang,'tambah')
+ if((js||py||special)&&(/\b(?:sederhana|dasar|simple|simpel|hello|halo|pemula|mudah)\b/.test(s)||s.split(' ').length<=4))return emit(lang,'halo')
  if(!only&&/\b(?:cetak|print) (?:halo|hello world)\b/.test(s))return null
  return ask('Mau membuat apa dan pakai bahasa apa? Aku bisa membantu dengan HTML, CSS, Python, dan JavaScript dasar.')
 }
@@ -766,7 +895,7 @@ function selectedSubject(q,history){
  const pick=s=>words(s).match(/^(?:(?:kalau|kalo|terus|lalu|jelaskan|jelasin|contoh|contohnya|maksud) )*yang (pertama|kedua|ke 2|ke 1|terakhir)(?: itu| apa| gimana| dong| contohnya| apa contohnya| aja| ya)*$/)
  const m=pick(q)
  if(!m)return null
- for(const item of history.slice(0,12)){
+ for(const item of history.slice(0,50)){
    if(item.image||item.web||item.mode==='raw'||/Catatan pribadi|Bacaan lokal|Terminal/.test(item.source||''))break
    if(pick(item.q)||/^(?:contohnya|kasih contoh|oke|sip|makasih|terima kasih)$/.test(words(item.q)))continue
    const keys=subjects(item.q).filter(k=>topics.includes(k))
@@ -786,9 +915,9 @@ function lessonTurn(q,history){
    /^(?:maksudnya|artinya|maksudnya apa|artinya apa|apa artinya|apa maksudnya|jelaskan lagi|jelasin lagi|jelaskan ulang|definisinya apa)$/.test(s)?'arti':null
  const kind=type(request(q))
  if(!kind)return null
- for(const [index,item] of history.slice(0,12).entries()){
+ for(const [index,item] of history.slice(0,50).entries()){
    if(item.image||item.web||item.mode==='raw'||/Catatan pribadi|Bacaan lokal|Terminal/.test(item.source||''))break
-   const chosen=selectedSubject(item.q,history.slice(index+1,12))
+   const chosen=selectedSubject(item.q,history.slice(index+1,50))
    if(chosen?.[2])return [kind==='contoh'?examples[chosen[2]]||chosen[0]:db['apa itu '+chosen[2]],'Konteks percakapan',chosen[2]]
    const prev=request(item.q)
    if(type(prev)||/^(?:oke|ok|makasih|sip|terima kasih)$/.test(prev))continue
@@ -842,7 +971,12 @@ function readPassage(raw){
  return [chosen.map(({text})=>text.length>700?text.slice(0,697)+'…':text).join('\n\n'),source]
 }
 function answer(q,history,mode,onChunk,original=q){
+ history=history.slice(0,50)
  if(q.length>900&&encode(q).length>maxPrompt)return ['Masukan terlalu panjang. Batasnya 4.093 token. Tiga posisi lain disediakan untuk kontrol dan awal jawaban.','Batas konteks']
+ if(mode!=='raw'){
+   const edited=amendCode(original,history)
+   if(edited)return edited
+ }
  if(mode==='code')return codeRequest(q,history,true)
  if(mode==='raw')return [generate(q,onChunk),'Transformer']
 
@@ -856,6 +990,18 @@ function answer(q,history,mode,onChunk,original=q){
    q=body
  }
  if(/^(?:ulangi|ulangi jawaban tadi|jawaban tadi apa|apa jawaban sebelumnya)$/.test(q)&&history[0]?.answer)return [history[0].answer,'Memori sesi',history[0].topic]
+ const claim=q.match(/^(?:(?:cek|apakah|benarkah) )?([0-9.,+*/()×÷x -]{3,120})\s*=\s*(-?\d+(?:[.,]\d+)?)(?: benar)?$/)
+ if(claim){
+   const proof=reason(claim[1].trim()+' pakai cara')
+   const value=proof?.[0].match(/Hasilnya (-?[\d,]+)\.$/)?.[1]
+   if(value)return [(value.replace(',','.')*1===Number(claim[2].replace(',','.'))?'Benar.':'Hasil itu belum tepat.')+'\n'+proof[0],'Penalaran lokal']
+   return proof||['Belum dapat memeriksa persamaan itu.','Klarifikasi']
+ }
+ const math=reason(q)
+ if(math)return math
+ const recalled=recallTopic(q,history)
+ if(recalled)return recalled
+ q=correction(q,history)
  const codeResult=codeRequest(q,history)
  if(codeResult)return codeResult
  const related=contextTurn(q,history)
@@ -863,9 +1009,13 @@ function answer(q,history,mode,onChunk,original=q){
    if(related[1]==='Konteks web'&&mode==='local')return [related[3].startsWith('kalender ')?related[0]:'Mode Lokal saja tidak mengirim pencarian ke internet.','Lokal saja']
    return related
  }
- history=history.map(h=>({...h,q:userTurn(h.q)}))
+ history=history.slice(0,50).map((h,i,arr)=>({...h,q:correction(userTurn(h.q),arr.slice(i+1))}))
+ if(history.length&&!/^(?:yang |contohnya|jelas|ulangi|apa itu|siapa|kamu|namaku|hobi)/.test(q)){
+   q=contextualInput(q,history)
+   if(q==='ulangi jawaban tadi'&&history[0]?.answer)return [history[0].answer,'Memori sesi',history[0].topic]
+ }
  if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
-   return ['Transformer Fadhips 2.3 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model kode punya 159.187 parameter tersendiri. Model gambar dihitung terpisah.','Profil lokal']
+   return ['Transformer Fadhips 2.7 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model kode punya 2.945.477 parameter tersendiri. Model gambar dihitung terpisah.','Profil lokal']
  const lesson=selectedSubject(q,history)||lessonTurn(q,history)||additionalLesson(q,history)
  if(lesson)return lesson
  if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){
@@ -935,4 +1085,4 @@ function answer(q,history,mode,onChunk,original=q){
  return ['Aku belum mengenali pertanyaan itu. Bisa sebutkan topik dan tujuanmu? Misalnya “beda RAM dan SSD” atau “contoh fotosintesis”.','Bantuan']
 }
 
-module.exports = {decodeCode,contextTurn,calendarRequest,clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}
+module.exports = {classifyFollow,decodeCode,contextTurn,calendarRequest,clean, answer, topics, encode, subjects, classifyIntent, classifyParaphrase, standardText, greetingBody}

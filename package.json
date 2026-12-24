@@ -1,8 +1,8 @@
 {
   "name": "fadhips-ai",
-  "version": "2.3.0",
+  "version": "2.7.0",
   "private": true,
   "description": "Server teks lokal Fadhips dengan autentikasi Bearer",
   "engines": {"node": ">=18"},
-  "scripts": {"start":"node server.js","test":"node --test test.js web.test.js training/chat20.test.cjs && node training/uji_chat.cjs && node training/uji_intent.cjs && node training/uji_parafrasa.cjs"}
+  "scripts": {"start":"node server.js","test":"node --test test.js web.test.js training/chat20.test.cjs training/fitur27.test.cjs && node training/uji_chat.cjs && node training/uji_intent.cjs && node training/uji_parafrasa.cjs"}
 }

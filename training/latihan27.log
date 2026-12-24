@@ -1,0 +1,23 @@
+Context training 4988 7
+sequences 359 targets 27281
+100 1.475377
+sequences 261 targets 27044
+100 0.125954
+wrong tokens 515
+200 0.025634
+wrong tokens 284
+300 0.012903
+wrong tokens 143
+400 0.009774
+wrong tokens 49
+500 0.015765
+wrong tokens 20
+600 0.001719
+wrong tokens 22
+700 0.000935
+wrong tokens 2
+800 0.000699
+wrong tokens 0
+parameters 2945477
+{'html': [84, 84], 'css': [6, 6], 'python': [44, 44], 'javascript': [37, 37], 'typescript': [37, 37], 'php': [37, 37], 'sql': [16, 16]}
+Perilaku program OK 30

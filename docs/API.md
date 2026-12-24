@@ -1,6 +1,6 @@
-# Fadhips AI 2.3
+# Fadhips AI 2.7
 
-Server lokal dengan bobot teks 2.2, model kode 2.3 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
+Server lokal dengan bobot teks 2.2, model kode 2.7 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
 ## Mulai di Linux Mint
 
@@ -48,7 +48,7 @@ Baca teks dalam choices[0].message.content. Field fadhips_source menjelaskan asa
 - fadhips memakai Transformer, kamus, kalkulator, contoh kode, klasifikasi topik dan aturan memori sederhana. Sertakan pesan sebelumnya dalam messages jika perlu. Tidak ada riwayat server antarpermintaan.
 - `fadhips-code` memakai model kode lokal tanpa pencarian, eksekusi terminal atau penggantian dengan templat. Jika fitur belum dikenali, respons dapat meminta klarifikasi. Sertakan jawaban terakhir untuk perubahan halaman atau perulangan.
 - fadhips-raw menggunakan Transformer 5.228.400 parameter saja dari pesan terakhir. Model edukasi kecil ini bisa menghasilkan jawaban keliru. Konteks berisi 4.096 token. Dua penanda dipakai sebelum keluaran. Batas masukan 4.093 token BPE dan keluaran paling banyak 192 token atau sisa konteks. Sisakan setidaknya 192 posisi untuk jawaban dengan mengirim maksimal 3.902 token. Hanya satu inferensi mentah panjang di atas 128 token dapat berjalan bersamaan per server. HTTP 429 berarti server sedang menangani permintaan panjang lain.
-- Kirim objek JSON hingga 128 KiB berisi model dan messages. Gunakan 1 sampai 25 pesan teks dengan role user atau assistant, maksimal 32.768 karakter per pesan dan 4.093 token pada pertanyaan terakhir. Pesan terakhir harus user. Tambahkan `"stream": true` untuk SSE atau hilangkan untuk JSON biasa. Parameter lain, peran system, unggahan media dan tools tidak didukung.
+- Kirim objek JSON hingga 128 KiB berisi model dan messages. Gunakan 1 sampai 101 pesan teks dengan role user atau assistant, maksimal 32.768 karakter per pesan dan 4.093 token pada pertanyaan terakhir. Pesan terakhir harus user. Tambahkan `"stream": true` untuk SSE atau hilangkan untuk JSON biasa. Parameter lain, peran system, unggahan media dan tools tidak didukung.
 - Respons 401 menandakan masalah autentikasi, 400 berarti format atau parameter salah, 413 berarti isi terlalu besar, dan 415 berarti tipe konten salah.
 
 ## Pengelolaan kunci
@@ -119,7 +119,7 @@ Untuk pertanyaan lanjutan dalam mode fadhips, kirim pesan sebelumnya dalam messa
 
 ## Pengenal maksud 1.6
 
-Model fadhips dapat mengirim fadhips_source seperti `MASSIVE · general_joke` jika hasil klasifikasi mendukung pemilihan respons. Klien tetap memakai endpoint dan kunci yang sama. Untuk mencoba daftar sementara, kirim “tambah apel ke daftar belanja”, lalu sertakan riwayat dan pesan “lihat daftar belanja”. Daftar dihitung dari 12 pesan pengguna terkini tanpa penyimpanan terpisah. Model fadhips-raw tetap memakai Transformer murni.
+Model fadhips dapat mengirim fadhips_source seperti `MASSIVE · general_joke` jika hasil klasifikasi mendukung pemilihan respons. Klien tetap memakai endpoint dan kunci yang sama. Untuk mencoba daftar sementara, kirim “tambah apel ke daftar belanja”, lalu sertakan riwayat dan pesan “lihat daftar belanja”. Daftar dihitung dari 50 pesan pengguna terkini tanpa penyimpanan terpisah. Model fadhips-raw tetap memakai Transformer murni.
 
 ## Pencarian internet
 
@@ -142,7 +142,7 @@ curl -sS http://127.0.0.1:8787/v1/search \
   -d '{"query":"Gunung Bromo"}'
 ```
 
-Jawaban berisi answer (kutipan dari sumber pertama), sources (title, url, snippet, provider), note dan retrieved_at dalam UTC. Perintah `/cari Gunung Bromo` pada pesan pengguna terakhir di `/v1/chat/completions` untuk model fadhips juga didukung. Hanya query yang dikirim keluar. Streaming mengirim satu blok jawaban setelah hasil tersedia.
+Jawaban berisi answer (kutipan utama), summary (hingga tiga kutipan bernomor), sources (title, url, snippet, provider), note dan retrieved_at dalam UTC. Perintah `/cari Gunung Bromo` pada pesan pengguna terakhir di `/v1/chat/completions` untuk model fadhips juga didukung. Hanya query yang dikirim keluar. Streaming mengirim satu blok jawaban setelah hasil tersedia.
 
 Server membatasi tiga pencarian bersamaan. HTTP 400 menunjukkan masukan tidak valid, 429 berarti sibuk, dan 502 menunjukkan tidak ada sumber yang dapat digunakan. Jika satu penyedia gagal, sumber lain tetap dapat tampil. Perintah /cari tidak aktif pada fadhips-raw.
 
@@ -181,6 +181,11 @@ Gunakan model fadhips dan kirim riwayat chat yang sama. Contoh permintaan:
 
 Perhitungan kalender mengikuti zona waktu server API. Setel TZ=Asia/Jakarta saat memulai server jika diperlukan. Untuk antarmuka web, kalender mengikuti zona waktu browser. Pencarian dapat memakai topik sebelumnya. Respons internet menyertakan search_query. Jika pencarian kalender gagal, pesan kesalahan HTTP 502 memuat tanggal yang dihitung lokal. Untuk percakapan pribadi gunakan web bernilai false.
 
-## Kode lokal dan rujukan 2.3
+## Kode lokal dan rujukan 2.7
 
 Gunakan model `fadhips-code` atau `fadhips` dan kirim `coba buat kode html sederhana`. Isi `choices[0].message.content` berupa dokumen HTML tanpa pagar Markdown. Jika `fadhips_source` bernilai `Model kode · HTML`, tampilkan hasil sebagai teks dan tawarkan unduhan. Jangan sisipkan respons ke DOM sebagai HTML aktif. Kirim kembali pertanyaan dan jawaban di `messages` sebelum meminta “tambahkan tombol”. Tanpa pesan sebelumnya, API tidak mengetahui kode apa yang ingin diubah. Gunakan `web: false` untuk menonaktifkan pencarian sepenuhnya.
+
+
+Versi 2.7 menerima hingga 50 pasangan pesan sebelumnya dan satu pesan baru dalam batas 128 KiB. Riwayat dan catatan browser tidak ikut tersimpan di server. Gunakan `web: false` untuk memproses teks lokal saja. Untuk penyuntingan, kirim teks asli sesudah titik dua, misalnya `perbaiki Python: pritn(42)`. Sumber `Edit lokal` menandakan penyuntingan berbasis aturan.
+
+Ketika pencarian aktif, server dapat membaca paragraf sumber dokumentasi HTTPS dari developer.mozilla.org, docs.python.org, www.php.net, www.typescriptlang.org dan www.postgresql.org. Tautan lain tidak diambil otomatis. Peringatan perbedaan tahun menandai potensi perbedaan konteks dan tidak menentukan sumber mana yang benar.
