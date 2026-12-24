@@ -187,7 +187,7 @@ const topics=Object.keys(db).filter(q=>q.startsWith('apa itu ')).map(q=>q.slice(
 const aliases={'kecerdasan buatan':'ai','artificial intelligence':'ai','pembelajaran mesin':'machine learning',
  'memori sementara':'ram','prosesor':'cpu','kartu grafis':'gpu','basis data':'database','perulangan':'loop',
  'bilangan bulat':'integer','sistem operasi linux':'linux','repo':'repositori','git hub':'github',
- 'sd turbo':'sd turbo','node js':'node.js','nodejs':'node.js','js':'javascript','alamat ip':'ip address',
+ 'gguf':'gguf','node js':'node.js','nodejs':'node.js','js':'javascript','alamat ip':'ip address',
  'wi fi':'wifi','kunci api':'api key','pemrograman python':'python','phython':'python','pyhton':'python',
  'jaringan syaraf':'jaringan saraf','prompting':'prompt','penguapan':'evaporasi','pengembunan':'kondensasi','persen':'persentase','padanan kata':'sinonim','lawan kata':'antonim'}
 const termsByLength=[...new Set([...topics,...Object.keys(aliases)])].sort((a,b)=>b.length-a.length)
@@ -581,7 +581,7 @@ function specificRequest(q,history){
  if(/\b(cara|bagaimana|gimana)\b.*\b(pakai|gunakan|menggunakan|memakai|jalankan|menjalankan)\b.*\bfadhips\b/.test(s))
    return say('Pilih Asisten otomatis lalu tulis pertanyaan seperti “apa itu CPU?”. Ketik “contohnya?” untuk melanjutkan. Chat HTML bisa berjalan offline. Untuk API, jalankan bash Mulai.sh dari folder ZIP yang sudah diekstrak.')
  if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:bantu )?(?:(?:buat|bikin|membuat|generate) )?(?:gambar|foto|image)(?: tidak| ya)?$/.test(s))
-   return say('Bisa. Di demo pilih Buat gambar untuk Pixel dan Diffusion. Foto realistis perlu studio SD-Turbo terpisah. Pilih mode lengkap saat menjalankan bash Mulai.sh dari folder ZIP.')
+   return say('Bisa. Di demo pilih Buat gambar untuk Pixel dan Diffusion. Keduanya berjalan di perangkat.')
  if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:bantu )?(?:coding|ngoding|pemrograman|buat kode)(?: tidak| ya)?$/.test(s))
    return say('Aku bisa membuat halaman HTML serta memberi contoh kode Python, CSS, dan JavaScript. Coba “contoh fungsi Python” atau “buatkan program faktorial”.')
  if(/^(?:apa |apakah )?(?:kamu |fadhips )?bisa (?:apa (?:saja )?)?(?:pakai )?python(?: tidak| ya)?$/.test(s)||/^python bisa apa/.test(s))
@@ -1101,7 +1101,7 @@ function answer(q,history,mode,onChunk,original=q){
    if(q==='ulangi jawaban tadi'&&history[0]?.answer)return [history[0].answer,'Memori sesi',history[0].topic]
  }
  if(/\bparameter(?:nya)?\b/.test(q)&&/\b(?:fadhips|kamu|modelmu|model ini)\b/.test(q)&&/\b(?:berapa|jumlah|punya)\b/.test(q))
-   return ['Transformer Fadhips 2.8 punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model kode punya 2.945.477 parameter tersendiri. Model gambar dihitung terpisah.','Profil lokal']
+   return ['Fadhips Medium di ZIP punya 26.745.216 parameter dalam delapan lapisan, konteks 8.192 token dan kosakata 16.384 entri. Transformer ringan punya 5.228.400 parameter dalam lima lapisan, konteks 4.096 token dan kosakata 8.192 entri. Model kode punya 2.945.477 parameter tersendiri. Model gambar dihitung terpisah.','Profil lokal']
  const lesson=selectedSubject(q,history)||lessonTurn(q,history)||additionalLesson(q,history)
  if(lesson)return lesson
  if(/^(?:tolong |coba |bisa )?(?:jelas(?:in|kan) |terangkan |pakai |pake )?(?:yang )?(?:lebih (?:sederhana|gampang|mudah)|bahasa (?:sederhana|awam)|versi (?:singkat|simpel))(?: dong| lagi| ya)?$/.test(q)){

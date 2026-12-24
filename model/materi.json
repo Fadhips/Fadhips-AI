@@ -21,7 +21,7 @@
   ],
   "localhost": [
     "Localhost adalah nama yang menunjuk kembali ke komputer yang sedang kamu gunakan.",
-    "Buka http://127.0.0.1:8790/ saat server Fadhips Foto aktif."
+    "Buka alamat lokal yang dicetak saat server Fadhips aktif."
   ],
   "server": [
     "Server adalah program atau perangkat yang melayani permintaan klien.",
@@ -57,7 +57,7 @@
   ],
   "internet": [
     "Internet adalah jaringan global yang menghubungkan banyak jaringan komputer.",
-    "Mengunduh bobot SD-Turbo dari Hugging Face memerlukan koneksi internet."
+    "Pencarian web memerlukan koneksi internet."
   ],
   "hdd": [
     "HDD menyimpan data pada piringan magnetik yang berputar.",
@@ -113,7 +113,7 @@
   ],
   "backend": [
     "Backend menerima permintaan, memproses data dan mengirim hasil ke klien.",
-    "Server Python Fadhips Foto menjalankan model lalu mengirim gambar."
+    "Server Fadhips memproses pesan dan mengirim jawaban."
   ],
   "ui": [
     "UI adalah tampilan dan kontrol yang dipakai untuk berinteraksi dengan aplikasi.",
@@ -123,9 +123,9 @@
     "UX adalah pengalaman pengguna saat menyelesaikan tugas dengan produk.",
     "Menampilkan ukuran unduhan sebelum instalasi membantu pengguna memutuskan pilihan."
   ],
-  "sd turbo": [
-    "SD-Turbo adalah model pralatih dari Stability AI untuk membuat gambar dalam sedikit langkah.",
-    "Di Fadhips Foto, coba prompt “a coffee cup on a wooden table”."
+  "gguf": [
+    "GGUF adalah format berkas untuk menyimpan bobot dan metadata model.",
+    "Ollama dapat mengimpor model Fadhips dalam format GGUF."
   ],
   "diffusion": [
     "Model diffusion belajar mengurangi derau secara bertahap untuk membentuk gambar.",
@@ -133,7 +133,7 @@
   ],
   "pretrained": [
     "Model pretrained sudah memiliki bobot hasil pelatihan sebelumnya.",
-    "Fadhips Foto memakai SD-Turbo yang sudah dilatih Stability AI."
+    "Bobot hasil pelatihan dapat dipakai lagi untuk tugas lain."
   ],
   "fine tuning": [
     "Fine-tuning melanjutkan pelatihan model yang sudah ada dengan data yang lebih spesifik.",
@@ -149,7 +149,7 @@
   ],
   "hugging face": [
     "Hugging Face menyediakan layanan berbagi model, dataset dan aplikasi pembelajaran mesin.",
-    "Model stabilityai/sd-turbo tersedia di Hugging Face."
+    "Dataset MASSIVE tersedia di Hugging Face."
   ],
   "kuantisasi": [
     "Kuantisasi mewakili angka model dengan presisi yang lebih rendah untuk menghemat ruang.",

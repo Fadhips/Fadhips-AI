@@ -38,7 +38,7 @@ if(!process.argv[2]){
  assert.match(ask('nama gw adalah Fadhil'),/Namamu Fadhil/)
  assert.match(ask('nama aku siapa'),/belum tahu/)
  assert.match(ask('nama kamu siapa'),/Fadhips/)
- assert.match(ask('kamu bisa buat gambar'),/SD-Turbo/)
+ assert.match(ask('kamu bisa buat gambar'),/Pixel dan Diffusion/)
  assert.match(ask('kamu bisa ngoding'),/kode Python/)
  assert.doesNotMatch(ask('apa kemampuan gpu'),/144 topik/)
  assert.doesNotMatch(ask('siapa nama ibu kamu'),/Aku Fadhips/)

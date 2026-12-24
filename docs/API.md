@@ -1,6 +1,6 @@
-# Fadhips AI 2.8
+# Fadhips AI 3.0
 
-Server lokal dengan bobot teks 2.2, model kode 2.7 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
+Server lokal dengan Medium 3.0 opsional, bobot teks ringan 2.2, model kode 2.7 dan generator Fadhips Pixel serta Diffusion. Setiap orang dapat menjalankan salinan sendiri. Paket sudah memuat model, tokenizer BPE, klasifikasi topik dan kode inferensi. Tidak ada API key di ZIP. Tidak memerlukan npm install, Python, Ollama, GPU, akun atau layanan cloud untuk menjalankan server.
 
 ## Mulai di Linux Mint
 
@@ -47,6 +47,7 @@ Baca teks dalam choices[0].message.content. Field fadhips_source menjelaskan asa
 
 - fadhips memakai Transformer, kamus, kalkulator, contoh kode, klasifikasi topik dan aturan memori sederhana. Sertakan pesan sebelumnya dalam messages jika perlu. Tidak ada riwayat server antarpermintaan.
 - `fadhips-code` memakai model kode lokal tanpa pencarian, eksekusi terminal atau penggantian dengan templat. Jika fitur belum dikenali, respons dapat meminta klarifikasi. Sertakan jawaban terakhir untuk perubahan halaman atau perulangan.
+- `fadhips-medium` memakai Ollama di 127.0.0.1 port 11434. Impor bobot dengan `bash Mulai.sh --medium`. Hanya pesan terbaru dipakai, termasuk jika web bernilai true. Konteks total 8.192 token, maksimal 80 token keluaran. Streaming membagi jawaban setelah inferensi selesai. Server mengembalikan 503 jika Ollama tidak tersedia dan 429 jika sedang sibuk. Endpoint browser /v1/medium dibatasi pada origin lokal dengan header X-Fadhips bernilai medium atau kunci API. Gunakan /v1/chat/completions untuk integrasi aplikasi.
 - fadhips-raw menggunakan Transformer 5.228.400 parameter saja dari pesan terakhir. Model edukasi kecil ini bisa menghasilkan jawaban keliru. Konteks berisi 4.096 token. Dua penanda dipakai sebelum keluaran. Batas masukan 4.093 token BPE dan keluaran paling banyak 192 token atau sisa konteks. Sisakan setidaknya 192 posisi untuk jawaban dengan mengirim maksimal 3.902 token. Hanya satu inferensi mentah panjang di atas 128 token dapat berjalan bersamaan per server. HTTP 429 berarti server sedang menangani permintaan panjang lain.
 - Kirim objek JSON hingga 128 KiB berisi model dan messages. Gunakan 1 sampai 101 pesan teks dengan role user atau assistant, maksimal 32.768 karakter per pesan dan 4.093 token pada pertanyaan terakhir. Pesan terakhir harus user. Tambahkan `"stream": true` untuk SSE atau hilangkan untuk JSON biasa. Parameter lain, peran system, unggahan media dan tools tidak didukung.
 - Respons 401 menandakan masalah autentikasi, 400 berarti format atau parameter salah, 413 berarti isi terlalu besar, dan 415 berarti tipe konten salah.
@@ -110,10 +111,6 @@ Server biasa menolak kategori ini dengan HTTP 403. Untuk mengaktifkannya pada se
 Pilihan potret meliputi satin merah, neon biru, beludru hijau dan linen senja. Gunakan alami, hangat, dingin atau monokrom, serta dekat bila diinginkan. Gunakan nama tepat agar pilihan tidak ambigu. Jika tidak ada nama yang cocok, sistem memilih salah satu preset berdasarkan kata kunci atau memakai satin merah. Bidang nsfw bernilai true dan details.source bernilai preset untuk variasi editorial. Tampilkan peringatan kepada pengguna sebelum membuka hasil. Jalankan ulang tanpa FADHIPS_ADULT untuk mematikan mode ini. Pengaturan server terpisah dari konfirmasi browser dan berlaku untuk seluruh proses server.
 
 Filter berbasis kata kunci hanya berlaku untuk endpoint gambar. Kategori eksplisit dan horor diblokir dengan HTTP 403. Potret preset bersumber dari assets/editorial.png. Isi aset dan metadata tidak dienkripsi.
-
-## Fadhips Foto
-
-Generator SD-Turbo berjalan terpisah pada port 8790. Lihat [panduan API foto](../foto/README.md#api-lokal) untuk kunci, referensi gambar, ukuran dan contoh Python.
 
 Untuk pertanyaan lanjutan dalam mode fadhips, kirim pesan sebelumnya dalam messages. Contoh urutan pesan pengguna adalah “Jelaskan GitHub” lalu “Kasih contohnya dong”. Server tidak menyimpan percakapan antarpermintaan.
 

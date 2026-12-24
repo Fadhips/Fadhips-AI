@@ -3,7 +3,7 @@ repositori|Repositori menyimpan berkas proyek beserta riwayat perubahannya.|git 
 commit|Commit merekam satu perubahan atau sekumpulan perubahan dalam riwayat Git.|git commit -m "Tambah panduan"
 branch|Branch adalah penunjuk ke satu jalur riwayat Git. Kamu bisa mencoba fitur tanpa mengubah cabang utama.|git switch -c fitur-chat
 docker|Docker menjalankan aplikasi dalam kontainer dengan dependensi yang ditentukan proyek.|docker run --rm hello-world
-localhost|Localhost adalah nama yang menunjuk kembali ke komputer yang sedang kamu gunakan.|Buka http://127.0.0.1:8790/ saat server Fadhips Foto aktif.
+localhost|Localhost adalah nama yang menunjuk kembali ke komputer yang sedang kamu gunakan.|Buka alamat lokal yang dicetak saat server Fadhips aktif.
 server|Server adalah program atau perangkat yang melayani permintaan klien.|Server Fadhips menerima pesan dari aplikasi dan mengembalikan jawaban JSON.
 endpoint|Endpoint adalah alamat layanan API untuk operasi tertentu.|POST http://127.0.0.1:8787/v1/chat/completions
 api key|API key adalah kunci untuk mengakses layanan. Simpan secara pribadi dan jangan tempelkan di chat.|Untuk Fadhips, jalankan node server.js key di terminal pribadi.
@@ -12,7 +12,7 @@ https|HTTPS melindungi lalu lintas HTTP dengan TLS sehingga orang di jaringan le
 dns|DNS membantu menerjemahkan nama domain ke informasi seperti alamat IP.|Saat membuka example.org, perangkat dapat meminta alamat IP lewat DNS.
 ip address|Alamat IP mengidentifikasi antarmuka perangkat dalam jaringan IP.|127.0.0.1 adalah alamat loopback IPv4.
 wifi|Wi-Fi menghubungkan perangkat ke jaringan lokal lewat gelombang radio.|Laptop bisa tersambung ke Wi-Fi walau koneksi internet router terputus.
-internet|Internet adalah jaringan global yang menghubungkan banyak jaringan komputer.|Mengunduh bobot SD-Turbo dari Hugging Face memerlukan koneksi internet.
+internet|Internet adalah jaringan global yang menghubungkan banyak jaringan komputer.|Pencarian web memerlukan koneksi internet.
 hdd|HDD menyimpan data pada piringan magnetik yang berputar.|HDD eksternal bisa dipakai untuk mencadangkan koleksi foto.
 vram|VRAM adalah memori untuk data grafis atau perhitungan GPU. GPU terintegrasi biasanya berbagi RAM sistem.|Tekstur game dan bobot model yang dijalankan di GPU memakai memori grafis.
 linux mint|Linux Mint adalah distribusi Linux untuk komputer desktop.|Di terminal Mint, gunakan cat /etc/os-release untuk melihat versi sistem.
@@ -26,16 +26,16 @@ regex|Regex adalah pola untuk mencari bagian teks tertentu.|Pola [0-9]+ cocok de
 framework|Framework menyediakan struktur dan komponen dasar untuk membuat aplikasi.|Django membantu membuat aplikasi web dengan Python.
 library|Library adalah kumpulan kode siap pakai yang bisa dipanggil program.|import math\nprint(math.sqrt(81))
 frontend|Frontend adalah bagian aplikasi yang dilihat dan digunakan langsung oleh pengguna.|Kolom pesan dan tombol kirim Fadhips adalah bagian frontend.
-backend|Backend menerima permintaan, memproses data dan mengirim hasil ke klien.|Server Python Fadhips Foto menjalankan model lalu mengirim gambar.
+backend|Backend menerima permintaan, memproses data dan mengirim hasil ke klien.|Server Fadhips memproses pesan dan mengirim jawaban.
 ui|UI adalah tampilan dan kontrol yang dipakai untuk berinteraksi dengan aplikasi.|Tombol Unduh PNG merupakan bagian dari UI.
 ux|UX adalah pengalaman pengguna saat menyelesaikan tugas dengan produk.|Menampilkan ukuran unduhan sebelum instalasi membantu pengguna memutuskan pilihan.
-sd turbo|SD-Turbo adalah model pralatih dari Stability AI untuk membuat gambar dalam sedikit langkah.|Di Fadhips Foto, coba prompt “a coffee cup on a wooden table”.
+gguf|GGUF adalah format berkas untuk menyimpan bobot dan metadata model.|Ollama dapat mengimpor model Fadhips dalam format GGUF.
 diffusion|Model diffusion belajar mengurangi derau secara bertahap untuk membentuk gambar.|Fadhips Diffusion membuat siluet 32 × 32 dari derau.
-pretrained|Model pretrained sudah memiliki bobot hasil pelatihan sebelumnya.|Fadhips Foto memakai SD-Turbo yang sudah dilatih Stability AI.
+pretrained|Model pretrained sudah memiliki bobot hasil pelatihan sebelumnya.|Bobot hasil pelatihan dapat dipakai lagi untuk tugas lain.
 fine tuning|Fine-tuning melanjutkan pelatihan model yang sudah ada dengan data yang lebih spesifik.|Model bahasa bisa dilatih lanjut dengan contoh dialog layanan pelanggan.
 rag|RAG mengambil potongan dokumen yang relevan untuk membantu model menyusun jawaban.|Asisten kampus bisa mencari jadwal di dokumen akademik sebelum menjawab.
 ollama|Ollama adalah alat untuk menjalankan model bahasa yang didukung secara lokal.|Jika sudah terpasang, jalankan ollama list untuk melihat model lokal.
-hugging face|Hugging Face menyediakan layanan berbagi model, dataset dan aplikasi pembelajaran mesin.|Model stabilityai/sd-turbo tersedia di Hugging Face.
+hugging face|Hugging Face menyediakan layanan berbagi model, dataset dan aplikasi pembelajaran mesin.|Dataset MASSIVE tersedia di Hugging Face.
 kuantisasi|Kuantisasi mewakili angka model dengan presisi yang lebih rendah untuk menghemat ruang.|Bobot 8 bit membutuhkan sekitar separuh ruang bobot 16 bit sebelum metadata.
 halusinasi|Halusinasi AI terjadi ketika model menghasilkan informasi yang terdengar meyakinkan tetapi keliru atau tanpa dasar.|Model bisa mengarang judul buku. Periksa katalog penerbit untuk memastikannya.
 fotosintesis|Fotosintesis adalah proses memakai energi cahaya untuk membuat gula dari air dan karbon dioksida. Pada tumbuhan, proses ini juga melepaskan oksigen.|Daun tanaman tomat menerima cahaya matahari dan menghasilkan gula untuk pertumbuhan.

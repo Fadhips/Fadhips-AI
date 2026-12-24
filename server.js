@@ -17,7 +17,7 @@ const adultEnabled=process.env.FADHIPS_ADULT==='1'
 const Pixel = require('./pixel')
 const png = require('./png')
 const imageRoute = '/v1/images/generations'
-const models = ['fadhips', 'fadhips-raw', 'fadhips-code']
+const models = ['fadhips', 'fadhips-raw', 'fadhips-code','fadhips-medium']
 const file = path.join(dir,'api.key')
 const freshKey = () => 'fdh_' + crypto.randomBytes(32).toString('base64url')
 
@@ -76,7 +76,7 @@ async function complete(data,res){
   const {clean, answer, subjects, encode} = require('./engine')
   if(!data||typeof data!=='object'||Array.isArray(data))return fail(res,400,'Kirim objek JSON.')
   const {model,messages}=data
-  if(!models.includes(model))return fail(res,400,'Gunakan model fadhips, fadhips-code atau fadhips-raw.')
+  if(!models.includes(model))return fail(res,400,'Gunakan model fadhips, fadhips-code, fadhips-medium atau fadhips-raw.')
   if(Object.keys(data).some(k=>!['model','messages','stream','web'].includes(k)) ||
       (data.web!==undefined && typeof data.web!=='boolean') || (data.stream!==undefined && typeof data.stream!=='boolean'))
     return fail(res,400,'Hanya model, messages, serta web dan stream berupa boolean yang didukung.')
@@ -86,8 +86,14 @@ async function complete(data,res){
       messages.some(m=>!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||
         !clean(m.content)))
     return fail(res,400,'Kirim 1–101 pesan teks user/assistant hingga 32.768 karakter per pesan. Pesan terakhir harus user.')
+  const medium=model==='fadhips-medium'
+  let result
+  if(medium){
+    try{result=await require('./medium')(messages)}
+    catch(e){return fail(res,e.status||503,e.message)}
+  }
   const history=[]
-  for(const m of messages.slice(0,-1)){
+  for(const m of medium?[]:messages.slice(0,-1)){
     if(m.role==='user'){
       const q=clean(m.content)
       const topic=subjects(q).at(-1)
@@ -95,7 +101,7 @@ async function complete(data,res){
     } else if(history.length) history[0].answer=m.content
   }
   const q=clean(messages.at(-1).content)
-  const tokens=encode(q).length
+  const tokens=medium?0:encode(q).length
   if(tokens>4093)return fail(res,400,'Batas masukan 4.093 token. Sisakan ruang untuk jawaban.')
   const code=model==='fadhips-code'
   const raw=model==='fadhips-raw'
@@ -103,11 +109,11 @@ async function complete(data,res){
   if(long&&longActive)return fail(res,429,'Tunggu inferensi teks panjang sebelumnya selesai.')
   const command=messages.at(-1).content.trim().match(/^\/cari(?:\s+|$)([\s\S]*)/i)
   const context=history.filter(h=>h.answer||!['ulangi','ulangi jawaban tadi','jelaskan lagi'].includes(q)).slice(0,50)
-  let local=!raw?answer(q,context,code?'code':'auto',undefined,messages.at(-1).content):null
+  let local=medium?[result,'Fadhips Medium · Ollama lokal']:!raw?answer(q,context,code?'code':'auto',undefined,messages.at(-1).content):null
   if(data.web===false&&local?.[1]==='Konteks web')local=[local[3].startsWith('kalender ')?local[0]:'Pencarian dinonaktifkan untuk permintaan ini.','Lokal saja']
   if(local?.[1]==='Terminal · siap')local=await terminal.execute(local[2])
-  const automatic=!raw&&data.web!==false&&!command?web.automatic(messages.at(-1).content,local):null
-  if(!raw&&!code&&data.web!==false&&(command||automatic)){
+  const automatic=!medium&&!raw&&data.web!==false&&!command?web.automatic(messages.at(-1).content,local):null
+  if(!medium&&!raw&&!code&&data.web!==false&&(command||automatic)){
     const searchQuery=command?command[1]:automatic
     const calendar=local?.[1]==='Konteks web'&&searchQuery.startsWith('kalender ')
     const sources=await lookup(searchQuery,res,calendar?local[0]:'')
@@ -159,25 +165,27 @@ async function handle(req,res){
   if(local&&req.method==='GET'&&req.url==='/'){
     const page=fs.readFileSync(path.join(__dirname,'demo/Fadhips.html'),'utf8')
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'})
+    if(process.env.FADHIPS_MEDIUM==='1')return res.end(page.replace('data-local="no"','data-local="yes"').replace('data-medium="no"','data-medium="yes"'))
     return res.end(page.replace('data-local="no"','data-local="yes"'))
   }
-  const browser=local&&['/v1/search','/v1/terminal'].includes(req.url)&&req.headers.origin==='http://'+address&&req.headers['x-fadhips']===req.url.slice(4)
+  const browser=local&&['/v1/search','/v1/terminal','/v1/medium'].includes(req.url)&&req.headers.origin==='http://'+address&&req.headers['x-fadhips']===req.url.slice(4)
   if(!browser&&!auth(req.headers.authorization))return fail(res,401,'API key tidak ada atau tidak valid.')
   if(req.url==='/v1/models' && req.method==='GET')
     return send(res,200,{object:'list',data:[...models,"fadhips-pixel","fadhips-diffusion",...(adultEnabled?["fadhips-editorial"]:[])].map(id=>({id,object:'model',created:0,owned_by:'fadhips'}))})
-  if(req.url!==route&&req.url!==imageRoute&&req.url!=='/v1/search'&&req.url!=='/v1/terminal')return fail(res,404,'Endpoint tidak ditemukan.')
+  if(req.url!=='/v1/medium'&&req.url!==route&&req.url!==imageRoute&&req.url!=='/v1/search'&&req.url!=='/v1/terminal')return fail(res,404,'Endpoint tidak ditemukan.')
   if(req.method!=='POST')return fail(res,405,'Gunakan POST.')
   if(req.headers['content-type']?.split(';')[0].trim().toLowerCase()!=='application/json')
     return fail(res,415,'Gunakan Content-Type application/json.')
   let size=0, parts=[]
   for await(const c of req){
     size+=c.length
-    if(size>(req.url===route?131072:32768))return fail(res,413,'Ukuran permintaan terlalu besar.')
+    if(size>(req.url===route||req.url==="/v1/medium"?131072:32768))return fail(res,413,'Ukuran permintaan terlalu besar.')
     parts.push(c)
   }
   let data
   try{ data=JSON.parse(Buffer.concat(parts).toString('utf8')) }
   catch{return fail(res,400,'JSON tidak valid.')}
+  if(req.url==='/v1/medium')return complete({messages:data?.messages,model:'fadhips-medium',web:false},res)
   if(req.url==='/v1/terminal'){
     if(typeof data?.query!=='string'||data.query.length>360)return fail(res,400,'Pertanyaan terminal tidak valid.')
     const plan=answer(clean(data.query),[],'auto')

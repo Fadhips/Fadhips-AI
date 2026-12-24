@@ -1,4 +1,6 @@
-# Pelatihan 2.8
+# Pelatihan 3.0
+
+[Medium dan GGUF](LATIHAN-3.0.md)
 
 [Data dan pengujian pemahaman 2.8](LATIHAN-2.8.md)
 

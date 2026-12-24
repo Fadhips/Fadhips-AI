@@ -9,8 +9,5 @@ __pycache__/
 *.pt
 *.tmp
 .DS_Store
-foto/sd-turbo/
-foto/tool-lokal.txt
-foto/hasil-*.png
 *.safetensors
 *.part

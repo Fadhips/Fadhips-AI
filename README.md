@@ -7,9 +7,9 @@
   <a href="training/README.md">Pelajari model</a>
 </p>
 
-# Fadhips AI 2.8
+# Fadhips AI 3.0
 
-Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk foto realistis, gunakan [Fadhips Foto](foto/README.md) yang memakai bobot pralatih SD-Turbo.
+Belajar AI di laptop lewat percakapan bahasa Indonesia dan eksperimen gambar. [Demo HTML](#coba-dalam-satu-menit) menjalankan model bahasa kecil yang dilatih dari nol, Pixel dan Diffusion. Untuk mencoba Transformer baru, ekstrak ZIP dan pilih **2 · Medium**.
 
 ## Pilih instalasi di Linux Mint
 
@@ -22,13 +22,35 @@ bash Mulai.sh
 | Pilihan | Fitur | Kebutuhan |
 |---|---|---|
 | **1 · Ringan** atau Enter | Chat, API, Pixel, Diffusion | Node.js 18+ untuk API. Tidak mengunduh model foto atau memasang Python. |
-| **2 · Lengkap** | Semua fitur ringan dan studio SD-Turbo | Node.js 18+, Python 3.12, venv dan internet saat pemasangan awal. Siapkan sekitar 7 GB ruang kosong. |
+| **2 · Medium** | Chat eksperimental 26,75 juta parameter plus mode lama | Node.js 18+ dan [Ollama](https://ollama.com/download) aktif di komputer yang sama. Bobot sudah ada di ZIP. |
 | **3 · Terminal** | Chat dan sembilan tindakan terisolasi | Node.js 18+, Docker Engine aktif, internet untuk unduhan image pertama |
 | **0 · Keluar** | Membatalkan sebelum pemasangan | Tidak ada perubahan |
 
-Menu tersedia setiap kali dijalankan. Lewati menu dengan `bash Mulai.sh --ringan` atau `bash Mulai.sh --lengkap`. Setelah mencoba mode lengkap, memilih mode ringan tidak menjalankan studio foto. Bobot tetap tersimpan di disk. Jika persiapan foto gagal, peluncur mencoba mode ringan. Tekan Ctrl+C untuk berhenti. Gunakan `FADHIPS_BROWSER=0 bash Mulai.sh` jika tidak ingin membuka browser otomatis.
+Untuk chat sehari-hari, mulai dengan **Asisten otomatis**. Mode ringan tetap tersedia melalui `bash Mulai.sh --ringan`. HTML mandiri memakai Transformer ringan dan fitur lama. Mode Medium memerlukan server lokal. Penghapusan studio foto tidak menghapus bobot yang pernah diunduh ke folder versi terdahulu.
 
-Untuk chat saja, buka **demo/Fadhips.html** langsung tanpa memasang aplikasi tambahan. Pada RAM 8 GB, mulai dengan mode ringan.
+## Fadhips Medium 3.0
+
+| Model bahasa | Parameter | Lapisan | Konteks | Kosakata |
+|---|---:|---:|---:|---:|
+| Ringan | 5.228.400 | 5 | 4.096 | 8.192 |
+| Medium | 26.745.216 | 8 | 8.192 | 16.384 |
+
+Jalankan Ollama lokal terlebih dahulu. Di Linux, jika layanan belum aktif, jalankan `ollama serve` di terminal lain. Dari folder proyek, jalankan perintah berikut.
+
+```bash
+bash Mulai.sh --medium
+```
+
+Peluncur mengimpor GGUF lokal sebagai `fadhips-medium:3.0`. Buka alamat yang muncul di terminal. Pilih **Medium 27M · Ollama** untuk menguji satu pesan atau pindah ke **Asisten otomatis** untuk percakapan multigilir, kalkulator, kode dan pencarian. Medium hanya menerima pesan terakhir. Jangan mengandalkan keluaran eksperimen ini untuk informasi penting. Kapasitas konteks mencakup jawaban dan format pesan. Aplikasi meminta Ollama menolak masukan yang melampaui batas. Jika ditolak, persingkat teks.
+
+Untuk mencoba dari terminal tanpa Node.js, gunakan dua perintah ini dari folder yang berisi Modelfile.
+
+```bash
+ollama create fadhips-medium:3.0 -f Modelfile
+ollama run fadhips-medium:3.0 "apa itu ram"
+```
+
+[Laporan pelatihan dan keterbatasan](training/LATIHAN-3.0.md) · [API lokal](docs/API.md)
 
 ## Yang baru di 2.8
 
@@ -150,7 +172,7 @@ Pilih **Lokal saja** untuk mencegah pencarian, terutama sebelum memasukkan infor
 
 Fitur ini membandingkan hingga tiga kutipan berbeda dan menampilkan hingga empat tautan beserta waktu pengambilan. Periksa sumber, khususnya tanggal terbit. Kutipan dapat keliru atau kedaluwarsa. Waktu pengambilan bukan tanggal publikasi. Server dapat membaca paragraf dari hasil dokumentasi MDN, Python, PHP, TypeScript dan PostgreSQL lewat HTTPS. Situs lain hanya menyumbang cuplikan hasil pencarian. Pencarian umum dapat dibatasi oleh penyedia atau berhenti berfungsi jika struktur halaman berubah.
 
-Hanya teks pencarian yang dikirim ke penyedia, tanpa riwayat atau API key lokal. Penyedia dapat melihat alamat IP dan metadata permintaan. Hindari memasukkan data pribadi. Cuplikan Wikipedia ditampilkan dengan atribusi dan [lisensi CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Pencarian tidak melatih ulang model. SD-Turbo tidak diperlukan.
+Hanya teks pencarian yang dikirim ke penyedia, tanpa riwayat atau API key lokal. Penyedia dapat melihat alamat IP dan metadata permintaan. Hindari memasukkan data pribadi. Cuplikan Wikipedia ditampilkan dengan atribusi dan [lisensi CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Pencarian tidak melatih ulang model.
 
 ## Asisten lokal dan sapaan
 
@@ -162,11 +184,11 @@ Coba “kamu bisa apa?”, “km tuh jago ngapain aja?” atau “apa yg bs km b
 
 Fadhips kini memakai pengenal parafrasa kecil yang dilatih dari 1.119 variasi lokal. Sistem juga menormalkan singkatan, memperbaiki beberapa salah ketik pada istilah glosarium, dan memeriksa kata penyangkalan untuk humor dan tebak-tebakan. [Uji 43 kalimat](training/uji_parafrasa.cjs) mencakup beberapa jalur jawaban ini. Kalimat ambigu, pertanyaan bertumpuk dan istilah di luar materi masih bisa gagal.
 
-Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 2.8** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
+Untuk memperbarui demo mandiri, unduh riwayat yang ingin disimpan sebelum menutup tab lama. Simpan HTML baru dan buka ulang. Periksa label **Otomatis · 3.0** di kanan atas. Halaman lama tidak memperbarui dirinya sendiri.
 
 Ketik “bisa apa saja?” atau “bisa ngapain aja?” untuk melihat kemampuan dan contoh pertanyaan. Label Offline berarti chat berjalan di perangkat tanpa koneksi internet.
 
-Pengenal maksud baru dilatih dengan 11.514 ucapan bahasa Indonesia dari [MASSIVE 1.1](https://huggingface.co/datasets/AmazonScience/massive) oleh Jack FitzGerald dkk. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Bobot sudah ada di demo HTML dan API. Tidak perlu mengunduh dataset, memasang Python atau mengaktifkan SD-Turbo untuk chat.
+Pengenal maksud baru dilatih dengan 11.514 ucapan bahasa Indonesia dari [MASSIVE 1.1](https://huggingface.co/datasets/AmazonScience/massive) oleh Jack FitzGerald dkk. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Bobot sudah ada di demo HTML dan API. Tidak perlu mengunduh dataset atau memasang Python untuk chat.
 
 | Coba ketik | Lanjutkan dengan |
 |---|---|
@@ -186,22 +208,6 @@ Daftar belanja dan tugas mengikuti 50 pesan pengguna terbaru termasuk permintaan
 - Coba “Hobiku melukis” lalu “Apa hobiku?”. Memori memeriksa hingga 50 pertanyaan terbaru di chat aktif. Klien API perlu menyertakan riwayatnya. Hindari menuliskan data sensitif.
 - Pengenal topik baru dilatih dari nol pada 6.862 contoh klasifikasi, termasuk variasi sintetis. Glosarium bertambah dari 84 menjadi 144 topik. Jawaban memadukan pengenal topik, materi lokal, contoh dan aturan percakapan. Bobot Transformer murni tetap sama.
 - Uji Asisten lokal mencakup [25 skenario fitur](training/uji_chat.cjs) dan 78 pertanyaan lama. Semua lolos setelah penyesuaian. Kasus ini digunakan selama pengembangan, sehingga hasilnya tidak mengukur akurasi pada pertanyaan bebas. Pertanyaan kompleks atau di luar materi masih bisa salah dipahami.
-
-## Fadhips Foto
-
-[![Studio lokal dengan tiga referensi dan hasil foto secangkir kopi](foto/contoh/studio.png)](foto/README.md)
-
-Tulis deskripsi atau pilih hingga lima gambar. Foto utama memandu komposisi. Foto lain memengaruhi warna dan kontras. Lihat [contoh asli](foto/contoh/mobil.png) dan [variasinya](foto/contoh/variasi.png) untuk membandingkan hasil.
-
-Pilihan 2 menjalankan studio bersama API chat. Untuk membuka studio saja, gunakan perintah berikut dari direktori utama.
-
-```bash
-bash foto/Mulai.sh
-```
-
-Pemasang mengunduh dependensi dan sekitar 2,6 GB bobot model saat pertama kali dijalankan. Setelah itu, buka [studio lokal](http://127.0.0.1:8790/) dan coba resolusi 384 × 384. Studio bisa berjalan offline dan memakai server Python serta kunci API tersendiri.
-
-Powered by Stability AI · [Panduan dan API foto](foto/README.md) · [Lisensi model](foto/LICENSE-Stability.md)
 
 ## Buat gambar offline
 
@@ -277,6 +283,7 @@ Teks di `choices[0].message.content` akan berisi **“Python adalah bahasa pemro
 | Pilihan | Cara menjawab | Cocok untuk |
 |---|---|---|
 | `fadhips` | Memadukan model bahasa, pengenal topik, glosarium 144 topik, kalkulator, dan aturan konteks | Pertanyaan dasar AI, komputer, serta contoh kode Python |
+| `fadhips-medium` | Transformer 26,75M melalui Ollama lokal, satu pesan | Eksperimen GGUF |
 | `fadhips-raw` | Memprediksi token berikutnya dari pesan terakhir dengan Transformer | Mengamati kemampuan dan kesalahan model secara langsung |
 
 Server mendukung sebagian format Chat Completions OpenAI. Gunakan `GET /v1/models` untuk daftar model dan `POST /v1/chat/completions` untuk chat teks dengan JSON atau streaming SSE. Riwayat dikirim oleh klien pada setiap permintaan. Server hanya mendengarkan di `127.0.0.1`.
