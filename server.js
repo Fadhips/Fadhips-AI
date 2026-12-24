@@ -163,7 +163,7 @@ async function handle(req,res){
   const address=host+':'+req.socket.localPort
   const local=req.headers.host===address
   if(local&&req.method==='GET'&&req.url==='/'){
-    const page=fs.readFileSync(path.join(__dirname,'demo/Fadhips.html'),'utf8')
+    const page=fs.readFileSync(path.join(__dirname,'demo/Fadhips.html'),'utf8').replaceAll('· 3.0','· 3.1').replaceAll('Fadhips AI 3.0','Fadhips AI 3.1')
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'})
     if(process.env.FADHIPS_MEDIUM==='1')return res.end(page.replace('data-local="no"','data-local="yes"').replace('data-medium="no"','data-medium="yes"'))
     return res.end(page.replace('data-local="no"','data-local="yes"'))

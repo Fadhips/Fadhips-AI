@@ -7,7 +7,7 @@ model.load_state_dict(torch.load(folder/'aligned.pt',weights_only=True,map_locat
 tok=sp.SentencePieceProcessor(model_file=str(folder/'vocab.model'))
 assert tok.vocab_size()==V
 w=gguf.GGUFWriter(target,'llama')
-w.add_name('Fadhips Medium 3.0')
+w.add_name('Fadhips Medium '+(sys.argv[3] if len(sys.argv)>3 else '3.0'))
 w.add_file_type(1)
 w.add_context_length(C)
 w.add_embedding_length(D)

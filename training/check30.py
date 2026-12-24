@@ -1,7 +1,7 @@
 """Check the local Ollama import with the model installed from Modelfile."""
 from urllib.request import Request,urlopen
 import json
-name='fadhips-medium:3.0'
+name='fadhips-medium:3.1'
 def request(path,**body):
     req=Request('http://127.0.0.1:11434/api/'+path,json.dumps(dict(model=name,**body)).encode(),{'Content-Type':'application/json'})
     return json.load(urlopen(req,timeout=300))

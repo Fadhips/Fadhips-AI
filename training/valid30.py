@@ -20,7 +20,7 @@ for i in range(100):
     counts[i]=data[j:j+384].count(1)
     j+=384
 print('training example starts',sum(counts.values()))
-reader=gguf.GGUFReader(root.parent/'model/fadhips-27m.gguf')
+reader=gguf.GGUFReader(sys.argv[2] if len(sys.argv)>2 else root.parent/'model/fadhips-27m.gguf')
 model=Model()
 model.load_state_dict({t.name:torch.tensor(t.data.copy(),dtype=torch.float32) for t in reader.tensors})
 sample=torch.tensor(sum(test,[])[:640]).view(-1,64)

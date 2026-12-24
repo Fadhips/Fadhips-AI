@@ -1,4 +1,6 @@
-# Pelatihan 3.0
+# Pelatihan 3.1
+
+[Pelatihan lanjutan bahasa dan generasi mandiri](LATIHAN-3.1.md)
 
 [Medium dan GGUF](LATIHAN-3.0.md)
 

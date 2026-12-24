@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 pilihan=${1:-}
 if [[ -z "$pilihan" ]]; then
-  printf '%s\n' 'Fadhips AI 3.0' \
+  printf '%s\n' 'Fadhips AI 3.1' \
     '1  Ringan (bawaan) • Chat, Pixel dan Diffusion. Tanpa Python.' \
     '2  Medium • Transformer 26,75 juta parameter melalui Ollama lokal (eksperimental)' \
     '3  Terminal • Chat dan eksekusi Python di Docker sementara' \
@@ -40,7 +40,7 @@ if ((medium)); then
     echo 'Jalankan ollama serve di terminal lain, lalu ulangi pilihan 2.' >&2
     exit 1
   fi
-  ollama create fadhips-medium:3.0 -f Modelfile
+  ollama create fadhips-medium:3.1 -f Modelfile
   export FADHIPS_MEDIUM=1
 fi
 echo 'Chat offline tersedia di demo/Fadhips.html'
